@@ -14,13 +14,13 @@ import {
 import { Spinner } from '@components/ui/spinner';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
 import PaginationComponent from '@components/common/PaginationComponent';
-import { addError } from '@api/slices/errorSlice';
+import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import { useBookingFormSubmit } from '@hooks/useBookingForm';
 import { useEstablishments } from '@hooks/useEstablishments';
-import { getAllFavorites } from '@api/slices/favoritesSlice';
+import { getAllFavorites } from '@/api/favorites/favorites.actions';
 import FiltrationComponent from '@components/common/FiltrationComponent';
-import { getSchedulesByEstablishment } from '@api/slices/scheduleSlice';
+import { getSchedulesByEstablishment } from '@/api/schedule/schedule.actions';
 import { useMapContext } from '@components/common/map/MapProvider';
 import { useUserLocation } from '@hooks/useUserLocation';
 import { Switch } from '@components/ui/switch';

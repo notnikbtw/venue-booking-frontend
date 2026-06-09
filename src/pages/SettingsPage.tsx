@@ -11,7 +11,7 @@ import {
 import { Button } from '@components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@components/ui/avatar';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
-import { updateCurrentUser } from '@api/slices/userSlice';
+import { updateCurrentUser } from '@/api/user/user.actions';
 import {
   Camera,
   User,
@@ -21,14 +21,14 @@ import {
   EyeOff,
   Eye,
 } from 'lucide-react';
-import { getCurrentUserBookings } from '@api/slices/bookingSlice';
+import { getCurrentUserBookings } from '@/api/booking/booking.actions';
 import BookingCard from '@components/common/cards/BookingCard';
 import CardComponent from '@components/common/cards/CardComponent';
 import FormFieldGroup from '@components/common/forms/FormFieldGroup';
 import PasswordStrength from '@components/common/PasswordStrength';
 import { validatePassword } from '@hooks/validation/authorization';
 import { validateUsername } from '@hooks/validation/authorization';
-import { addError } from '@api/slices/errorSlice';
+import { addError } from '@/api/error/error.slice';
 import { Spinner } from '@components/ui/spinner';
 
 const SettingsPage = () => {

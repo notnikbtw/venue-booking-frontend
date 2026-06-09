@@ -1,6 +1,10 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 import type { EstablishmentType } from '@/types/establishment';
-import axiosInstance from '@api/axiosConfig';
+import {
+  addFavorite,
+  removeFavorite,
+  getAllFavorites,
+} from '@/api/favorites/favorites.actions';
 
 interface FavoritesState {
   favorites: EstablishmentType[];
@@ -14,62 +18,12 @@ const initialState: FavoritesState = {
   error: null,
 };
 
-const API_URL = import.meta.env.VITE_API_URL;
-const SLICE_URL = '/establishment';
-
-if (!API_URL) {
-  throw new Error('VITE_API_URL is not defined');
-}
-
-export const addFavorite = createAsyncThunk(
-  'favorite/add',
-  async (id: number, { rejectWithValue }) => {
-    try {
-      const response = await axiosInstance.post(
-        `${API_URL}${SLICE_URL}/${id}/favorite`
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response.data);
-    }
-  }
-);
-
-export const removeFavorite = createAsyncThunk(
-  'favorite/remove',
-  async (id: number, { rejectWithValue }) => {
-    try {
-      const response = await axiosInstance.delete(
-        `${API_URL}${SLICE_URL}/${id}/favorite`
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
-
-export const getAllFavorites = createAsyncThunk(
-  'favorite/get',
-  async (_, { rejectWithValue }) => {
-    try {
-      const response = await axiosInstance.get(
-        `${API_URL}${SLICE_URL}/favorites`
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
-
 const favoritesSlice = createSlice({
   name: 'favorites',
   initialState,
   reducers: {},
   extraReducers: builder => {
     builder
-
       .addCase(addFavorite.pending, state => {
         state.loading = true;
         state.error = null;

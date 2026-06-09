@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { store } from '@api/store';
-import { refreshAccessToken } from '@api/slices/authSlice';
+import { refreshAccessToken } from '@api/auth/auth.actions';
 
 const instance = axios.create({
   baseURL: import.meta.env.VITE_API_URL,

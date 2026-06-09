@@ -1,5 +1,5 @@
 import { useAppDispatch, useAppSelector } from '@api/hooks';
-import { clearError } from '@api/slices/errorSlice';
+import { clearError } from '@/api/error/error.slice';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 

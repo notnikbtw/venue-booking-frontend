@@ -1,15 +1,15 @@
 import { configureStore } from '@reduxjs/toolkit';
 import * as Sentry from '@sentry/react';
-import authSlice from '@api/slices/authSlice';
-import establishmentSlice from '@api/slices/establishmentSlice';
-import commentSlice from '@api/slices/commentSlice';
-import errorsSlice from '@api/slices/errorSlice';
-import bookingSlice from '@api/slices/bookingSlice';
-import userSlice from '@api/slices/userSlice';
-import scheduleSlice from '@api/slices/scheduleSlice';
-import establishmentTypeSlice from '@api/slices/establishmentTypeSlice';
-import moderatorsSlice from '@api/slices/moderatorSlice';
-import favoritesSlice from '@api/slices/favoritesSlice';
+import authSlice from '@api/auth/auth.slice';
+import establishmentSlice from '@/api/establishment/establishment.slice';
+import commentSlice from '@/api/comment/comment.slice';
+import errorsSlice from '@/api/error/error.slice';
+import bookingSlice from '@/api/booking/booking.slice';
+import userSlice from '@/api/user/user.slice';
+import scheduleSlice from '@/api/schedule/schedule.slice';
+import establishmentTypeSlice from '@/api/establishmentType/establishmentType.slice';
+import moderatorsSlice from '@/api/moderator/moderator.slice';
+import favoritesSlice from '@/api/favorites/favorites.slice';
 
 const sentryReduxEnhancer = Sentry.createReduxEnhancer({
   actionTransformer: action => {

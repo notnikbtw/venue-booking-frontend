@@ -1,74 +1,22 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
-import axiosInstance from '@api/axiosConfig';
+import { createSlice } from '@reduxjs/toolkit';
 import type { UserType } from '@/types/user';
+import {
+  getEstablishmentModerators,
+  addEstablishmentModerator,
+  removeEstablishmentModerator,
+} from '@/api/moderator/moderator.actions';
 
-interface EstablishmentState {
+interface ModeratorState {
   moderators: UserType[];
   moderatorsLoading: boolean;
   error: string | null;
 }
 
-const initialState: EstablishmentState = {
+const initialState: ModeratorState = {
   moderators: [],
   moderatorsLoading: false,
   error: null,
 };
-
-const API_URL = import.meta.env.VITE_API_URL;
-const SLICE_URL = '/establishment';
-
-if (!API_URL) {
-  throw new Error('VITE_API_URL is not defined');
-}
-
-export const getEstablishmentModerators = createAsyncThunk(
-  'moderators/get',
-  async (establishmentId: number, { rejectWithValue }) => {
-    try {
-      const response = await axios.get(
-        `${API_URL}${SLICE_URL}/${establishmentId}/moderators`
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
-
-export const addEstablishmentModerator = createAsyncThunk(
-  'moderators/add',
-  async (
-    { establishmentId, userId }: { establishmentId: number; userId: number },
-    { rejectWithValue }
-  ) => {
-    try {
-      const response = await axiosInstance.post(
-        `${API_URL}${SLICE_URL}/${establishmentId}/moderators/${userId}`
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
-
-export const removeEstablishmentModerator = createAsyncThunk(
-  'moderators/remove',
-  async (
-    { establishmentId, userId }: { establishmentId: number; userId: number },
-    { rejectWithValue }
-  ) => {
-    try {
-      const response = await axiosInstance.delete(
-        `${API_URL}${SLICE_URL}/${establishmentId}/moderators/${userId}`
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
 
 const moderatorsSlice = createSlice({
   name: 'moderators',

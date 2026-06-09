@@ -7,12 +7,12 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { AuthorizationProps } from '@/types/authorization';
 import { AUTHORIZATION } from '@fixtures/authorization.fixture';
-import { register } from '@api/slices/authSlice';
+import { register } from '@api/auth/auth.actions';
 import type { AppDispatch, RootState } from '@api/store';
 import { useDispatch, useSelector } from 'react-redux';
 import { validateRegistrationForm } from '@hooks/validation/authorization';
 import { Card } from '@components/ui/card';
-import { addError } from '@api/slices/errorSlice';
+import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import PasswordStrength from '@components/common/PasswordStrength';
 
@@ -72,7 +72,7 @@ const RegisterPage: React.FC<AuthorizationProps> = ({
 
   return (
     <LayoutPage>
-      <div className="flex justify-center items-start min-h-[calc(100vh-12rem)]">
+      <div className="flex flex-1 items-center justify-center">
         <Card className="p-6 my-10 w-full max-w-sm">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold">{header.title}</h2>

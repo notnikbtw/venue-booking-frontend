@@ -16,7 +16,7 @@ import {
 } from '@components/ui/input-group';
 import DataTable from '@components/common/DataTable';
 import userColumns from '@components/tableColumns/UserColumns';
-import { getAllUsers, deleteUser } from '@api/slices/userSlice';
+import { getAllUsers, deleteUser } from '@/api/user/user.actions';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
 import type { UserType } from '@/types/user';
 import { ROLES } from '@/constants/roles';

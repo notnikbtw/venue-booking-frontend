@@ -3,11 +3,11 @@ import { Button } from '@components/ui/button';
 import { Label } from '@components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group';
 import { X, SlidersHorizontal } from 'lucide-react';
-import { getAllEstablishmentTypes } from '@api/slices/establishmentTypeSlice';
+import { getAllEstablishmentTypes } from '@/api/establishmentType/establishmentType.actions';
 import { useAppDispatch, useAppSelector } from '@api/hooks';
 import { useEffect } from 'react';
 import { convertError } from '@hooks/logger/errorConverter';
-import { addError } from '@api/slices/errorSlice';
+import { addError } from '@/api/error/error.slice';
 
 type FiltrationProps = {
   onFilter: (filters: { minRating?: number; typeId?: number }) => void;

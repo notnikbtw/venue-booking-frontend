@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Spinner } from '@components/ui/spinner';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
 import { Navigate, Outlet } from 'react-router-dom';
-import { getCurrentUser } from '@api/slices/userSlice';
+import { getCurrentUser } from '@/api/user/user.actions';
 import type { Role } from '@/types/common';
 
 type ProtectedRouteProps = {

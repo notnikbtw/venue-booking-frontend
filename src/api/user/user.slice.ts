@@ -1,9 +1,15 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 import type { UserType } from '@/types/user';
-import axiosInstance from '@api/axiosConfig';
-import type { RootState } from '@api/store';
-import type { PageType, PaginationType } from '@/types/pagination';
-import { logout } from '@api/slices/authSlice';
+import type { PaginationType } from '@/types/pagination';
+import { logout } from '@api/auth/auth.actions';
+import {
+  getCurrentUser,
+  getUserById,
+  getAllUsers,
+  updateCurrentUser,
+  updateUserById,
+  deleteUser,
+} from '@/api/user/user.actions';
 
 interface UserState {
   user: UserType | null;
@@ -22,99 +28,6 @@ const initialState: UserState = {
   loading: false,
   error: null,
 };
-
-const API_URL = import.meta.env.VITE_API_URL;
-const SLICE_URL = '/users';
-
-if (!API_URL) {
-  throw new Error('VITE_API_URL is not defined');
-}
-
-export const getCurrentUser = createAsyncThunk<
-  UserType,
-  void,
-  { state: RootState }
->('user/me', async (_, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.get(`${API_URL}${SLICE_URL}/me`);
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data || error.message);
-  }
-});
-
-export const getUserById = createAsyncThunk<
-  UserType,
-  number,
-  { rejectValue: string }
->('user/getUserById', async (id, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.get(`${API_URL}${SLICE_URL}/${id}`);
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data);
-  }
-});
-
-export const getAllUsers = createAsyncThunk<
-  PageType<UserType>,
-  { page?: number; take?: number; order?: 'ASC' | 'DESC' },
-  { rejectValue: string }
->('users/all', async (params = {}, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.get(`${API_URL}${SLICE_URL}`, {
-      params,
-    });
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data);
-  }
-});
-
-export const updateCurrentUser = createAsyncThunk<
-  UserType,
-  FormData | Partial<UserType>,
-  { rejectValue: string }
->('users/updateMe', async (data, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.patch(
-      `${API_URL}${SLICE_URL}/me`,
-      data
-    );
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data);
-  }
-});
-
-export const updateUserById = createAsyncThunk<
-  UserType,
-  { id: number; data: Partial<UserType> },
-  { rejectValue: string }
->('users/updateUserById', async ({ id, data }, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.patch(
-      `${API_URL}${SLICE_URL}/${id}`,
-      data
-    );
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data);
-  }
-});
-
-export const deleteUser = createAsyncThunk<
-  UserType,
-  { id: number },
-  { rejectValue: string }
->('user/delete', async ({ id }, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.delete(`${API_URL}${SLICE_URL}/${id}`);
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data);
-  }
-});
 
 const userSlice = createSlice({
   name: 'users',

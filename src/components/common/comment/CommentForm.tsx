@@ -1,5 +1,5 @@
 import { useAppDispatch } from '@api/hooks';
-import { createComment } from '@api/slices/commentSlice';
+import { createComment } from '@/api/comment/comment.actions';
 import { Card } from '@components/ui/card';
 import {
   InputGroup,
@@ -11,7 +11,7 @@ import type { Role } from '@/types/common';
 import { ArrowUpIcon, MessageCircle, Star } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { addError } from '@api/slices/errorSlice';
+import { addError } from '@/api/error/error.slice';
 import { validateCommentForm } from '@hooks/validation/comment';
 
 type CommentFormProps = {

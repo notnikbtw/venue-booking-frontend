@@ -5,8 +5,8 @@ import {
   getAllEstablishments,
   getNearbyEstablishments,
   getEstablishmentByOwner,
-} from '@api/slices/establishmentSlice';
-import { addError } from '@api/slices/errorSlice';
+} from '@/api/establishment/establishment.actions';
+import { addError } from '@/api/error/error.slice';
 
 type FilterParams = {
   minRating?: number;

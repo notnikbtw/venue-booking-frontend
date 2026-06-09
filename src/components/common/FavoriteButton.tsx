@@ -1,9 +1,9 @@
 import { Heart } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { addFavorite, removeFavorite } from '@api/slices/favoritesSlice';
+import { addFavorite, removeFavorite } from '@/api/favorites/favorites.actions';
 import type { Role } from '@/types/common';
 import { useAppDispatch } from '@api/hooks';
-import { addError } from '@api/slices/errorSlice';
+import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 
 type FavoriteButtonProps = {

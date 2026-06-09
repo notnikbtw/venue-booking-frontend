@@ -6,7 +6,7 @@ import { Spinner } from '@components/ui/spinner';
 import {
   getEstablishmentById,
   getEstablishmentComments,
-} from '@api/slices/establishmentSlice';
+} from '@/api/establishment/establishment.actions';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
 import AppDialogComponent from '@components/common/alert/ConfirmDialog';
 import DialogComponent from '@components/common/dialog/DialogComponent';
@@ -16,13 +16,13 @@ import { Separator } from '@components/ui/separator';
 import { CarouselComponent } from '@components/common/CarouselComponent';
 import CommentForm from '@components/common/comment/CommentForm';
 import CommentComponent from '@components/common/comment/CommentComponent';
-import { addError } from '@api/slices/errorSlice';
+import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import BookingOrderForm from '@components/common/BookingOrderForm';
 import { numToStars } from '@hooks/useNumToStars';
 import { useBookingFormSubmit } from '@hooks/useBookingForm';
 import FavoriteButton from '@components/common/FavoriteButton';
-import { getSchedulesByEstablishment } from '@api/slices/scheduleSlice';
+import { getSchedulesByEstablishment } from '@/api/schedule/schedule.actions';
 import { getEstablishmentStatus } from '@hooks/useSchedule';
 import EstablishmentAddress from '@components/common/EstablishmentAdress';
 

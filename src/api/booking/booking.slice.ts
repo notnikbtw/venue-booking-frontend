@@ -1,11 +1,12 @@
-import {
-  createAsyncThunk,
-  createSlice,
-  type PayloadAction,
-} from '@reduxjs/toolkit';
-import axios from 'axios';
-import axiosInstance from '@api/axiosConfig';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { BookingType } from '@/types/booking';
+import {
+  createBooking,
+  getAllBookings,
+  getCurrentUserBookings,
+  getBookingsByEstablishment,
+  getBookingById,
+} from '@/api/booking/booking.actions';
 
 interface BookingState {
   booking: BookingType | null;
@@ -22,102 +23,6 @@ const initialState: BookingState = {
   error: null,
   fetched: false,
 };
-
-const API_URL = import.meta.env.VITE_API_URL;
-const SLICE_URL = '/booking';
-
-if (!API_URL) {
-  throw new Error('VITE_API_URL is not defined');
-}
-
-export const createBooking = createAsyncThunk<
-  BookingType,
-  {
-    establishment: number;
-    bookingDate: Date;
-    bookingTime: string;
-    numberOfGuests: number;
-  },
-  { rejectValue: string }
->('/booking/create', async (data, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.post(`${API_URL}${SLICE_URL}`, data);
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to create booking'
-    );
-  }
-});
-
-export const getAllBookings = createAsyncThunk<
-  BookingType[],
-  void,
-  { rejectValue: string }
->('booking/getAll', async (_, { rejectWithValue }) => {
-  try {
-    const response = await axios.get(`${API_URL}${SLICE_URL}`);
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to fetch bookings'
-    );
-  }
-});
-
-export const getCurrentUserBookings = createAsyncThunk<
-  BookingType[],
-  void,
-  { rejectValue: string }
->('booking/getCurrentUser', async (_, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.get(
-      `${API_URL}${SLICE_URL}/my-bookings`
-    );
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to fetch user bookings'
-    );
-  }
-});
-
-export const getBookingsByEstablishment = createAsyncThunk<
-  BookingType[],
-  number,
-  { rejectValue: string }
->(
-  'booking/getByEstablishment',
-  async (establishmentId, { rejectWithValue }) => {
-    try {
-      const response = await axios.get(
-        `${API_URL}${SLICE_URL}/establishment/${establishmentId}`
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || 'Failed to fetch bookings'
-      );
-    }
-  }
-);
-
-export const getBookingById = createAsyncThunk<
-  BookingType,
-  number,
-  { rejectValue: string }
->('booking/getById', async (bookingId, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.get(
-      `${API_URL}${SLICE_URL}/${bookingId}`
-    );
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to fetch booking'
-    );
-  }
-});
 
 const bookingSlice = createSlice({
   name: 'booking',

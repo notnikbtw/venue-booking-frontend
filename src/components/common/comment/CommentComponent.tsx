@@ -1,7 +1,7 @@
 import { useAppDispatch, useAppSelector } from '@api/hooks';
 import { Card } from '@components/ui/card';
 import { useCallback, useEffect, useRef } from 'react';
-import { getUserById } from '@api/slices/userSlice';
+import { getUserById } from '@/api/user/user.actions';
 import { Skeleton } from '@components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@components/ui/avatar';
 import { numToStars } from '@hooks/useNumToStars';
@@ -9,8 +9,8 @@ import { EllipsisVertical, Star } from 'lucide-react';
 import {
   getCommentsByEstablishment,
   deleteComment,
-} from '@api/slices/commentSlice';
-import { addError } from '@api/slices/errorSlice';
+} from '@/api/comment/comment.actions';
+import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import type { Role } from '@/types/common';
 import {

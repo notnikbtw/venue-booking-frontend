@@ -1,8 +1,11 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 import type { UserType } from '@/types/user';
-import axios from 'axios';
-import axiosInstance from '@api/axiosConfig';
-import type { RootState } from '@api/store';
+import {
+  register,
+  login,
+  logout,
+  refreshAccessToken,
+} from '@api/auth/auth.actions';
 
 interface AuthState {
   user: UserType | null;
@@ -19,88 +22,6 @@ const initialState: AuthState = {
   loading: false,
   error: null,
 };
-
-const API_URL = import.meta.env.VITE_API_URL;
-const SLICE_URL = '/auth';
-
-if (!API_URL) {
-  throw new Error('VITE_API_URL is not defined');
-}
-
-export const register = createAsyncThunk(
-  'auth/register',
-  async (
-    userData: {
-      name: string;
-      phoneNumber: string;
-      email: string;
-      password: string;
-    },
-    { rejectWithValue }
-  ) => {
-    try {
-      const response = await axios.post(
-        `${API_URL}${SLICE_URL}/register`,
-        userData
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response.data);
-    }
-  }
-);
-
-export const login = createAsyncThunk(
-  'auth/login',
-  async (
-    userData: { email: string; password: string },
-    { rejectWithValue }
-  ) => {
-    try {
-      const response = await axios.post(
-        `${API_URL}${SLICE_URL}/login`,
-        userData
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response.data);
-    }
-  }
-);
-
-export const refreshAccessToken = createAsyncThunk<
-  { accessToken: string; refreshToken: string },
-  void,
-  {
-    state: RootState;
-    rejectValue: { status?: number; message: string };
-  }
->('auth/refresh', async (_, { getState, rejectWithValue }) => {
-  try {
-    const { refreshToken } = getState().auth;
-    const response = await axios.post(`${API_URL}${SLICE_URL}/refresh`, {
-      refreshToken,
-    });
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue({
-      status: error.response?.status,
-      message:
-        error.response?.data?.message || error.message || 'Refresh failed',
-    });
-  }
-});
-
-export const logout = createAsyncThunk<void, void, { state: RootState }>(
-  'auth/logout',
-  async (_, { rejectWithValue }) => {
-    try {
-      await axiosInstance.post(`${API_URL}${SLICE_URL}/logout`);
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data || error.message);
-    }
-  }
-);
 
 const authSlice = createSlice({
   name: 'auth',

@@ -10,7 +10,7 @@ import { Button } from '@components/ui/button';
 import DropdownMenuItems from '@components/common/DropdownMenu';
 import { USER_MENU } from '@fixtures/sidebar.fixture';
 import { useAppDispatch } from '@api/hooks';
-import { logout } from '@api/slices/authSlice';
+import { logout } from '@api/auth/auth.actions';
 import { useNavigate } from 'react-router-dom';
 import { Skeleton } from '@components/ui/skeleton';
 import { SidebarMenuButton } from '@components/ui/sidebar';

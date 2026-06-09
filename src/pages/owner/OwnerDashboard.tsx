@@ -5,14 +5,14 @@ import {
   createEstablishment,
   deleteEstablishment,
   updateEstablishment,
-} from '@api/slices/establishmentSlice';
+} from '@/api/establishment/establishment.actions';
 import { useAppDispatch, useAppSelector } from '@api/hooks';
 import { useEffect } from 'react';
 import EstablishmentColumns from '@components/tableColumns/establishmentColumns';
 import EditEstablishmentDialog from '@components/common/dialog/EditEstablishment';
 import EstablishmentBookingsDialog from '@components/common/dialog/EstablishmentBookings';
 import { DropdownMenuSeparator } from '@components/ui/dropdown-menu';
-import { getBookingsByEstablishment } from '@api/slices/bookingSlice';
+import { getBookingsByEstablishment } from '@/api/booking/booking.actions';
 import {
   Card,
   CardContent,
@@ -27,11 +27,11 @@ import {
   InputGroupInput,
 } from '@components/ui/input-group';
 import { Search } from 'lucide-react';
-import { addError } from '@api/slices/errorSlice';
+import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import CreateEstablishmentDialog from '@components/common/dialog/CreateEstablishment';
 import AppDialogComponent from '@components/common/alert/ConfirmDialog';
-import { getAllEstablishmentTypes } from '@api/slices/establishmentTypeSlice';
+import { getAllEstablishmentTypes } from '@/api/establishmentType/establishmentType.actions';
 
 const OwnerDashboard = () => {
   const dispatch = useAppDispatch();

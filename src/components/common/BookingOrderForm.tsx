@@ -4,8 +4,8 @@ import { Input } from '@components/ui/input';
 import { useState, forwardRef, useImperativeHandle } from 'react';
 import type { BookingOrderFormRef } from '@/types/establishment';
 import { useAppDispatch } from '@api/hooks';
-import { createBooking } from '@api/slices/bookingSlice';
-import { addError } from '@api/slices/errorSlice';
+import { createBooking } from '@/api/booking/booking.actions';
+import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 
 type BookingOrderProps = {

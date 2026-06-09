@@ -1,7 +1,10 @@
-import type { ScheduleDays, ScheduleType } from '@/types/schedule';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
-import axiosInstance from '@api/axiosConfig';
+import { createSlice } from '@reduxjs/toolkit';
+import type { ScheduleType } from '@/types/schedule';
+import {
+  createSchedule,
+  getSchedulesByEstablishment,
+  deleteSchedules,
+} from '@/api/schedule/schedule.actions';
 
 interface ScheduleState {
   schedule: Record<number, ScheduleType[]>;
@@ -14,65 +17,6 @@ const initialState: ScheduleState = {
   loading: false,
   error: null,
 };
-
-const API_URL = import.meta.env.VITE_API_URL;
-const SLICE_URL = '/schedule';
-
-if (!API_URL) {
-  throw new Error('VITE_API_URL is not defined');
-}
-
-export const createSchedule = createAsyncThunk<
-  ScheduleType,
-  {
-    day: ScheduleDays;
-    openTime: string;
-    closeTime: string;
-    establishmentId: number;
-  },
-  { rejectValue: string }
->('schedule/create', async (data, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.post(`${API_URL}${SLICE_URL}`, data);
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to create schedule'
-    );
-  }
-});
-
-export const getSchedulesByEstablishment = createAsyncThunk<
-  ScheduleType[],
-  number,
-  { rejectValue: string }
->('schedule/id', async (establishmentId, { rejectWithValue }) => {
-  try {
-    const response = await axios.get(
-      `${API_URL}${SLICE_URL}/${establishmentId}`
-    );
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failder to get schedules'
-    );
-  }
-});
-
-export const deleteSchedules = createAsyncThunk<
-  number,
-  number,
-  { rejectValue: string }
->('schedule/delete', async (id, { rejectWithValue }) => {
-  try {
-    await axiosInstance.delete(`${API_URL}${SLICE_URL}/${id}`);
-    return id;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failder to delete schedules'
-    );
-  }
-});
 
 const scheduleSlice = createSlice({
   name: 'schedule',

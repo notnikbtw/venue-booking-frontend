@@ -5,8 +5,8 @@ import React, { useEffect } from 'react';
 import AppSidebar from '@components/layout/Sidebar';
 import { Spinner } from '@components/ui/spinner';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
-import { getCurrentUser } from '@api/slices/userSlice';
-import { addError } from '@api/slices/errorSlice';
+import { getCurrentUser } from '@/api/user/user.actions';
+import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import ErrorComponent from '@components/common/ErrorComponent';
 import { Toaster } from 'sonner';
@@ -45,7 +45,7 @@ const LayoutPage = ({ children }: { children: React.ReactNode }) => {
             avatar={user?.avatarUrl || 'avatar'}
             email={user?.email || 'Guest'}
           />
-          <main className="flex-1 w-full max-w-7xl mx-auto px-4">
+          <main className="flex flex-1 flex-col w-full max-w-7xl mx-auto px-6">
             <ErrorComponent />
             <Toaster position="top-right" theme="system" />
             {loading && <Spinner />}

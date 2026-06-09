@@ -1,13 +1,19 @@
-import {
-  createAsyncThunk,
-  createSlice,
-  type PayloadAction,
-} from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { EstablishmentType } from '@/types/establishment';
-import axios from 'axios';
-import axiosInstance from '@api/axiosConfig';
 import type { PageType, PaginationType } from '@/types/pagination';
-import { addFavorite, removeFavorite } from '@api/slices/favoritesSlice';
+import { addFavorite, removeFavorite } from '@/api/favorites/favorites.actions';
+import {
+  createEstablishment,
+  getNearbyEstablishments,
+  getAllEstablishments,
+  getEstablishmentById,
+  getEstablishmentByOwner,
+  updateEstablishment,
+  deleteEstablishment,
+  getEstablishmentComments,
+  addFeatureToEstablishment,
+  removeFeatureFromEstablishment,
+} from '@/api/establishment/establishment.actions';
 
 interface EstablishmentState {
   establishments: EstablishmentType[];
@@ -24,265 +30,6 @@ const initialState: EstablishmentState = {
   error: null,
   meta: null,
 };
-
-type GetAllEstablishmentsParams = {
-  page?: number;
-  take?: number;
-  search?: string;
-  order?: 'ASC' | 'DESC';
-  sortBy?: 'avgRating' | 'commentsCount' | 'weightedRating';
-  minRating?: number;
-  typeId?: number;
-};
-
-const API_URL = import.meta.env.VITE_API_URL;
-const SLICE_URL = '/establishment';
-
-if (!API_URL) {
-  throw new Error('VITE_API_URL is not defined');
-}
-
-export const createEstablishment = createAsyncThunk(
-  'establishment/create',
-  async (
-    data: {
-      name: string;
-      description: string;
-      totalSeats: number;
-      typeId: number;
-      coverPhoto: File | null;
-      photos: File[];
-      city: string;
-      street: string;
-      building: string;
-      zipCode: string;
-    },
-    { rejectWithValue }
-  ) => {
-    try {
-      const body = new FormData();
-      Object.entries(data).forEach(([keyframes, value]) => {
-        if (value == undefined || value === null) return;
-
-        if (keyframes === 'photos' && Array.isArray(value)) {
-          value.forEach((photo: File) => body.append('photos', photo));
-        } else if (value instanceof File) {
-          body.append(keyframes, value);
-        } else {
-          body.append(keyframes, String(value));
-        }
-      });
-
-      const response = await axiosInstance.post(`${API_URL}${SLICE_URL}`, body);
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
-
-export const getNearbyEstablishments = createAsyncThunk(
-  'establishment/nearby',
-  async (
-    {
-      page = 1,
-      take = 9,
-      order = 'DESC',
-      sortBy = 'weightedRating',
-      search = '',
-      lat,
-      lng,
-      radius,
-    }: {
-      page?: number;
-      take?: number;
-      order?: 'ASC' | 'DESC';
-      sortBy?: string;
-      search?: string;
-      lat: number;
-      lng: number;
-      radius: number;
-    },
-    { rejectWithValue }
-  ) => {
-    try {
-      const response = await axiosInstance.get(
-        `${API_URL}${SLICE_URL}/nearby`,
-        {
-          params: { page, take, order, sortBy, search, lat, lng, radius },
-        }
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
-
-export const getAllEstablishments = createAsyncThunk(
-  'establishment/getAll',
-  async (
-    {
-      page = 1,
-      take = 9,
-      order = 'DESC',
-      sortBy = 'weightedRating',
-      search = '',
-      minRating,
-      typeId,
-    }: GetAllEstablishmentsParams,
-    { rejectWithValue }
-  ) => {
-    try {
-      const response = await axiosInstance.get(`${API_URL}${SLICE_URL}`, {
-        params: {
-          page,
-          take,
-          order,
-          sortBy,
-          ...(search && { search }),
-          ...(minRating && { minRating }),
-          ...(typeId && { typeId }),
-        },
-      });
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response.data);
-    }
-  }
-);
-
-export const getEstablishmentById = createAsyncThunk(
-  'establishment/id',
-  async (id: number, { rejectWithValue }) => {
-    try {
-      const response = await axiosInstance.get(`${API_URL}${SLICE_URL}/${id}`);
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response.data);
-    }
-  }
-);
-
-export const getEstablishmentByOwner = createAsyncThunk<
-  EstablishmentType[],
-  void,
-  { rejectValue: string }
->('establishment/owner', async (_, { rejectWithValue }) => {
-  try {
-    const response = await axiosInstance.get(`${API_URL}${SLICE_URL}/me`);
-    return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response.data);
-  }
-});
-
-export const updateEstablishment = createAsyncThunk(
-  'establishment/update',
-  async (
-    {
-      id,
-      data,
-    }: {
-      id: number;
-      data: {
-        name?: string;
-        address?: string;
-        description?: string;
-        totalSeats?: number;
-        typeId?: number;
-        coverPhoto?: File | null;
-        photos?: File[];
-        city?: string;
-        street?: string;
-        building?: string;
-        zipCode?: string;
-      };
-    },
-    { rejectWithValue }
-  ) => {
-    try {
-      const body = new FormData();
-      Object.entries(data).forEach(([key, value]) => {
-        if (value == undefined || value === null) return;
-
-        if (key == 'photos' && Array.isArray(value)) {
-          value.forEach((photo: File) => body.append('photos', photo));
-        } else if (value instanceof File) {
-          body.append(key, value);
-        } else {
-          body.append(key, String(value));
-        }
-      });
-
-      const response = await axiosInstance.patch(
-        `${API_URL}${SLICE_URL}/${id}`,
-        body
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
-
-export const deleteEstablishment = createAsyncThunk(
-  'establishment/delete',
-  async (id: number, { rejectWithValue }) => {
-    try {
-      await axiosInstance.delete(`${API_URL}${SLICE_URL}/${id}`);
-      return id;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
-
-export const getEstablishmentComments = createAsyncThunk(
-  'establishment/getComments',
-  async (id: number, { rejectWithValue }) => {
-    try {
-      const response = await axios.get(`${API_URL}${SLICE_URL}/${id}/comments`);
-      return { id, comments: response.data };
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
-
-export const addFeatureToEstablishment = createAsyncThunk(
-  'establishment/addFeature',
-  async (
-    { id, featureId }: { id: number; featureId: number },
-    { rejectWithValue }
-  ) => {
-    try {
-      const response = await axiosInstance.post(
-        `${API_URL}${SLICE_URL}/${id}/features/${featureId}`
-      );
-      return { id, feature: response.data };
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
-
-export const removeFeatureFromEstablishment = createAsyncThunk(
-  'establishment/removeFeature',
-  async (
-    { id, featureId }: { id: number; featureId: number },
-    { rejectWithValue }
-  ) => {
-    try {
-      await axiosInstance.delete(
-        `${API_URL}${SLICE_URL}/${id}/features/${featureId}`
-      );
-      return { id, featureId };
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
-    }
-  }
-);
 
 const establishmentSlice = createSlice({
   name: 'establishment',
@@ -513,5 +260,6 @@ const establishmentSlice = createSlice({
   },
 });
 
-export const { clearEstablishments } = establishmentSlice.actions;
+export const { clearEstablishments, clearSelectedEstablishment } =
+  establishmentSlice.actions;
 export default establishmentSlice.reducer;
