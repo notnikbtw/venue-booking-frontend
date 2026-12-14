@@ -13,7 +13,7 @@ export const AUTHORIZATION = {
   login: {
     header: {
       title: 'Welcome back',
-      text: 'Sign up to get started',
+      text: 'Sign in to manage your bookings',
     },
     link: {
       text: "Don't have an account?",

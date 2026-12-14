@@ -7,13 +7,13 @@ import { store } from '@api/store.ts';
 import '@/index.css';
 import AppRoutes from '@/AppRoutes';
 import CrashFallback from '@components/common/CrashFallback';
+import ScrollToTop from '@components/common/ScrollToTop';
 
 createRoot(document.getElementById('root')!).render(
-  // Also catches a lazy page whose chunk no longer exists after a redeploy,
-  // and offers a reload that fetches the new version.
   <Sentry.ErrorBoundary fallback={<CrashFallback />}>
     <Provider store={store}>
       <BrowserRouter>
+        <ScrollToTop />
         <AppRoutes />
       </BrowserRouter>
     </Provider>
