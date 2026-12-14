@@ -4,6 +4,9 @@ type SentryModule = ReturnType<
 type SentryTask = (sentry: SentryModule) => void;
 
 const dsn = import.meta.env.VITE_SENTRY_DSN;
+
+/** Whether errors are sent to Sentry in this build. */
+export const isErrorReportingEnabled = Boolean(dsn);
 const MAX_QUEUED = 100;
 
 let sentry: SentryModule | null = null;

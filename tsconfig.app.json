@@ -33,5 +33,5 @@
       "@fixtures/*": ["src/fixtures/*"]
     }
   },
-  "include": ["src", "src/instrument.ts"]
+  "include": ["src"]
 }
