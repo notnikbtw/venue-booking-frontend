@@ -90,9 +90,9 @@ const VenuesMapContent = () => {
   }, [establishments, schedule, dispatch]);
 
   return (
-    <div className="flex flex-col h-full lg:flex-row gap-4 p-4 w-full">
+    <div className="flex flex-col h-full lg:flex-row gap-stack w-full">
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex items-center gap-2 mb-stack">
           <InputGroup className="flex-1">
             <InputGroupInput
               placeholder="Search venues..."
@@ -126,7 +126,7 @@ const VenuesMapContent = () => {
             Showing your saved favorites
           </p>
         )}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-stack w-full">
           {loading ? (
             <div className="col-span-full flex justify-center items-center py-12">
               <Spinner />
@@ -171,7 +171,7 @@ const VenuesMapContent = () => {
         )}
       </div>
       <div className="lg:w-65 xl:w-70">
-        <div className="sticky top-4">
+        <div className="lg:sticky lg:top-20">
           <FiltrationComponent onFilter={handleFilter} />
         </div>
       </div>
@@ -182,7 +182,7 @@ const VenuesMapContent = () => {
 const VenuesMapPage = () => (
   <LayoutPage>
     <MapProvider>
-      <div className="flex flex-col h-full">
+      <div className="flex flex-col h-full gap-block">
         <div className="w-full h-64 md:h-80 lg:h-96">
           <MapComponent />
         </div>

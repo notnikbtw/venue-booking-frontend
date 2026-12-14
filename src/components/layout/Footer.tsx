@@ -17,7 +17,7 @@ const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer className="border-t">
-      <div className="flex flex-col sm:flex-row justify-between items-center gap-4 p-4 sm:px-6">
+      <div className="flex flex-col sm:flex-row justify-between items-center gap-4 py-4 px-gutter">
         <WebsiteLogo
           image={image}
           imageTitle={imageTitle}

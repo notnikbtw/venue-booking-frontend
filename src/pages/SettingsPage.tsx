@@ -103,8 +103,8 @@ const SettingsPage = () => {
 
   return (
     <LayoutPage>
-      <div className="max-w-4xl mx-auto py-10 px-4">
-        <div className="mb-8">
+      <div className="max-w-4xl mx-auto w-full">
+        <div className="mb-block">
           <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
           <p className="text-sm text-muted-foreground mt-1">
             Manage your account and view your activity.

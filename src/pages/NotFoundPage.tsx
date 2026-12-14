@@ -22,7 +22,7 @@ const NotFoundPage = () => {
 
   return (
     <LayoutPage>
-      <div className="min-h-[80vh] flex items-center justify-center px-4">
+      <div className="min-h-[70vh] flex items-center justify-center">
         <div className="max-w-2xl w-full text-center">
           <div className="relative mb-8">
             <h1

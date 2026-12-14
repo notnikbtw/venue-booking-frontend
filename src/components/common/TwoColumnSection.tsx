@@ -11,7 +11,7 @@ export const TwoColumnSection = ({
   left,
   right,
   className,
-  gridClass = 'lg:grid-cols-2 gap-16 items-center',
+  gridClass = 'lg:grid-cols-2 gap-section items-center',
 }: TwoColumnSectionProps) => {
   return (
     <div className={cn('grid', gridClass, className)}>

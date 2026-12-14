@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Badge } from '@components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -8,6 +9,8 @@ export type IconCardProps = {
   description: string;
   badge?: string;
   className?: string;
+  id?: string;
+  children?: ReactNode;
 };
 
 export const IconCard = ({
@@ -16,9 +19,12 @@ export const IconCard = ({
   description,
   badge,
   className,
+  id,
+  children,
 }: IconCardProps) => {
   return (
     <div
+      id={id}
       className={cn(
         'relative p-6 rounded-xl border group transition-all duration-200',
         className
@@ -29,6 +35,7 @@ export const IconCard = ({
       <p className="text-sm text-muted-foreground leading-relaxed mb-4">
         {description}
       </p>
+      {children}
       {badge && (
         <Badge variant="secondary" className="text-xs">
           {badge}

@@ -9,6 +9,22 @@ import {
   UserCheck,
   Building2,
 } from 'lucide-react';
+import type { ResponsiveImage } from '@/types/image';
+import venue1Sm from '@/assets/carousel/venue-1-sm.webp';
+import venue1Md from '@/assets/carousel/venue-1-md.webp';
+import venue1Lg from '@/assets/carousel/venue-1-lg.webp';
+import venue2Sm from '@/assets/carousel/venue-2-sm.webp';
+import venue2Md from '@/assets/carousel/venue-2-md.webp';
+import venue2Lg from '@/assets/carousel/venue-2-lg.webp';
+import venue3Sm from '@/assets/carousel/venue-3-sm.webp';
+import venue3Md from '@/assets/carousel/venue-3-md.webp';
+import venue3Lg from '@/assets/carousel/venue-3-lg.webp';
+import venue4Sm from '@/assets/carousel/venue-4-sm.webp';
+import venue4Md from '@/assets/carousel/venue-4-md.webp';
+import venue4Lg from '@/assets/carousel/venue-4-lg.webp';
+import venue5Sm from '@/assets/carousel/venue-5-sm.webp';
+import venue5Md from '@/assets/carousel/venue-5-md.webp';
+import venue5Lg from '@/assets/carousel/venue-5-lg.webp';
 
 export const HERO_STATS = [
   { num: '500+', label: 'Establishments' },
@@ -16,12 +32,37 @@ export const HERO_STATS = [
   { num: '4.8★', label: 'Average rating' },
 ] as const;
 
-export const CAROUSEL_IMAGES = [
-  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',
-  'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',
-  'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',
-  'https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=800&q=80',
-  'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80',
+export const CAROUSEL_IMAGES: ResponsiveImage[] = [
+  {
+    sm: venue1Sm,
+    md: venue1Md,
+    lg: venue1Lg,
+    alt: 'Modern restaurant hall with dark chairs and gold slatted partitions',
+  },
+  {
+    sm: venue2Sm,
+    md: venue2Md,
+    lg: venue2Lg,
+    alt: 'Industrial-style café with exposed ceiling and wooden tables',
+  },
+  {
+    sm: venue3Sm,
+    md: venue3Md,
+    lg: venue3Lg,
+    alt: 'Plated dish served at a candlelit dinner table',
+  },
+  {
+    sm: venue4Sm,
+    md: venue4Md,
+    lg: venue4Lg,
+    alt: 'Cosy dining room with green booths and hanging plants',
+  },
+  {
+    sm: venue5Sm,
+    md: venue5Md,
+    lg: venue5Lg,
+    alt: 'Waterfront terrace with tables overlooking the mountains',
+  },
 ];
 
 export const FEATURES = [

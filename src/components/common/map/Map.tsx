@@ -69,11 +69,11 @@ const MapComponent: React.FC<MapProps> = ({
           }}
           onCloseClick={() => setSelectedId(null)}
         >
-          <div className="p-1 max-w-[200px]">
+          <div className="p-1 max-w-50">
             <img
               src={selected.coverPhoto}
               alt={selected.name}
-              className="w-full h-20 object-cover rounded mb-2"
+              className="w-full h-20 object-cover rounded-sm mb-2"
             />
             <p className="font-semibold text-sm">{selected.name}</p>
             <p className="text-xs text-gray-500">{selected.address}</p>

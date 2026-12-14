@@ -1,12 +1,13 @@
+import logo from '@/assets/logo.webp';
+
 export const FOOTER = {
-  image: 'https://placehold.co/50x50',
+  image: logo,
   imageTitle: 'Company logo',
   imageLink: '/',
   quickLinks: [
     { title: 'Home', path: '/' },
+    { title: 'Help & Contact', path: '/help' },
     { title: 'Privacy policy', path: '/privacy' },
-    { title: 'Contact', path: '/contact' },
     { title: 'Settings', path: '/settings' },
-    { title: 'Support / Help', path: '/support' },
   ],
 };

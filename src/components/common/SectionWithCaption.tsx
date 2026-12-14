@@ -23,7 +23,7 @@ export const SectionWithCaption = ({
       whileInView="visible"
       variants={fadeInUp}
       viewport={{ once: true, margin: viewportMargin }}
-      className={cn('px-4 pb-20', className)}
+      className={className}
     >
       <div className={cn(contentClassName)}>{children}</div>
       {caption && (

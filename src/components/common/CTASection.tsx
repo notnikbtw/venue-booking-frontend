@@ -20,10 +20,7 @@ export const CTASection = ({
 }: CTASectionProps) => {
   return (
     <section
-      className={cn(
-        'py-24 px-4 text-center relative overflow-hidden',
-        className
-      )}
+      className={cn('py-block text-center relative overflow-hidden', className)}
     >
       {withGradient && (
         <div
