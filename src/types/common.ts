@@ -14,10 +14,4 @@ export type WebsiteLogoProps = {
 export type Role = (typeof ROLES)[keyof typeof ROLES];
 
 export type InputType =
-  | 'text'
-  | 'password'
-  | 'email'
-  | 'file'
-  | 'image'
-  | 'search'
-  | 'number';
+  'text' | 'password' | 'email' | 'file' | 'image' | 'search' | 'number';
