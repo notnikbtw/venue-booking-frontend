@@ -45,7 +45,7 @@ const LayoutPage = ({ children }: { children: React.ReactNode }) => {
             avatar={user?.avatarUrl || 'avatar'}
             email={user?.email || 'Guest'}
           />
-          <main className="flex flex-1 flex-col w-full max-w-7xl mx-auto px-6">
+          <main className="flex flex-1 flex-col w-full max-w-7xl mx-auto px-gutter py-page">
             <ErrorComponent />
             <Toaster position="top-right" theme="system" />
             {loading && <Spinner />}

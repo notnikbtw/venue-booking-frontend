@@ -68,7 +68,7 @@ const LoginPage: React.FC<AuthorizationProps> = ({
   return (
     <LayoutPage>
       <div className="flex flex-1 items-center justify-center">
-        <Card className="p-6 my-10 w-full max-w-sm">
+        <Card className="p-6 w-full max-w-sm">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold">{header.title}</h2>
             <p className="mt-2 text-gray-500">{header.text}</p>

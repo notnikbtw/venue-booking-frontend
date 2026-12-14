@@ -90,7 +90,7 @@ const VenuesMapContent = () => {
   }, [establishments, schedule, dispatch]);
 
   return (
-    <div className="flex flex-col h-full lg:flex-row gap-4 p-4 w-full">
+    <div className="flex flex-col h-full lg:flex-row gap-stack w-full">
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-4">
           <InputGroup className="flex-1">

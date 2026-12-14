@@ -34,7 +34,7 @@ export const MapCard = ({
             <MapComponent />
           </div>
         </MapProvider>
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs tracking-widest uppercase px-4 py-2 rounded">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs tracking-widest uppercase px-4 py-2 rounded-sm">
           {mapLabel}
         </div>
       </div>

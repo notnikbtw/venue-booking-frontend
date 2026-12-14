@@ -54,7 +54,7 @@ const AdminDashboard = () => {
 
   return (
     <LayoutPage>
-      <div className="space-y-6 p-6">
+      <div className="space-y-block">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
           <p className="text-muted-foreground mt-1">

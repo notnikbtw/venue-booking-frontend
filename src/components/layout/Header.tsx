@@ -22,10 +22,10 @@ const Header: React.FC<HeaderProps> = ({ username, role, avatar, email }) => {
   return (
     <header
       className="
-        flex items-center gap-4 px-4 border-b justify-between
-        sticky top-0 z-10 min-h-[64px]
-        backdrop-blur-sm bg-[var(--primary-background)]/90
-        text-[var(--primary-text)]
+        flex items-center gap-4 px-gutter border-b justify-between
+        sticky top-0 z-10 min-h-16
+        backdrop-blur-sm bg-(--primary-background)/90
+        text-(--primary-text)
       "
     >
       <div className="flex items-center gap-3">
