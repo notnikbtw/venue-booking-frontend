@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { fadeInUp } from '@/lib/motion';
 import { defaultViewport } from '@/lib/motion';
 import { cn } from '@/lib/utils';
@@ -30,7 +30,7 @@ export const CTASection = ({
           }}
         />
       )}
-      <motion.h2
+      <m.h2
         initial="hidden"
         whileInView="visible"
         viewport={defaultViewport}
@@ -39,9 +39,9 @@ export const CTASection = ({
         style={{ fontSize: 'clamp(2rem, 5vw, 3.8rem)' }}
       >
         {title}
-      </motion.h2>
+      </m.h2>
       {subtitle && (
-        <motion.p
+        <m.p
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
@@ -50,7 +50,7 @@ export const CTASection = ({
           className="text-muted-foreground max-w-md mx-auto mb-10 leading-relaxed"
         >
           {subtitle}
-        </motion.p>
+        </m.p>
       )}
       <div className="flex flex-wrap gap-3 justify-center items-center flex-col">
         {children}

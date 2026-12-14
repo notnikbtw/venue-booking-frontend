@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { cn } from '@/lib/utils';
 
 type AvatarShowcaseProps = {
@@ -30,7 +30,7 @@ export const AvatarShowcase = ({
       )}
     >
       {sources.map((src, i) => (
-        <motion.img
+        <m.img
           key={i}
           src={src}
           alt={`avatar-${i}`}

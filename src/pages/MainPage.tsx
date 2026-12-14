@@ -2,7 +2,7 @@ import LayoutPage from '@/layoutPage';
 import { CarouselComponent } from '@components/common/CarouselComponent';
 import { Badge } from '@components/ui/badge';
 import { Separator } from '@components/ui/separator';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   BOOKING_STEPS,
   ROLES,
@@ -33,7 +33,7 @@ const MainPage = () => {
               title="Every dinner"
               highlight="starts with a reservation"
             />
-            <motion.p
+            <m.p
               initial="hidden"
               animate="visible"
               custom={2}
@@ -42,7 +42,7 @@ const MainPage = () => {
             >
               Discover restaurants, cafés, and experiences near you. Book a
               table, and explore the map.
-            </motion.p>
+            </m.p>
             <CTAButtons />
             <StatsRow stats={[...HERO_STATS]} className="mt-14" />
           </div>
@@ -60,7 +60,7 @@ const MainPage = () => {
           <TwoColumnSection
             left={
               <>
-                <motion.div
+                <m.div
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
@@ -72,7 +72,7 @@ const MainPage = () => {
                     title="Three steps to your"
                     highlight="perfect table"
                   />
-                </motion.div>
+                </m.div>
                 <NumberedStepList steps={BOOKING_STEPS} />
               </>
             }
@@ -83,7 +83,7 @@ const MainPage = () => {
         <Separator />
 
         <section>
-          <motion.div
+          <m.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -95,7 +95,7 @@ const MainPage = () => {
               title="One platform, "
               highlight="every role"
             />
-          </motion.div>
+          </m.div>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-stack">
             {ROLES.map(role => (
               <IconCard
@@ -114,7 +114,7 @@ const MainPage = () => {
         <section>
           <TwoColumnSection
             left={
-              <motion.div
+              <m.div
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
@@ -141,7 +141,7 @@ const MainPage = () => {
                     </Badge>
                   ))}
                 </div>
-              </motion.div>
+              </m.div>
             }
             right={
               <AvatarShowcase

@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { fadeInUp } from '@/lib/motion';
@@ -22,7 +22,7 @@ export const MapCard = ({
   className,
 }: MapCardProps) => {
   return (
-    <motion.div
+    <m.div
       initial="hidden"
       whileInView="visible"
       viewport={defaultViewport}
@@ -49,6 +49,6 @@ export const MapCard = ({
           {caption}
         </p>
       )}
-    </motion.div>
+    </m.div>
   );
 };

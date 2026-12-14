@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { fadeInUp } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
@@ -18,7 +18,7 @@ export const SectionWithCaption = ({
   contentClassName,
 }: SectionWithCaptionProps) => {
   return (
-    <motion.section
+    <m.section
       initial="hidden"
       whileInView="visible"
       variants={fadeInUp}
@@ -31,6 +31,6 @@ export const SectionWithCaption = ({
           {caption}
         </p>
       )}
-    </motion.section>
+    </m.section>
   );
 };

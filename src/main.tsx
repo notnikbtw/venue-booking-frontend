@@ -1,21 +1,29 @@
-import '@/instrument.ts';
-import * as Sentry from '@sentry/react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
+import { LazyMotion } from 'motion/react';
 import { store } from '@api/store.ts';
 import '@/index.css';
+import { initErrorReporting } from '@/lib/sentry';
 import AppRoutes from '@/AppRoutes';
 import CrashFallback from '@components/common/CrashFallback';
+import ErrorBoundary from '@components/common/ErrorBoundary';
 import ScrollToTop from '@components/common/ScrollToTop';
 
+initErrorReporting();
+
+const loadMotionFeatures = () =>
+  import('@/lib/motion-features').then(module => module.default);
+
 createRoot(document.getElementById('root')!).render(
-  <Sentry.ErrorBoundary fallback={<CrashFallback />}>
+  <ErrorBoundary fallback={<CrashFallback />}>
     <Provider store={store}>
-      <BrowserRouter>
-        <ScrollToTop />
-        <AppRoutes />
-      </BrowserRouter>
+      <LazyMotion features={loadMotionFeatures} strict>
+        <BrowserRouter>
+          <ScrollToTop />
+          <AppRoutes />
+        </BrowserRouter>
+      </LazyMotion>
     </Provider>
-  </Sentry.ErrorBoundary>
+  </ErrorBoundary>
 );
