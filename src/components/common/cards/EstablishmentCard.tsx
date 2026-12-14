@@ -16,6 +16,7 @@ import { getEstablishmentStatus } from '@hooks/useSchedule';
 import { useMemo } from 'react';
 import EstablishmentAddress from '@components/common/EstablishmentAdress';
 import AppDialogComponent from '@components/common/alert/ConfirmDialog';
+import venuePlaceholder from '@/assets/venue-placeholder.svg';
 
 type EstablishmentCardProps = {
   establishment: EstablishmentType;
@@ -56,10 +57,7 @@ const EstablishmentCard = ({
         )}
         <Link to={`/establishment/${establishment.id}`}>
           <img
-            src={
-              establishment.coverPhoto ||
-              'https://placehold.co/600x400?text=No+Image'
-            }
+            src={establishment.coverPhoto || venuePlaceholder}
             alt={establishment.name}
             className="w-full h-full object-cover transition-transform"
             onLoad={() => setImageLoaded(true)}

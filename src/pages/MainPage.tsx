@@ -49,7 +49,7 @@ const MainPage = () => {
         </section>
 
         <SectionWithCaption caption="Featured establishments across Ukraine">
-          <div className="w-full max-h-105 overflow-hidden rounded-xl border-1 border-orange-900">
+          <div className="w-full overflow-hidden border border-orange-900">
             <CarouselComponent images={CAROUSEL_IMAGES} />
           </div>
         </SectionWithCaption>
