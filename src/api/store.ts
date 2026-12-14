@@ -10,27 +10,12 @@ import scheduleSlice from '@/api/schedule/schedule.slice';
 import establishmentTypeSlice from '@/api/establishmentType/establishmentType.slice';
 import moderatorsSlice from '@/api/moderator/moderator.slice';
 import favoritesSlice from '@/api/favorites/favorites.slice';
+import { notificationsMiddleware } from '@/api/notifications';
 
 const sentryReduxEnhancer = Sentry.createReduxEnhancer({
-  actionTransformer: action => {
-    const filtered = { ...action };
-
-    if (action.type === 'register' || action.type === 'login') {
-      return {
-        ...action,
-        payload: {
-          ...action.payload,
-          password: null,
-          confirmPassword: null,
-        },
-      };
-    }
-    if ('password' in filtered) filtered.password = null;
-    if ('accessToken' in filtered) filtered.accessToken = null;
-    if ('refreshToken' in filtered) filtered.refreshToken = null;
-    if ('phoneNumber' in filtered) filtered.phoneNumber = null;
-    return filtered;
-  },
+  // Thunk arguments (meta.arg) and responses (payload) carry passwords, tokens
+  // and phone numbers, so breadcrumbs keep only the action type.
+  actionTransformer: action => ({ type: action.type }),
   stateTransformer: state => {
     const { auth, users, ...rest } = state;
 
@@ -63,6 +48,8 @@ export const store = configureStore({
     moderotors: moderatorsSlice,
     favorites: favoritesSlice,
   },
+  middleware: getDefaultMiddleware =>
+    getDefaultMiddleware().prepend(notificationsMiddleware.middleware),
   enhancers: getDefaultEnhancers =>
     getDefaultEnhancers().concat(sentryReduxEnhancer),
 });
