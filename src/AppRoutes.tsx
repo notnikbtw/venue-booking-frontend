@@ -10,6 +10,7 @@ import MainPage from '@pages/MainPage';
 const VenuesMapPage = lazy(() => import('@pages/VenuesMapPage'));
 const VenuePage = lazy(() => import('@pages/VenuePage'));
 const HelpPage = lazy(() => import('@pages/HelpPage'));
+const PrivacyPage = lazy(() => import('@pages/PrivacyPage'));
 const LoginPage = lazy(() => import('@pages/auth/LoginPage'));
 const RegisterPage = lazy(() => import('@pages/auth/RegisterPage'));
 const SettingsPage = lazy(() => import('@pages/SettingsPage'));
@@ -28,6 +29,7 @@ const AppRoutes = () => (
       <Route path="/explore" element={<VenuesMapPage />} />
       <Route path="/establishment/:id" element={<VenuePage />} />
       <Route path="/help" element={<HelpPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/settings" element={<ProtectedRoute />}>
