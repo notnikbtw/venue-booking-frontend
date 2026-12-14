@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getErrorMessage } from '@api/getErrorMessage';
 import type { EstablishmentType } from '@/types/establishment';
 import { establishmentTypeService } from '@/api/establishmentType/establishmentType.service';
 
@@ -10,9 +11,9 @@ export const getAllEstablishmentTypes = createAsyncThunk<
   try {
     const response = await establishmentTypeService.getAllEstablishmentTypes();
     return response.data;
-  } catch (error: any) {
+  } catch (error) {
     return rejectWithValue(
-      error.response?.data?.message || 'Failed to fetch establishment types'
+      getErrorMessage(error, 'Failed to fetch establishment types')
     );
   }
 });

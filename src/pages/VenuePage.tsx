@@ -73,7 +73,7 @@ const EstablishmentPage = () => {
 
   useEffect(() => {
     if (error) {
-      dispatch(addError(convertError(new Error(error))));
+      dispatch(addError(convertError(error)));
     }
   }, [error, dispatch]);
 

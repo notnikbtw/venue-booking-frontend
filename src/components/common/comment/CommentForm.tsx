@@ -12,6 +12,7 @@ import { ArrowUpIcon, MessageCircle, Star } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { addError } from '@/api/error/error.slice';
+import { convertError } from '@hooks/logger/errorConverter';
 import { validateCommentForm } from '@hooks/validation/comment';
 
 type CommentFormProps = {
@@ -61,14 +62,8 @@ const CommentForm = ({ establishmentId, role }: CommentFormProps) => {
         })
       ).unwrap();
       setFormData({ text: '', rating: 0 });
-    } catch (error: any) {
-      dispatch(
-        addError({
-          title: 'Error creating comment',
-          message: error.message || 'An error occurred',
-          type: 'error',
-        })
-      );
+    } catch (error) {
+      dispatch(addError(convertError(error, 'Could not post comment')));
     }
   };
 

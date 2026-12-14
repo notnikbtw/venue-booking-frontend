@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { validateLoginForm } from '@hooks/validation/authorization';
 import { Card } from '@components/ui/card';
 import { addError } from '@/api/error/error.slice';
+import { convertError } from '@hooks/logger/errorConverter';
 import { Eye, EyeOff, KeyRound, MailIcon } from 'lucide-react';
 
 const LoginPage: React.FC<AuthorizationProps> = ({
@@ -55,14 +56,8 @@ const LoginPage: React.FC<AuthorizationProps> = ({
         })
       ).unwrap();
       navigate('/explore');
-    } catch (error: any) {
-      dispatch(
-        addError({
-          title: 'Login Failed',
-          message: error.message || 'Invalid email or password',
-          type: 'error',
-        })
-      );
+    } catch (error) {
+      dispatch(addError(convertError(error, 'Login failed')));
     }
   };
 

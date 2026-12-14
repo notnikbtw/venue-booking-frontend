@@ -8,18 +8,9 @@ const ErrorComponent = () => {
   const errors = useAppSelector(state => state.errors.list);
 
   useEffect(() => {
-    errors.forEach(error => {
-      if (error.type === 'error') {
-        toast.error(error.title, {
-          description: error.message,
-        });
-      } else {
-        toast.success(error.title, {
-          description: error.message,
-        });
-      }
-
-      dispatch(clearError(error.id));
+    errors.forEach(({ id, type, title, message }) => {
+      toast[type](title, { description: message });
+      dispatch(clearError(id));
     });
   }, [errors, dispatch]);
 

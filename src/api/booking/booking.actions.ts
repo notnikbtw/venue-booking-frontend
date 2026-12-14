@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getErrorMessage } from '@api/getErrorMessage';
 import type { BookingType } from '@/types/booking';
 import { bookingService } from '@/api/booking/booking.service';
 import type { CreateBookingPayload } from '@/api/booking/booking.type';
@@ -11,10 +12,8 @@ export const createBooking = createAsyncThunk<
   try {
     const response = await bookingService.createBooking(data);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to create booking'
-    );
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error, 'Failed to create booking'));
   }
 });
 
@@ -26,10 +25,8 @@ export const getAllBookings = createAsyncThunk<
   try {
     const response = await bookingService.getAllBookings();
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to fetch bookings'
-    );
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error, 'Failed to fetch bookings'));
   }
 });
 
@@ -41,9 +38,9 @@ export const getCurrentUserBookings = createAsyncThunk<
   try {
     const response = await bookingService.getCurrentUserBookings();
     return response.data;
-  } catch (error: any) {
+  } catch (error) {
     return rejectWithValue(
-      error.response?.data?.message || 'Failed to fetch user bookings'
+      getErrorMessage(error, 'Failed to fetch user bookings')
     );
   }
 });
@@ -59,9 +56,9 @@ export const getBookingsByEstablishment = createAsyncThunk<
       const response =
         await bookingService.getBookingsByEstablishment(establishmentId);
       return response.data;
-    } catch (error: any) {
+    } catch (error) {
       return rejectWithValue(
-        error.response?.data?.message || 'Failed to fetch bookings'
+        getErrorMessage(error, 'Failed to fetch bookings')
       );
     }
   }
@@ -75,9 +72,7 @@ export const getBookingById = createAsyncThunk<
   try {
     const response = await bookingService.getBookingById(bookingId);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to fetch booking'
-    );
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error, 'Failed to fetch booking'));
   }
 });

@@ -1,4 +1,4 @@
-export type ErrorType = 'error' | 'warning' | 'info';
+export type ErrorType = 'error' | 'warning' | 'info' | 'success';
 
 export type UserError = {
   id: number;

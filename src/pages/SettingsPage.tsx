@@ -62,7 +62,7 @@ const SettingsPage = () => {
     if (!validateUsername(name)) {
       dispatch(
         addError({
-          title: 'Vaildation error',
+          title: 'Validation error',
           message: 'Incorrect username',
           type: 'error',
         })
@@ -76,7 +76,7 @@ const SettingsPage = () => {
     if (!validatePassword(newPassword) || newPassword !== confirmPassword) {
       dispatch(
         addError({
-          title: 'Vaildation error',
+          title: 'Validation error',
           message: 'Incorrect password',
           type: 'error',
         })

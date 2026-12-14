@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getErrorMessage } from '@api/getErrorMessage';
 import { favoritesService } from '@/api/favorites/favorites.service';
 
 export const addFavorite = createAsyncThunk(
@@ -7,8 +8,8 @@ export const addFavorite = createAsyncThunk(
     try {
       const response = await favoritesService.addFavorite(id);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -19,8 +20,8 @@ export const removeFavorite = createAsyncThunk(
     try {
       const response = await favoritesService.removeFavorite(id);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -31,8 +32,8 @@ export const getAllFavorites = createAsyncThunk(
     try {
       const response = await favoritesService.getAllFavorites();
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );

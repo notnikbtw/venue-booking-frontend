@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getErrorMessage } from '@api/getErrorMessage';
 import type { UserType } from '@/types/user';
 import type { PageType } from '@/types/pagination';
 import type { RootState } from '@api/store';
@@ -17,8 +18,8 @@ export const getCurrentUser = createAsyncThunk<
   try {
     const response = await userService.getCurrentUser();
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data || error.message);
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
   }
 });
 
@@ -30,8 +31,8 @@ export const getUserById = createAsyncThunk<
   try {
     const response = await userService.getUserById(id);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data);
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
   }
 });
 
@@ -43,8 +44,8 @@ export const getAllUsers = createAsyncThunk<
   try {
     const response = await userService.getAllUsers(params);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data);
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
   }
 });
 
@@ -56,8 +57,8 @@ export const updateCurrentUser = createAsyncThunk<
   try {
     const response = await userService.updateCurrentUser(data);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data);
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
   }
 });
 
@@ -69,8 +70,8 @@ export const updateUserById = createAsyncThunk<
   try {
     const response = await userService.updateUserById(payload);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data);
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
   }
 });
 
@@ -82,7 +83,7 @@ export const deleteUser = createAsyncThunk<
   try {
     const response = await userService.deleteUser(payload);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response?.data);
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
   }
 });
