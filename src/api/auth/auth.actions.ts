@@ -1,4 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { isAxiosError } from 'axios';
+import { getErrorMessage } from '@api/getErrorMessage';
 import type { RootState } from '@api/store';
 import { authService } from '@api/auth/auth.service';
 import type { RegisterPayload, LoginPayload } from '@api/auth/auth.type';
@@ -9,8 +11,8 @@ export const register = createAsyncThunk(
     try {
       const response = await authService.register(data);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -21,8 +23,8 @@ export const login = createAsyncThunk(
     try {
       const response = await authService.login(data);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -32,8 +34,8 @@ export const logout = createAsyncThunk<void, void, { state: RootState }>(
   async (_, { rejectWithValue }) => {
     try {
       await authService.logout();
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data || error.message);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -57,11 +59,10 @@ export const refreshAccessToken = createAsyncThunk<
 
     const response = await authService.refreshAccessToken(refreshToken);
     return response.data;
-  } catch (error: any) {
+  } catch (error) {
     return rejectWithValue({
-      status: error.response?.status,
-      message:
-        error.response?.data?.message || error.message || 'Refresh failed',
+      status: isAxiosError(error) ? error.response?.status : undefined,
+      message: getErrorMessage(error, 'Refresh failed'),
     });
   }
 });

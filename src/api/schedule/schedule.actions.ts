@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getErrorMessage } from '@api/getErrorMessage';
 import type { ScheduleType } from '@/types/schedule';
 import { scheduleService } from '@/api/schedule/schedule.service';
 import type { CreateSchedulePayload } from '@/api/schedule/schedule.type';
@@ -11,10 +12,8 @@ export const createSchedule = createAsyncThunk<
   try {
     const response = await scheduleService.createSchedule(data);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to create schedule'
-    );
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error, 'Failed to create schedule'));
   }
 });
 
@@ -27,10 +26,8 @@ export const getSchedulesByEstablishment = createAsyncThunk<
     const response =
       await scheduleService.getSchedulesByEstablishment(establishmentId);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failder to get schedules'
-    );
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error, 'Failder to get schedules'));
   }
 });
 
@@ -42,9 +39,9 @@ export const deleteSchedules = createAsyncThunk<
   try {
     await scheduleService.deleteSchedules(id);
     return id;
-  } catch (error: any) {
+  } catch (error) {
     return rejectWithValue(
-      error.response?.data?.message || 'Failder to delete schedules'
+      getErrorMessage(error, 'Failder to delete schedules')
     );
   }
 });

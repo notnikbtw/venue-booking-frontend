@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getErrorMessage } from '@api/getErrorMessage';
 import { moderatorService } from '@/api/moderator/moderator.service';
 import type {
   AddModeratorPayload,
@@ -12,8 +13,8 @@ export const getEstablishmentModerators = createAsyncThunk(
       const response =
         await moderatorService.getEstablishmentModerators(establishmentId);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -25,8 +26,8 @@ export const addEstablishmentModerator = createAsyncThunk(
       const response =
         await moderatorService.addEstablishmentModerator(payload);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -38,8 +39,8 @@ export const removeEstablishmentModerator = createAsyncThunk(
       const response =
         await moderatorService.removeEstablishmentModerator(payload);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );

@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getErrorMessage } from '@api/getErrorMessage';
 import type { EstablishmentType } from '@/types/establishment';
 import { establishmentService } from '@/api/establishment/establishment.service';
 import type {
@@ -16,8 +17,8 @@ export const createEstablishment = createAsyncThunk(
     try {
       const response = await establishmentService.createEstablishment(data);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -29,8 +30,8 @@ export const getNearbyEstablishments = createAsyncThunk(
       const response =
         await establishmentService.getNearbyEstablishments(params);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -41,8 +42,8 @@ export const getAllEstablishments = createAsyncThunk(
     try {
       const response = await establishmentService.getAllEstablishments(params);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -53,8 +54,8 @@ export const getEstablishmentById = createAsyncThunk(
     try {
       const response = await establishmentService.getEstablishmentById(id);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -67,8 +68,8 @@ export const getEstablishmentByOwner = createAsyncThunk<
   try {
     const response = await establishmentService.getEstablishmentByOwner();
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(error.response.data);
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
   }
 });
 
@@ -78,8 +79,8 @@ export const updateEstablishment = createAsyncThunk(
     try {
       const response = await establishmentService.updateEstablishment(payload);
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -90,8 +91,8 @@ export const deleteEstablishment = createAsyncThunk(
     try {
       await establishmentService.deleteEstablishment(id);
       return id;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -102,8 +103,8 @@ export const getEstablishmentComments = createAsyncThunk(
     try {
       const response = await establishmentService.getEstablishmentComments(id);
       return { id, comments: response.data };
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -115,8 +116,8 @@ export const addFeatureToEstablishment = createAsyncThunk(
       const response =
         await establishmentService.addFeatureToEstablishment(payload);
       return { id: payload.id, feature: response.data };
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -127,8 +128,8 @@ export const removeFeatureFromEstablishment = createAsyncThunk(
     try {
       await establishmentService.removeFeatureFromEstablishment(payload);
       return { id: payload.id, featureId: payload.featureId };
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );

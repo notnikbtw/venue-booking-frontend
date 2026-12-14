@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getErrorMessage } from '@api/getErrorMessage';
 import type { CommentType } from '@/types/establishment';
 import type { PageType } from '@/types/pagination';
 import { commentService } from '@/api/comment/comment.service';
@@ -17,10 +18,8 @@ export const createComment = createAsyncThunk<
   try {
     const response = await commentService.createComment(data);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to create comment'
-    );
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error, 'Failed to create comment'));
   }
 });
 
@@ -32,10 +31,8 @@ export const getAllComments = createAsyncThunk<
   try {
     const response = await commentService.getAllComments(params);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to fetch comments'
-    );
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error, 'Failed to fetch comments'));
   }
 });
 
@@ -47,10 +44,9 @@ export const getCommentsByEstablishment = createAsyncThunk<
   try {
     const response = await commentService.getCommentsByEstablishment(params);
     return response.data;
-  } catch (error: any) {
+  } catch (error) {
     return rejectWithValue(
-      error.response?.data?.message ||
-        'Failed to fetch comments for establishment'
+      getErrorMessage(error, 'Failed to fetch comments for establishment')
     );
   }
 });
@@ -63,10 +59,8 @@ export const updateComment = createAsyncThunk<
   try {
     const response = await commentService.updateComment(payload);
     return response.data;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to update comment'
-    );
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error, 'Failed to update comment'));
   }
 });
 
@@ -78,9 +72,7 @@ export const deleteComment = createAsyncThunk<
   try {
     await commentService.deleteComment(commentId);
     return commentId;
-  } catch (error: any) {
-    return rejectWithValue(
-      error.response?.data?.message || 'Failed to delete comment'
-    );
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error, 'Failed to delete comment'));
   }
 });
