@@ -1,60 +1,20 @@
 import '@/instrument.ts';
 import * as Sentry from '@sentry/react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { store } from '@api/store.ts';
 import '@/index.css';
-import ProtectedRoute from '@/guards/ProtectedRoute.tsx';
-import MainPage from '@pages/MainPage';
-import RegisterPage from '@pages/auth/RegisterPage';
-import LoginPage from '@pages/auth/LoginPage';
-import VenuesMapPage from '@pages/VenuesMapPage.tsx';
-import AdminDashboard from '@pages/admin/AdminDashboard.tsx';
-import AdminUsersPage from '@pages/admin/UserManagement.tsx';
-import AdminEstablishmentsPage from '@pages/admin/EstablishmentsManagement.tsx';
-import EstablishmentPage from '@pages/VenuePage.tsx';
-import NotFoundPage from '@pages/NotFoundPage.tsx';
-import HelpPage from '@pages/HelpPage';
-import OwnerDashboard from '@pages/owner/OwnerDashboard';
-import SettingsPage from '@pages/SettingsPage';
-import { ROLES } from '@/constants/roles';
+import AppRoutes from '@/AppRoutes';
 import CrashFallback from '@components/common/CrashFallback';
 
 createRoot(document.getElementById('root')!).render(
+  // Also catches a lazy page whose chunk no longer exists after a redeploy,
+  // and offers a reload that fetches the new version.
   <Sentry.ErrorBoundary fallback={<CrashFallback />}>
     <Provider store={store}>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<MainPage />} />
-          <Route path="/explore" element={<VenuesMapPage />} />
-          <Route path="/establishment/:id" element={<EstablishmentPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/help" element={<HelpPage />} />
-          <Route path="/settings" element={<ProtectedRoute />}>
-            <Route index element={<SettingsPage />} />
-          </Route>
-          <Route
-            path="/admin"
-            element={<ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]} />}
-          >
-            <Route index element={<AdminDashboard />} />
-            <Route path="dashboard" element={<AdminDashboard />} />
-            <Route path="user" element={<AdminUsersPage />} />
-            <Route
-              path="establishments"
-              element={<AdminEstablishmentsPage />}
-            />
-          </Route>
-          <Route
-            path="/owner"
-            element={<ProtectedRoute allowedRoles={[ROLES.OWNER]} />}
-          >
-            <Route index element={<OwnerDashboard />} />
-          </Route>
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <AppRoutes />
       </BrowserRouter>
     </Provider>
   </Sentry.ErrorBoundary>

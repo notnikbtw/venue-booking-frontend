@@ -20,6 +20,23 @@ export default defineConfig({
       '@fixtures': path.resolve(__dirname, 'src/fixtures'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // React and the router change far less often than app code, so they get
+        // their own file that browsers keep cached across deploys.
+        manualChunks(id) {
+          if (
+            /node_modules\/(react|react-dom|scheduler|react-router|react-router-dom)\//.test(
+              id
+            )
+          ) {
+            return 'react-vendor';
+          }
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
   },
