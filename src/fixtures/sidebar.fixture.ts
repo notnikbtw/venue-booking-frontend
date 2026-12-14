@@ -11,8 +11,7 @@ import {
   Users,
   BarChart,
   Search,
-  MessageSquare,
-  Mail,
+  LifeBuoy,
   ShoppingBasket,
 } from 'lucide-react';
 
@@ -93,6 +92,5 @@ export const USER_MENU: MenuSection = [
 ];
 
 export const SIDEBAR_FOOTER: UserMenuItems[] = [
-  { label: 'Support', path: '/support', icon: Mail },
-  { label: 'Feedback', path: '/feedback', icon: MessageSquare },
+  { label: 'Help & Contact', path: '/help', icon: LifeBuoy },
 ];

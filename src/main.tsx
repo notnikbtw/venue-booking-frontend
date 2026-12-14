@@ -15,6 +15,7 @@ import AdminUsersPage from '@pages/admin/UserManagement.tsx';
 import AdminEstablishmentsPage from '@pages/admin/EstablishmentsManagement.tsx';
 import EstablishmentPage from '@pages/VenuePage.tsx';
 import NotFoundPage from '@pages/NotFoundPage.tsx';
+import HelpPage from '@pages/HelpPage';
 import OwnerDashboard from '@pages/owner/OwnerDashboard';
 import SettingsPage from '@pages/SettingsPage';
 import { ROLES } from '@/constants/roles';
@@ -30,6 +31,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/establishment/:id" element={<EstablishmentPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/help" element={<HelpPage />} />
           <Route path="/settings" element={<ProtectedRoute />}>
             <Route index element={<SettingsPage />} />
           </Route>
