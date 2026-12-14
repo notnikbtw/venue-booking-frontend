@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { store } from '@api/store';
 import { refreshAccessToken } from '@api/auth/auth.actions';
+import { logger } from '@hooks/logger/logger';
 
 const instance = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
@@ -41,6 +42,15 @@ instance.interceptors.response.use(
       } catch (refreshError) {
         return Promise.reject(refreshError);
       }
+    }
+
+    const status: number | undefined = error.response?.status;
+    if (!status || status >= 500) {
+      logger.error('API request failed', error, {
+        method: originalRequest?.method,
+        url: originalRequest?.url,
+        status,
+      });
     }
     return Promise.reject(error);
   }
