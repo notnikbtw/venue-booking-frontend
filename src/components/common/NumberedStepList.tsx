@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { fadeInUp } from '@/lib/motion';
 import { defaultViewport } from '@/lib/motion';
 
@@ -42,7 +42,7 @@ export const NumberedStepList = ({
 
         if (animate) {
           return (
-            <motion.div
+            <m.div
               key={step.title}
               initial="hidden"
               whileInView="visible"
@@ -51,7 +51,7 @@ export const NumberedStepList = ({
               variants={fadeInUp}
             >
               {stepEl}
-            </motion.div>
+            </m.div>
           );
         }
 

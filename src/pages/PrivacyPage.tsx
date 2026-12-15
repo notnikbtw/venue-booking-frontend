@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { LifeBuoy, Mail } from 'lucide-react';
 import LayoutPage from '@/layoutPage';
@@ -25,7 +25,7 @@ const PrivacyPage = () => {
   return (
     <LayoutPage>
       <div className="flex flex-col gap-section">
-        <motion.header
+        <m.header
           initial="hidden"
           animate="visible"
           variants={fadeInUp}
@@ -44,7 +44,7 @@ const PrivacyPage = () => {
             Last updated{' '}
             <time dateTime={PRIVACY_LAST_UPDATED}>{lastUpdated}</time>
           </p>
-        </motion.header>
+        </m.header>
 
         <Separator />
 

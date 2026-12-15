@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   Bug,
   Building2,
@@ -59,15 +59,15 @@ const HelpPage = () => {
       <div className="flex flex-col gap-section">
         <section className="grid gap-block lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
           <div>
-            <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
+            <m.div initial="hidden" animate="visible" variants={fadeInUp}>
               <SectionHeader
                 as="h1"
                 label="Help center"
                 title="How can we"
                 highlight="help you?"
               />
-            </motion.div>
-            <motion.p
+            </m.div>
+            <m.p
               initial="hidden"
               animate="visible"
               custom={1}
@@ -77,8 +77,8 @@ const HelpPage = () => {
               Answers to common questions about booking, your account and
               listing a venue. Can't find what you need? Our team is one email
               away.
-            </motion.p>
-            <motion.nav
+            </m.p>
+            <m.nav
               initial="hidden"
               animate="visible"
               custom={2}
@@ -94,10 +94,10 @@ const HelpPage = () => {
                   </a>
                 </Button>
               ))}
-            </motion.nav>
+            </m.nav>
           </div>
 
-          <motion.aside
+          <m.aside
             initial="hidden"
             animate="visible"
             custom={3}
@@ -132,7 +132,7 @@ const HelpPage = () => {
                 </div>
               )
             )}
-          </motion.aside>
+          </m.aside>
         </section>
 
         <Separator />
@@ -141,7 +141,7 @@ const HelpPage = () => {
           id="faq"
           className="grid gap-block scroll-mt-20 lg:grid-cols-3"
         >
-          <motion.div
+          <m.div
             initial="hidden"
             whileInView="visible"
             viewport={defaultViewport}
@@ -160,7 +160,7 @@ const HelpPage = () => {
               </a>{' '}
               and we'll get back to you.
             </p>
-          </motion.div>
+          </m.div>
 
           <Tabs defaultValue={FAQ[0].id} className="lg:col-span-2">
             <TabsList className="mb-4 w-full sm:w-fit">
@@ -197,7 +197,7 @@ const HelpPage = () => {
 
         <Separator />
 
-        <motion.section
+        <m.section
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
@@ -248,7 +248,7 @@ const HelpPage = () => {
               </div>
             </IconCard>
           </div>
-        </motion.section>
+        </m.section>
       </div>
     </LayoutPage>
   );

@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { fadeInUp } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import { useMemo } from 'react';
@@ -38,7 +38,7 @@ export const StatsRow = ({
 
   if (animate) {
     return (
-      <motion.div
+      <m.div
         initial="hidden"
         animate="visible"
         custom={4}
@@ -46,7 +46,7 @@ export const StatsRow = ({
         className={cn('flex', gap, className)}
       >
         {content}
-      </motion.div>
+      </m.div>
     );
   }
 
