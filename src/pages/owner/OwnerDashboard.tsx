@@ -32,6 +32,7 @@ import { convertError } from '@hooks/logger/errorConverter';
 import CreateEstablishmentDialog from '@components/common/dialog/CreateEstablishment';
 import AppDialogComponent from '@components/common/alert/ConfirmDialog';
 import { getAllEstablishmentTypes } from '@/api/establishmentType/establishmentType.actions';
+import PageTitle from '@components/common/PageTitle';
 
 const OwnerDashboard = () => {
   const dispatch = useAppDispatch();
@@ -111,6 +112,7 @@ const OwnerDashboard = () => {
 
   return (
     <LayoutPage>
+      <PageTitle title="My venues" />
       <Card className="bg-card border-border">
         <CardHeader>
           <CardTitle>Establishments</CardTitle>

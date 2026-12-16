@@ -3,7 +3,6 @@ import Footer from '@components/layout/Footer';
 import Header from '@components/layout/Header';
 import React, { useEffect } from 'react';
 import AppSidebar from '@components/layout/Sidebar';
-import { Spinner } from '@components/ui/spinner';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
 import { getCurrentUser } from '@/api/user/user.actions';
 import { addError } from '@/api/error/error.slice';
@@ -13,7 +12,7 @@ import { Toaster } from 'sonner';
 
 const LayoutPage = ({ children }: { children: React.ReactNode }) => {
   const dispatch = useAppDispatch();
-  const { user, loading, error } = useAppSelector(state => state.users);
+  const { user, error } = useAppSelector(state => state.users);
   const { accessToken } = useAppSelector(state => state.auth);
 
   useEffect(() => {
@@ -48,7 +47,6 @@ const LayoutPage = ({ children }: { children: React.ReactNode }) => {
           <main className="flex flex-1 flex-col w-full max-w-7xl mx-auto px-gutter py-page">
             <ErrorComponent />
             <Toaster position="top-right" theme="system" />
-            {loading && <Spinner />}
             {children}
           </main>
           <Footer role={user?.role || 'GUEST'} />

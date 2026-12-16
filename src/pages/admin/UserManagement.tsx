@@ -22,6 +22,7 @@ import type { UserType } from '@/types/user';
 import { ROLES } from '@/constants/roles';
 import { useDebounce } from 'use-debounce';
 import AppDialogComponent from '@components/common/alert/ConfirmDialog';
+import PageTitle from '@components/common/PageTitle';
 
 const AdminUsersPage = () => {
   const dispatch = useAppDispatch();
@@ -73,6 +74,7 @@ const AdminUsersPage = () => {
 
   return (
     <LayoutPage>
+      <PageTitle title="Users" />
       <div className="space-y-block">
         <div className="flex items-center justify-between">
           <div>

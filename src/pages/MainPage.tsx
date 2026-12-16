@@ -21,15 +21,17 @@ import { AvatarShowcase } from '@components/common/AvatarShowcase';
 import { CTASection } from '@components/common/CTASection';
 import { fadeInUp } from '@/lib/motion';
 import { SITE } from '@/config/site';
+import PageTitle from '@components/common/PageTitle';
 
 const MainPage = () => {
   return (
     <LayoutPage>
+      <PageTitle />
       <div className="flex flex-col gap-section">
         <section className="relative overflow-hidden">
           <div className="max-w-3xl">
             <SectionHeader
-              label="Ukraine's Booking Network"
+              label="Restaurant & café booking"
               title="Every dinner"
               highlight="starts with a reservation"
             />
@@ -48,7 +50,7 @@ const MainPage = () => {
           </div>
         </section>
 
-        <SectionWithCaption caption="Featured establishments across Ukraine">
+        <SectionWithCaption caption="Featured establishments">
           <div className="w-full overflow-hidden border border-orange-900">
             <CarouselComponent images={CAROUSEL_IMAGES} />
           </div>

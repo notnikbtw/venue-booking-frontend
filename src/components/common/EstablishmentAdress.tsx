@@ -20,7 +20,7 @@ import {
 
 type Props = {
   address: string;
-  locationDetails: LocationDetails;
+  locationDetails?: LocationDetails | null;
 };
 
 const AddressField = ({ label, value }: { label: string; value: string }) => (
@@ -31,6 +31,7 @@ const AddressField = ({ label, value }: { label: string; value: string }) => (
 );
 
 const EstablishmentAddress = ({ address, locationDetails }: Props) => {
+  const details = locationDetails ?? {};
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
     const moboleCheck = () => setIsMobile(window.innerWidth < 768);
@@ -67,15 +68,9 @@ const EstablishmentAddress = ({ address, locationDetails }: Props) => {
             </DrawerHeader>
 
             <div className="px-4 pb-4 text-sm">
-              <AddressField label="City" value={locationDetails.city || ''} />
-              <AddressField
-                label="Street"
-                value={locationDetails.street || ''}
-              />
-              <AddressField
-                label="Zip Code"
-                value={locationDetails.zipCode || ''}
-              />
+              <AddressField label="City" value={details.city || ''} />
+              <AddressField label="Street" value={details.street || ''} />
+              <AddressField label="Zip Code" value={details.zipCode || ''} />
             </div>
 
             <DrawerFooter>
@@ -96,15 +91,9 @@ const EstablishmentAddress = ({ address, locationDetails }: Props) => {
             </TooltipTrigger>
             <TooltipContent>
               <div className="px-4 pb-4 text-sm">
-                <AddressField label="City" value={locationDetails.city || ''} />
-                <AddressField
-                  label="Street"
-                  value={locationDetails.street || ''}
-                />
-                <AddressField
-                  label="Zip Code"
-                  value={locationDetails.zipCode || ''}
-                />
+                <AddressField label="City" value={details.city || ''} />
+                <AddressField label="Street" value={details.street || ''} />
+                <AddressField label="Zip Code" value={details.zipCode || ''} />
               </div>
             </TooltipContent>
           </Tooltip>

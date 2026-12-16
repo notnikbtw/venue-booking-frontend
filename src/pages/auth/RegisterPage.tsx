@@ -15,6 +15,7 @@ import { Card } from '@components/ui/card';
 import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import PasswordStrength from '@components/common/PasswordStrength';
+import PageTitle from '@components/common/PageTitle';
 
 const RegisterPage: React.FC<AuthorizationProps> = ({
   header = AUTHORIZATION.registration.header,
@@ -72,6 +73,7 @@ const RegisterPage: React.FC<AuthorizationProps> = ({
 
   return (
     <LayoutPage>
+      <PageTitle title="Create account" />
       <div className="flex flex-1 items-center justify-center">
         <Card className="p-6 w-full max-w-sm">
           <div className="text-center mb-6">
@@ -89,7 +91,7 @@ const RegisterPage: React.FC<AuthorizationProps> = ({
             />
             <FormFieldGroup
               type="text"
-              placeholder="+380680000000"
+              placeholder="+12025550143"
               value={formData.phone}
               onChange={value => handleChange('phone', value)}
               leftIcon={<Phone />}

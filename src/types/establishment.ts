@@ -7,21 +7,22 @@ export type EstablishmentType = {
   description: string;
   totalSeats: number;
   rating: number;
-  coverPhoto: string;
+  coverPhoto: string | null;
   createdAt: string;
-  photos: string[];
-  type: VenueType;
+  photos: string[] | null;
+  type: VenueType | null;
   address: string;
-  locationDetails: LocationDetails;
+  locationDetails?: LocationDetails | null;
   workingHours?: string;
   features: Features[];
   commentsCount: number;
   comments: CommentType[];
   ownerId: number;
   isFavorite: boolean;
-  lat?: number;
-  lng?: number;
-  moderators: UserType[];
+  lat?: number | null;
+  lng?: number | null;
+  /** Ids of the venue's moderators */
+  moderators?: number[];
 };
 
 export type LocationDetails = {
@@ -54,7 +55,7 @@ export type CommentType = {
 };
 
 export type BookingOrderFormRef = {
-  submit: () => void;
+  submit: () => Promise<boolean>;
 };
 
 export type CreateEstablishmentType = {

@@ -10,7 +10,6 @@ import {
   getEstablishmentByOwner,
   updateEstablishment,
   deleteEstablishment,
-  getEstablishmentComments,
   addFeatureToEstablishment,
   removeFeatureFromEstablishment,
 } from '@/api/establishment/establishment.actions';
@@ -161,27 +160,6 @@ const establishmentSlice = createSlice({
         }
       )
       .addCase(deleteEstablishment.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload as string;
-      })
-
-      .addCase(getEstablishmentComments.pending, state => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(getEstablishmentComments.fulfilled, (state, action) => {
-        state.loading = false;
-        if (state.selectedEstablishment?.id === action.payload.id) {
-          state.selectedEstablishment.comments = action.payload.comments;
-        }
-        const index = state.establishments.findIndex(
-          est => est.id === action.payload.id
-        );
-        if (index !== -1) {
-          state.establishments[index].comments = action.payload.comments;
-        }
-      })
-      .addCase(getEstablishmentComments.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload as string;
       })

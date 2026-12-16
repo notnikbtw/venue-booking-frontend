@@ -1,4 +1,3 @@
-import axios from 'axios';
 import axiosInstance from '@/api/axiosInstance';
 import type {
   CreateEstablishmentPayload,
@@ -91,9 +90,6 @@ export const establishmentService = {
 
   deleteEstablishment: (id: number) =>
     axiosInstance.delete(`${API_URL}${SLICE_URL}/${id}`),
-
-  getEstablishmentComments: (id: number) =>
-    axios.get(`${API_URL}${SLICE_URL}/${id}/comments`),
 
   addFeatureToEstablishment: ({ id, featureId }: AddFeaturePayload) =>
     axiosInstance.post(`${API_URL}${SLICE_URL}/${id}/features/${featureId}`),

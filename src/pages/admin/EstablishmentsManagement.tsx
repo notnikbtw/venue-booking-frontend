@@ -41,6 +41,7 @@ import {
   addEstablishmentModerator,
   removeEstablishmentModerator,
 } from '@/api/moderator/moderator.actions';
+import PageTitle from '@components/common/PageTitle';
 
 const AdminEstablishmentsPage = () => {
   const dispatch = useAppDispatch();
@@ -162,6 +163,7 @@ const AdminEstablishmentsPage = () => {
 
   return (
     <LayoutPage>
+      <PageTitle title="Venues" />
       <div className="space-y-block">
         <div className="flex items-center justify-between">
           <div>

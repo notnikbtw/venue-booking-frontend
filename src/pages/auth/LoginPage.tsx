@@ -14,6 +14,7 @@ import { Card } from '@components/ui/card';
 import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import { Eye, EyeOff, KeyRound, MailIcon } from 'lucide-react';
+import PageTitle from '@components/common/PageTitle';
 
 const LoginPage: React.FC<AuthorizationProps> = ({
   header = AUTHORIZATION.login.header,
@@ -67,6 +68,7 @@ const LoginPage: React.FC<AuthorizationProps> = ({
 
   return (
     <LayoutPage>
+      <PageTitle title="Sign in" />
       <div className="flex flex-1 items-center justify-center">
         <Card className="p-6 w-full max-w-sm">
           <div className="text-center mb-6">

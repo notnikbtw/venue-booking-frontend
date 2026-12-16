@@ -97,18 +97,6 @@ export const deleteEstablishment = createAsyncThunk(
   }
 );
 
-export const getEstablishmentComments = createAsyncThunk(
-  'establishment/getComments',
-  async (id: number, { rejectWithValue }) => {
-    try {
-      const response = await establishmentService.getEstablishmentComments(id);
-      return { id, comments: response.data };
-    } catch (error) {
-      return rejectWithValue(getErrorMessage(error));
-    }
-  }
-);
-
 export const addFeatureToEstablishment = createAsyncThunk(
   'establishment/addFeature',
   async (payload: AddFeaturePayload, { rejectWithValue }) => {

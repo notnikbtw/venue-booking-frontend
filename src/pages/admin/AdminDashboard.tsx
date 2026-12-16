@@ -22,6 +22,7 @@ import {
   DollarSign,
   Clock,
 } from 'lucide-react';
+import PageTitle from '@components/common/PageTitle';
 
 const AdminDashboard = () => {
   const bookingsByTimeSlotConfig = {
@@ -54,6 +55,7 @@ const AdminDashboard = () => {
 
   return (
     <LayoutPage>
+      <PageTitle title="Admin dashboard" />
       <div className="space-y-block">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
