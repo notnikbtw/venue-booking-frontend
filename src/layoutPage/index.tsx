@@ -10,6 +10,10 @@ import { convertError } from '@hooks/logger/errorConverter';
 import ErrorComponent from '@components/common/ErrorComponent';
 import { Toaster } from 'sonner';
 
+/** The sidebar saves its expanded/collapsed state in this cookie. */
+const isSidebarOpenByDefault = () =>
+  !document.cookie.split('; ').includes('sidebar_state=false');
+
 const LayoutPage = ({ children }: { children: React.ReactNode }) => {
   const dispatch = useAppDispatch();
   const { user, error } = useAppSelector(state => state.users);
@@ -29,27 +33,32 @@ const LayoutPage = ({ children }: { children: React.ReactNode }) => {
   }, [error, dispatch]);
 
   return (
-    <SidebarProvider defaultOpen={false}>
-      <AppSidebar
-        username={user?.name || 'Guest'}
-        role={user?.role || 'GUEST'}
-        avatar={user?.avatarUrl || 'avatar'}
-        email={user?.email || 'Guest'}
-      />
-      <SidebarInset>
-        <div className="bg-(--primary-background) text-(--primary-text) flex min-h-screen flex-col">
+    <SidebarProvider defaultOpen={isSidebarOpenByDefault()}>
+      <AppSidebar role={user?.role || 'GUEST'} />
+      <SidebarInset className="min-w-0">
+        <div className="bg-background text-foreground flex min-h-screen flex-col">
           <Header
             username={user?.name || 'Guest'}
             role={user?.role || 'GUEST'}
-            avatar={user?.avatarUrl || 'avatar'}
-            email={user?.email || 'Guest'}
+            avatar={user?.avatarUrl ?? undefined}
+            email={user?.email ?? ''}
           />
-          <main className="flex flex-1 flex-col w-full max-w-7xl mx-auto px-gutter py-page">
+          <main className="flex min-w-0 flex-1 flex-col w-full max-w-7xl mx-auto px-gutter py-page">
             <ErrorComponent />
-            <Toaster position="top-right" theme="system" />
+            <Toaster
+              position="top-right"
+              theme="dark"
+              style={
+                {
+                  '--normal-bg': 'var(--popover)',
+                  '--normal-text': 'var(--popover-foreground)',
+                  '--normal-border': 'var(--border)',
+                } as React.CSSProperties
+              }
+            />
             {children}
           </main>
-          <Footer role={user?.role || 'GUEST'} />
+          <Footer />
         </div>
       </SidebarInset>
     </SidebarProvider>

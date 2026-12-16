@@ -49,7 +49,7 @@ const FiltrationComponent = ({ onFilter }: FiltrationProps) => {
   }, [dispatch, establishmentType.length, loading]);
 
   return (
-    <div className="flex flex-col bg-(--primary-background-light) rounded-lg p-4 space-y-6">
+    <div className="flex flex-col bg-card rounded-lg p-4 space-y-6">
       <div className="flex items-center justify-between min-h-10">
         <div className="flex items-center gap-2">
           <SlidersHorizontal className="h-5 w-5" />

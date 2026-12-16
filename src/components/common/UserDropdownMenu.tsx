@@ -1,106 +1,77 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { LogOut, Settings } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@components/ui/avatar';
-import { Button } from '@components/ui/button';
-import DropdownMenuItems from '@components/common/DropdownMenu';
-import { USER_MENU } from '@fixtures/sidebar.fixture';
 import { useAppDispatch } from '@api/hooks';
 import { logout } from '@api/auth/auth.actions';
-import { useNavigate } from 'react-router-dom';
-import { Skeleton } from '@components/ui/skeleton';
-import { SidebarMenuButton } from '@components/ui/sidebar';
-import type React from 'react';
 
-type UserFooterProps = {
+type UserDropdownMenuProps = {
   avatar?: string;
   username?: string;
   email?: string;
-  loading?: boolean;
-  children?: React.ReactNode;
 };
+
+const UserAvatar = ({
+  avatar,
+  username,
+}: Pick<UserDropdownMenuProps, 'avatar' | 'username'>) => (
+  <Avatar className="size-9">
+    {avatar && <AvatarImage src={avatar} alt="" />}
+    <AvatarFallback>{username?.[0]?.toUpperCase() ?? '?'}</AvatarFallback>
+  </Avatar>
+);
 
 const UserDropdownMenu = ({
   avatar,
   username,
   email,
-  loading = false,
-  children,
-}: UserFooterProps) => {
+}: UserDropdownMenuProps) => {
   const navigate = useNavigate();
-
   const dispatch = useAppDispatch();
-  const handleLogout = () => {
-    dispatch(logout());
+
+  const handleLogout = async () => {
+    await dispatch(logout());
     navigate('/login');
   };
 
-  if (loading) {
-    return (
-      <SidebarMenuButton size="lg">
-        <UserDropdownMenuSkeleton />
-      </SidebarMenuButton>
-    );
-  }
-
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        {children ? (
-          children
-        ) : (
-          <Avatar className="w-10 h-10 cursor-pointer">
-            <AvatarImage src={avatar} alt="User avatar" />
-            <AvatarFallback>
-              <Skeleton className="w-full h-full rounded-full" />
-            </AvatarFallback>
-          </Avatar>
-        )}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
-        align="end"
-        sideOffset={4}
+      <DropdownMenuTrigger
+        className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        aria-label="Account menu"
       >
-        <DropdownMenuLabel>
-          <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-            <Avatar className="w-10 h-10">
-              <AvatarImage src={avatar} alt="User avatar" />
-              <AvatarFallback>
-                <Skeleton className="w-full h-full rounded-full" />
-              </AvatarFallback>
-            </Avatar>
-            <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-semibold">{username}</span>
-              <span className="truncate text-xs text-muted-foreground">
-                {email}
-              </span>
-            </div>
+        <UserAvatar avatar={avatar} username={username} />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="min-w-56" align="end" sideOffset={8}>
+        <DropdownMenuLabel className="flex items-center gap-2 font-normal">
+          <UserAvatar avatar={avatar} username={username} />
+          <div className="grid min-w-0 text-sm leading-tight">
+            <span className="truncate font-semibold">{username}</span>
+            <span className="truncate text-xs text-muted-foreground">
+              {email}
+            </span>
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItems items={USER_MENU} />
-        <Button className="w-full" onClick={handleLogout} variant={'secondary'}>
-          Logout
-        </Button>
+        <DropdownMenuItem asChild>
+          <Link to="/settings">
+            <Settings />
+            Settings
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={handleLogout}>
+          <LogOut />
+          Sign out
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
-};
-
-const UserDropdownMenuSkeleton = () => {
-  return (
-    <div className="flex items-center gap-2">
-      <Skeleton className="w-10 h-10 rounded-full" />
-      <div className="flex flex-col gap-1">
-        <Skeleton className="h-4 w-24" />
-        <Skeleton className="h-3 w-32" />
-      </div>
-    </div>
   );
 };
 

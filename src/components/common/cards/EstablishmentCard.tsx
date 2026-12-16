@@ -50,8 +50,8 @@ const EstablishmentCard = ({
   }, [schedules]);
 
   return (
-    <div className="flex rounded-lg overflow-hidden bg-white flex-col h-full">
-      <div className="relative w-full h-48 overflow-hidden bg-gray-200 group">
+    <div className="flex rounded-lg overflow-hidden bg-card text-card-foreground flex-col h-full">
+      <div className="relative w-full h-48 overflow-hidden bg-muted group">
         {!imageLoaded && (
           <Skeleton className="absolute inset-0 w-full h-full" />
         )}
@@ -67,7 +67,7 @@ const EstablishmentCard = ({
           role={role}
           establishmentId={establishment.id}
           isFavorite={establishment.isFavorite || false}
-          className={`absolute top-3 right-3 p-2 rounded-full bg-white/90 hover:bg-white shadow-md transition-all duration-200 hover:scale-105`}
+          className={`absolute top-3 right-3 p-2 rounded-full bg-background/80 hover:bg-background shadow-md transition-all duration-200 hover:scale-105`}
         />
       </div>
 
@@ -77,12 +77,12 @@ const EstablishmentCard = ({
           className="grid gap-3 flex-1"
         >
           <div className="flex items-start justify-between gap-2">
-            <h2 className="text-lg font-semibold text-gray-900 line-clamp-2 leading-tight">
+            <h2 className="text-lg font-semibold line-clamp-2 leading-tight">
               {establishment.name}
             </h2>
           </div>
 
-          <div className="flex flex-col gap-2 text-sm text-gray-600">
+          <div className="flex flex-col gap-2 text-sm text-muted-foreground">
             <EstablishmentAddress
               address={establishment.address}
               locationDetails={establishment.locationDetails}
@@ -103,19 +103,19 @@ const EstablishmentCard = ({
           </div>
         </Link>
 
-        <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-200">
+        <div className="flex items-center justify-between mt-4 pt-3 border-t border-border">
           <div className="flex gap-1">
             <div className="flex items-center gap-0.5">
-              <span className="text-gray-600">
+              <span className="text-muted-foreground">
                 {Number(establishment.rating).toFixed(1)}
               </span>
-              <Star size={16} className="fill-yellow-400 text-yellow-400" />
+              <Star size={16} className="fill-primary text-primary" />
             </div>
             <div className="flex items-center gap-0.5">
-              <span className="text-gray-600">
+              <span className="text-muted-foreground">
                 {establishment.commentsCount}
               </span>
-              <MessageCircle size={16} className="text-gray-600" />
+              <MessageCircle size={16} className="text-muted-foreground" />
             </div>
           </div>
 

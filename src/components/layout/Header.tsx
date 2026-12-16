@@ -1,61 +1,72 @@
-import React from 'react';
-import { HEADER } from '@fixtures/header.fixture';
-import type { HeaderConfig } from '@/types/header';
-import { Link } from 'react-router-dom';
-import WebsiteLogo from '@components/common/WebsiteLogo';
+import { Link, useLocation } from 'react-router-dom';
 import { SidebarTrigger } from '@components/ui/sidebar';
 import { Button } from '@components/ui/button';
-import type { Role } from '@/types/common';
-import UserDropdownMenu from '@components/common/UserDropdownMenu';
+import Logo from '@components/common/Logo';
 import RoleBadge from '@components/common/RoleBadge';
+import UserDropdownMenu from '@components/common/UserDropdownMenu';
+import { GUEST_NAV } from '@fixtures/navigation.fixture';
+import { findActivePath } from '@/lib/navigation';
+import { cn } from '@/lib/utils';
+import type { Role } from '@/types/common';
 
 type HeaderProps = {
   username: string;
   role: Role;
-  avatar: string;
+  avatar?: string;
   email: string;
 };
 
-const Header: React.FC<HeaderProps> = ({ username, role, avatar, email }) => {
-  const config: HeaderConfig = HEADER[role];
+const Header = ({ username, role, avatar, email }: HeaderProps) => {
+  const { pathname, search } = useLocation();
+  const isGuest = role === 'GUEST';
+  const activePath = findActivePath(GUEST_NAV, pathname, search);
 
   return (
-    <header
-      className="
-        flex items-center gap-4 px-gutter border-b justify-between
-        sticky top-0 z-10 min-h-16
-        bg-(--primary-background)
-        text-(--primary-text)
-      "
-    >
+    <header className="sticky top-0 z-10 flex min-h-16 items-center justify-between gap-4 border-b bg-background px-gutter">
       <div className="flex items-center gap-3">
+        {/* Signed in: the sidebar has its own toggle on desktop. */}
         <SidebarTrigger
-          size="lg"
-          className="cursor-pointer"
-          aria-label="Toggle navigation sidebar"
+          className="md:hidden"
+          aria-label="Open navigation menu"
         />
-        <WebsiteLogo
-          image={config.image}
-          imageLink={config.imageLink}
-          imageTitle={config.imageTitle}
-        />
+        {/* Signed in on desktop, the logo sits at the top of the sidebar. */}
+        <Logo className={cn(!isGuest && 'md:hidden')} />
+
+        {isGuest && (
+          <nav aria-label="Main" className="ml-6 hidden md:block">
+            <ul className="flex items-center gap-1">
+              {GUEST_NAV.map(item => {
+                const isActive = item.path === activePath;
+                return (
+                  <li key={item.path}>
+                    <Link
+                      to={item.path}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={cn(
+                        'px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground',
+                        isActive && 'text-foreground'
+                      )}
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        )}
       </div>
 
       <div className="flex items-center gap-3">
-        {role === 'GUEST' ? (
-          <>
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="hidden sm:inline-flex"
-            >
-              <Link to="/register">Register</Link>
+        {isGuest ? (
+          <div className="hidden items-center gap-2 md:flex">
+            <Button variant="ghost" size="sm" asChild>
+              <Link to="/login">Sign in</Link>
             </Button>
-            <Button variant="secondary" size="sm" asChild>
-              <Link to="/login">Login</Link>
+            <Button size="sm" asChild>
+              <Link to="/register">Create account</Link>
             </Button>
-          </>
+          </div>
         ) : (
           <>
             <RoleBadge role={role} />

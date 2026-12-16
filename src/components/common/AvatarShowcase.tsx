@@ -40,7 +40,7 @@ export const AvatarShowcase = ({
           )}
           style={{
             borderColor: 'rgba(201,168,76,0.25)',
-            background: 'var(--primary-background-light)',
+            background: 'var(--card)',
           }}
           initial={{ opacity: 0, scale: 0.7 }}
           whileInView={{ opacity: 1, scale: 1 }}

@@ -26,23 +26,23 @@ import PageTitle from '@components/common/PageTitle';
 
 const AdminDashboard = () => {
   const bookingsByTimeSlotConfig = {
-    bookings: { label: 'Bookings', color: 'oklch(0.6 0.118 184.704)' },
+    bookings: { label: 'Bookings', color: 'var(--chart-2)' },
   } satisfies ChartConfig;
 
   const bookingsByWeekdayConfig = {
-    bookings: { label: 'Bookings', color: 'oklch(0.646 0.222 41.116)' },
-    revenue: { label: 'Revenue', color: 'oklch(0.6 0.118 184.704)' },
+    bookings: { label: 'Bookings', color: 'var(--chart-1)' },
+    revenue: { label: 'Revenue', color: 'var(--chart-2)' },
   } satisfies ChartConfig;
 
   const monthlyBookingsConfig = {
-    completed: { label: 'Completed', color: 'oklch(0.646 0.222 41.116)' },
-    cancelled: { label: 'Cancelled', color: 'oklch(0.577 0.245 27.325)' },
-    noShow: { label: 'No Show', color: 'oklch(0.398 0.07 227.392)' },
-    pending: { label: 'Pending', color: 'oklch(0.828 0.189 84.429)' },
+    completed: { label: 'Completed', color: 'var(--chart-1)' },
+    cancelled: { label: 'Cancelled', color: 'var(--chart-4)' },
+    noShow: { label: 'No Show', color: 'var(--chart-3)' },
+    pending: { label: 'Pending', color: 'var(--chart-5)' },
   } satisfies ChartConfig;
 
   const dailyBookingsConfig = {
-    bookings: { label: 'Bookings', color: 'oklch(0.6 0.118 184.704)' },
+    bookings: { label: 'Bookings', color: 'var(--chart-2)' },
   } satisfies ChartConfig;
 
   const totalBookingsToday = 145;
@@ -75,8 +75,8 @@ const AdminDashboard = () => {
             <CardContent>
               <div className="text-2xl font-bold">{totalBookingsToday}</div>
               <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
-                <TrendingUp className="h-3 w-3 text-green-600" />
-                <span className="text-green-600">+{bookingGrowth}%</span> from
+                <TrendingUp className="h-3 w-3 text-success" />
+                <span className="text-success">+{bookingGrowth}%</span> from
                 yesterday
               </p>
             </CardContent>
@@ -94,8 +94,8 @@ const AdminDashboard = () => {
                 ${totalRevenue.toLocaleString()}
               </div>
               <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
-                <TrendingUp className="h-3 w-3 text-green-600" />
-                <span className="text-green-600">+{revenueGrowth}%</span> from
+                <TrendingUp className="h-3 w-3 text-success" />
+                <span className="text-success">+{revenueGrowth}%</span> from
                 yesterday
               </p>
             </CardContent>
@@ -113,9 +113,9 @@ const AdminDashboard = () => {
                 {activeUsers.toLocaleString()}
               </div>
               <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
-                <TrendingDown className="h-3 w-3 text-red-600" />
-                <span className="text-red-600">{userGrowth}%</span> from last
-                week
+                <TrendingDown className="h-3 w-3 text-destructive" />
+                <span className="text-destructive">{userGrowth}%</span> from
+                last week
               </p>
             </CardContent>
           </Card>
@@ -136,7 +136,7 @@ const AdminDashboard = () => {
           </Card>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 *:min-w-0">
           <Card>
             <CardHeader>
               <CardTitle>Bookings by Time Slot</CardTitle>
@@ -151,7 +151,7 @@ const AdminDashboard = () => {
                 dataKeys={['bookings']}
                 xAxisKey="time"
                 xAxisFormat={value => value.slice(0, 5)}
-                className="h-75"
+                className="aspect-auto h-75 w-full"
               />
             </CardContent>
           </Card>
@@ -170,7 +170,7 @@ const AdminDashboard = () => {
                 dataKeys={['bookings']}
                 xAxisKey="day"
                 xAxisFormat={value => value.slice(0, 3)}
-                className="h-75"
+                className="aspect-auto h-75 w-full"
               />
             </CardContent>
           </Card>
@@ -206,7 +206,7 @@ const AdminDashboard = () => {
               config={dailyBookingsConfig}
               dataKeys={['bookings']}
               xAxisKey="day"
-              className="h-75 w-full"
+              className="aspect-auto h-75 w-full"
             />
           </CardContent>
         </Card>

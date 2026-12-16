@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
-  <rect width="600" height="400" fill="#262626"/>
-  <path d="M60 40h110v80H60zM200 30h150v70H200zM390 40h160v90H390zM40 160h120v100H40zM400 170h80v70H400zM510 160h70v110H510zM60 300h140v80H60zM230 310h120v70H230zM400 290h170v90H400z" fill="#2e2e2e"/>
-  <path d="M190 140h150v120H190z" fill="#2c3a2e"/>
-  <path d="M-10 330C90 300 150 250 210 270s110 70 190 30 150-90 210-70" fill="none" stroke="#2b3b4a" stroke-width="26" stroke-linecap="round"/>
-  <g fill="none" stroke="#3a3a3a" stroke-linecap="round">
+  <rect width="600" height="400" fill="#1f1d2e"/>
+  <path d="M60 40h110v80H60zM200 30h150v70H200zM390 40h160v90H390zM40 160h120v100H40zM400 170h80v70H400zM510 160h70v110H510zM60 300h140v80H60zM230 310h120v70H230zM400 290h170v90H400z" fill="#26233a"/>
+  <path d="M190 140h150v120H190z" fill="#1f3a3f"/>
+  <path d="M-10 330C90 300 150 250 210 270s110 70 190 30 150-90 210-70" fill="none" stroke="#31748f" stroke-width="26" stroke-linecap="round"/>
+  <g fill="none" stroke="#403d52" stroke-linecap="round">
     <path d="M0 140h600M0 280h600M180 0v400M370 0v400" stroke-width="12"/>
     <path d="M0 20h600M0 385h600M30 0v400M490 0v400M0 150L600 20" stroke-width="5"/>
   </g>
-  <g fill="#fe8700">
+  <g fill="#f6c177">
     <path d="M110 92c-11 0-20 9-20 20 0 15 20 34 20 34s20-19 20-34c0-11-9-20-20-20zm0 27a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/>
     <path d="M265 120c-14 0-25 11-25 25 0 19 25 43 25 43s25-24 25-43c0-14-11-25-25-25zm0 34a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"/>
     <path d="M440 222c-11 0-20 9-20 20 0 15 20 34 20 34s20-19 20-34c0-11-9-20-20-20zm0 27a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/>
     <path d="M520 62c-11 0-20 9-20 20 0 15 20 34 20 34s20-19 20-34c0-11-9-20-20-20zm0 27a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" opacity=".7"/>
     <path d="M120 312c-11 0-20 9-20 20 0 15 20 34 20 34s20-19 20-34c0-11-9-20-20-20zm0 27a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" opacity=".7"/>
   </g>
-  <circle cx="265" cy="190" r="34" fill="none" stroke="#fe8700" stroke-opacity=".35" stroke-width="2"/>
+  <circle cx="265" cy="190" r="34" fill="none" stroke="#f6c177" stroke-opacity=".35" stroke-width="2"/>
 </svg>

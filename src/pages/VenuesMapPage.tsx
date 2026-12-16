@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import LayoutPage from '@/layoutPage';
 import MapComponent from '@components/common/map/Map';
 import MapProvider from '@components/common/map/MapProvider';
@@ -48,10 +48,17 @@ const VenuesMapContent = () => {
     lat: location?.lat,
     lng: location?.lng,
   });
-  const { favorites } = useAppSelector(state => state.favorites);
+  const { favorites, loading: favoritesLoading } = useAppSelector(
+    state => state.favorites
+  );
   const { user } = useAppSelector(state => state.users);
+  const { accessToken } = useAppSelector(state => state.auth);
   const { schedule } = useAppSelector(state => state.schedule);
-  const [showingFavorites, setShowingFavorites] = useState(false);
+  // ?favorites=1 shows saved venues, so the sidebar can link straight to them.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const showingFavorites = searchParams.get('favorites') === '1';
+  const favoritesRequested = useRef(false);
+  const listLoading = showingFavorites ? favoritesLoading : loading;
   const { setEstablishments } = useMapContext();
   const displayedEstablishments = showingFavorites ? favorites : establishments;
   const resultCount = showingFavorites
@@ -68,17 +75,32 @@ const VenuesMapContent = () => {
     }
   }, [error, dispatch]);
 
-  const toggleFavorites = async () => {
+  useEffect(() => {
+    if (!showingFavorites) return;
+    if (!accessToken) {
+      navigate('/login');
+      return;
+    }
+    if (!favoritesRequested.current) {
+      favoritesRequested.current = true;
+      dispatch(getAllFavorites());
+    }
+  }, [showingFavorites, accessToken, navigate, dispatch]);
+
+  const toggleFavorites = () => {
     if (!user || user.role === 'GUEST') {
       navigate('/login');
       return;
     }
 
-    if (!showingFavorites && favorites.length == 0) {
-      await dispatch(getAllFavorites());
-    }
-
-    setShowingFavorites(prev => !prev);
+    setSearchParams(
+      params => {
+        if (showingFavorites) params.delete('favorites');
+        else params.set('favorites', '1');
+        return params;
+      },
+      { replace: true }
+    );
   };
 
   const handleLogin = () => {
@@ -118,9 +140,9 @@ const VenuesMapContent = () => {
             title={showingFavorites ? 'Show all venues' : 'Show favorites'}
           >
             <Heart
-              className="w-5 h-5"
-              color="#f66151"
-              fill={showingFavorites ? '#f66151' : 'none'}
+              className={
+                showingFavorites ? 'size-5 fill-current' : 'size-5 text-rp-love'
+              }
             />
           </Button>
           <label className="flex items-center gap-2 text-sm whitespace-nowrap">
@@ -129,18 +151,18 @@ const VenuesMapContent = () => {
           </label>
         </div>
         {showingFavorites && (
-          <p className="text-sm text-gray-500 mb-3">
+          <p className="text-sm text-muted-foreground mb-3">
             Showing your saved favorites
           </p>
         )}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-stack w-full">
-          {loading ? (
+          {listLoading ? (
             <div className="col-span-full flex justify-center items-center py-12">
               <Spinner />
             </div>
           ) : displayedEstablishments.length === 0 ? (
             <div className="col-span-full text-center py-12">
-              <p className="text-gray-500">
+              <p className="text-muted-foreground">
                 {showingFavorites
                   ? 'You have no favorite venues yet. Tap the heart on a venue to save it.'
                   : search

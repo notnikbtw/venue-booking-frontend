@@ -28,7 +28,7 @@ const NotFoundPage = () => {
         <div className="max-w-2xl w-full text-center">
           <div className="relative mb-8">
             <h1
-              className="text-[12rem] md:text-[16rem] font-bold text-transparent bg-clip-text bg-gradient-to-br from-gray-200 via-gray-400 to-gray-600 dark:from-gray-700 dark:via-gray-500 dark:to-gray-300 leading-none select-none transition-transform duration-200 ease-out"
+              className="text-[12rem] md:text-[16rem] font-bold text-rp-muted leading-none select-none transition-transform duration-200 ease-out"
               style={{
                 transform: `translate(${mousePosition.x}px, ${mousePosition.y}px)`,
               }}
@@ -37,10 +37,10 @@ const NotFoundPage = () => {
             </h1>
           </div>
           <div className="space-y-4 mb-12">
-            <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 dark:text-gray-200">
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
               Page Not Found
             </h2>
-            <p className="text-gray-600 dark:text-gray-400 max-w-md mx-auto">
+            <p className="text-muted-foreground max-w-md mx-auto">
               The page you're looking for seems to have wandered off into the
               digital void.
             </p>

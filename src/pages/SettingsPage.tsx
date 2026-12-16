@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import LayoutPage from '@/layoutPage';
+import { useSearchParams } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@components/ui/tabs';
 import {
   Card,
@@ -47,6 +48,11 @@ const SettingsPage = () => {
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+
+  // ?tab=bookings opens the bookings tab, so the sidebar can link to it.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab =
+    searchParams.get('tab') === 'bookings' ? 'bookings' : 'profile';
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -113,15 +119,22 @@ const SettingsPage = () => {
           </p>
         </div>
 
-        <Tabs defaultValue="profile">
+        <Tabs
+          value={activeTab}
+          onValueChange={value =>
+            setSearchParams(value === 'bookings' ? { tab: 'bookings' } : {}, {
+              replace: true,
+            })
+          }
+        >
           <TabsList className="mb-6 w-full">
             <TabsTrigger value="profile" className="gap-2">
               <User className="size-4" />
               Profile
             </TabsTrigger>
-            <TabsTrigger value="history" className="gap-2">
+            <TabsTrigger value="bookings" className="gap-2">
               <Clock className="size-4" />
-              Order History
+              Bookings
             </TabsTrigger>
           </TabsList>
 
@@ -238,12 +251,12 @@ const SettingsPage = () => {
               </Button>
             </CardComponent>
           </TabsContent>
-          <TabsContent value="history">
+          <TabsContent value="bookings">
             <Card className="w-full">
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <CalendarDays className="size-4 text-muted-foreground" />
-                  <CardTitle className="text-base">Order History</CardTitle>
+                  <CardTitle className="text-base">My bookings</CardTitle>
                 </div>
                 <CardDescription>
                   All your past bookings in one place.

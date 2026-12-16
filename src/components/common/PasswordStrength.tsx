@@ -18,12 +18,12 @@ const PasswordStrength: React.FC<PasswordStrengthProps> = ({ password }) => {
                 className={`h-1 flex-1 transition-all duration-300 ${
                   passwordStrength.score >= i
                     ? passwordStrength.color
-                    : 'bg-gray-200'
+                    : 'bg-muted'
                 }`}
               />
             ))}
           </div>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-muted-foreground">
             Strength:{' '}
             <span className="font-medium">{passwordStrength.label}</span>
           </p>

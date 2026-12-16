@@ -32,7 +32,7 @@ export const MapCard = ({
     >
       <Link
         to="/explore"
-        className="group relative block w-full overflow-hidden aspect-3/2 focus-visible:outline-2 focus-visible:outline-(--fourth-color)"
+        className="group relative block w-full overflow-hidden aspect-3/2 focus-visible:outline-2 focus-visible:outline-ring"
       >
         <img
           src={mapPreview}

@@ -50,7 +50,7 @@ export function BarChartComponent({
           <Bar
             key={key}
             dataKey={key}
-            fill={config[key]?.color || 'oklch(0.769 0.188 70.08)'}
+            fill={config[key]?.color || 'var(--chart-1)'}
             radius={4}
           />
         ))}

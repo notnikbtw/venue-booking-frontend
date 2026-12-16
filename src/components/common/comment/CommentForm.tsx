@@ -72,19 +72,19 @@ const CommentForm = ({ establishmentId, role }: CommentFormProps) => {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-1">Write a Review</h2>
         <div>
-          <label className="text-sm text-gray-400 mb-2 block">Rating</label>
+          <label className="text-sm text-muted-foreground mb-2 block">
+            Rating
+          </label>
           <div className="flex gap-1">
             {[1, 2, 3, 4, 5].map(star => (
               <Star
                 key={star}
                 className={`w-4 h-4 ${
                   role === 'GUEST'
-                    ? 'cursor-not-allowed text-gray-300'
-                    : 'cursor-pointer text-gray-300'
+                    ? 'cursor-not-allowed text-rp-muted'
+                    : 'cursor-pointer text-rp-muted'
                 } ${
-                  formData.rating >= star
-                    ? 'text-yellow-300 fill-amber-300'
-                    : ''
+                  formData.rating >= star ? 'text-primary fill-primary' : ''
                 }`}
                 onClick={() => {
                   if (role === 'GUEST') return;

@@ -55,7 +55,7 @@ const PrivacyPage = () => {
             {PRIVACY_SECTIONS.map(({ id, title, paragraphs, items }, index) => (
               <section key={id} id={id} className="scroll-mt-24">
                 <h2 className="text-xl md:text-2xl font-bold mb-stack">
-                  <span className="mr-3 tabular-nums text-(--fourth-color)">
+                  <span className="mr-3 tabular-nums text-primary">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   {title}

@@ -25,7 +25,7 @@ export const StatsRow = ({
     () =>
       stats.map(stat => (
         <div key={stat.label}>
-          <p className="text-2xl font-bold leading-none text-(--fourth-color)">
+          <p className="text-2xl font-bold leading-none text-primary">
             {stat.num}
           </p>
           <p className="text-xs text-muted-foreground mt-1 tracking-wide uppercase">

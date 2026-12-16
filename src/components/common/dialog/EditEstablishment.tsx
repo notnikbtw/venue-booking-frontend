@@ -185,7 +185,7 @@ export const EditEstablishmentDialog = ({
                     onClick={() =>
                       setPhotos(prev => prev.filter((_, idx) => idx !== index))
                     }
-                    className="text-red-500 hover:text-red-700 shrink-0"
+                    className="text-destructive hover:text-destructive/80 shrink-0"
                   >
                     Remove
                   </button>

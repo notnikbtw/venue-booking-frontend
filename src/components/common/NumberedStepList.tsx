@@ -28,7 +28,7 @@ export const NumberedStepList = ({
             className="flex gap-6 py-7 border-b last:border-0 group"
             style={{ borderColor }}
           >
-            <span className="text-5xl font-bold leading-none select-none transition-colors duration-200 group-hover:opacity-100 text-(--fourth-color)">
+            <span className="text-5xl font-bold leading-none select-none transition-colors duration-200 group-hover:opacity-100 text-primary">
               0{i + 1}
             </span>
             <div>

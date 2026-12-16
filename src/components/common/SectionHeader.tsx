@@ -17,8 +17,7 @@ export const SectionHeader = ({
     <>
       <SectionLabel text={label} />
       <Heading className="text-3xl md:text-4xl font-bold leading-tight">
-        {title}{' '}
-        <span className="italic text-(--fourth-color)">{highlight}</span>
+        {title} <span className="italic text-primary">{highlight}</span>
       </Heading>
     </>
   );

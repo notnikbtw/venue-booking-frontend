@@ -1,3 +1,5 @@
+import { Link, useLocation } from 'react-router-dom';
+import { LogIn, UserPlus } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -5,111 +7,140 @@ import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarHeader,
+  SidebarRail,
+  SidebarTrigger,
+  useSidebar,
 } from '@components/ui/sidebar';
-import { SIDEBAR } from '@fixtures/sidebar.fixture';
-import { ChevronUp, LogIn } from 'lucide-react';
 import { Button } from '@components/ui/button';
-import { Link } from 'react-router-dom';
+import Logo from '@components/common/Logo';
+import {
+  GUEST_NAV,
+  MAIN_NAV,
+  ROLE_NAV,
+  SECONDARY_NAV,
+} from '@fixtures/navigation.fixture';
+import { findActivePath } from '@/lib/navigation';
 import type { Role } from '@/types/common';
-import { SIDEBAR_FOOTER } from '@fixtures/sidebar.fixture';
-import { Avatar, AvatarFallback, AvatarImage } from '@components/ui/avatar';
-import UserDropdownMenu from '@components/common/UserDropdownMenu';
+import type { NavItem } from '@/types/navigation';
 
-type AppSidebarProps = {
-  username: string;
-  role: Role;
-  avatar: string;
-  email: string;
+type NavGroupProps = {
+  items: NavItem[];
+  activePath: string | null;
+  label?: string;
+  className?: string;
 };
 
-export function AppSidebar({ username, role, avatar, email }: AppSidebarProps) {
-  const sidebarConfig = SIDEBAR[role];
-  const footer = SIDEBAR_FOOTER;
+const NavGroup = ({ items, activePath, label, className }: NavGroupProps) => {
+  const { isMobile, setOpenMobile } = useSidebar();
 
   return (
-    <Sidebar side="left" className="text-(--primary-text)">
-      {role == 'GUEST' && (
-        <SidebarHeader className="bg-(--primary-background-light) text-(--primary-text)">
-          <Button
-            variant="secondary"
-            className="px-1 py-1.5 w-full justify-start gap-2"
-            asChild
-          >
-            <Link to="/login">
-              <LogIn className="size-4" />
-              <span>Log In</span>
-            </Link>
-          </Button>
-        </SidebarHeader>
-      )}
-      <SidebarContent className="bg-(--primary-background-light) text-(--primary-text)">
-        {sidebarConfig.map(section => (
-          <SidebarGroup key={section.label}>
-            <SidebarGroupLabel className="text-(--primary-text)">
-              {section.label}
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {section.items.map(item => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild>
-                      <Link to={item.path}>
-                        {item.icon && <item.icon />}
-                        <span>{item.title}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        ))}
+    <SidebarGroup className={className}>
+      {label && <SidebarGroupLabel>{label}</SidebarGroupLabel>}
+      <SidebarGroupContent>
+        <SidebarMenu>
+          {items.map(item => {
+            const isActive = item.path === activePath;
+            return (
+              <SidebarMenuItem key={item.path}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={isActive}
+                  tooltip={item.title}
+                >
+                  <Link
+                    to={item.path}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => isMobile && setOpenMobile(false)}
+                  >
+                    <item.icon />
+                    <span>{item.title}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            );
+          })}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
+  );
+};
+
+type AppSidebarProps = {
+  role: Role;
+};
+
+/**
+ * Signed in: a sidebar on every screen size (collapses to icons on desktop).
+ * Guests: only the mobile menu; on desktop their links are in the header.
+ */
+export function AppSidebar({ role }: AppSidebarProps) {
+  const { isMobile, setOpenMobile } = useSidebar();
+  const { pathname, search } = useLocation();
+  const isGuest = role === 'GUEST';
+
+  if (isGuest && !isMobile) return null;
+
+  const roleSection = ROLE_NAV[role];
+  const allItems = isGuest
+    ? GUEST_NAV
+    : [...MAIN_NAV, ...(roleSection?.items ?? []), ...SECONDARY_NAV];
+  const activePath = findActivePath(allItems, pathname, search);
+
+  return (
+    <Sidebar side="left" collapsible="icon">
+      <SidebarHeader className="min-h-16 flex-row items-center justify-between gap-2 border-b border-sidebar-border group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:justify-center">
+        <Logo nameClassName="group-data-[collapsible=icon]:hidden" />
+        {!isMobile && <SidebarTrigger aria-label="Collapse sidebar" />}
+      </SidebarHeader>
+
+      <SidebarContent>
+        {isGuest ? (
+          <NavGroup items={GUEST_NAV} activePath={activePath} />
+        ) : (
+          <>
+            <NavGroup items={MAIN_NAV} activePath={activePath} />
+            {roleSection && (
+              <NavGroup
+                label={roleSection.label}
+                items={roleSection.items}
+                activePath={activePath}
+              />
+            )}
+            <NavGroup
+              items={SECONDARY_NAV}
+              activePath={activePath}
+              className="mt-auto"
+            />
+          </>
+        )}
       </SidebarContent>
 
-      {role !== 'GUEST' && (
-        <SidebarFooter className="bg-(--primary-background-light) border-t">
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <div className="flex flex-col justify-center items-cnter">
-                {footer.map(item => (
-                  <SidebarMenuButton key={item.path} asChild>
-                    <Link to={item.path}>
-                      {item.icon && <item.icon />}
-                      <span>{item.label}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                ))}
-              </div>
-              <UserDropdownMenu
-                avatar={avatar}
-                username={username}
-                email={email}
-              >
-                <SidebarMenuButton
-                  size="lg"
-                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-                >
-                  <Avatar className="w-10 h-10">
-                    <AvatarImage src={avatar} alt="User avatar" />
-                    <AvatarFallback>User avatar</AvatarFallback>
-                  </Avatar>
-                  <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-semibold">{username}</span>
-                    <span className="truncate text-xs text-muted-foreground">
-                      {email}
-                    </span>
-                  </div>
-                  <ChevronUp className="ml-auto size-4" />
-                </SidebarMenuButton>
-              </UserDropdownMenu>
-            </SidebarMenuItem>
-          </SidebarMenu>
+      {isGuest && (
+        <SidebarFooter className="gap-2 p-4">
+          <Button asChild onClick={() => setOpenMobile(false)}>
+            <Link to="/register">
+              <UserPlus />
+              Create account
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant="secondary"
+            onClick={() => setOpenMobile(false)}
+          >
+            <Link to="/login">
+              <LogIn />
+              Sign in
+            </Link>
+          </Button>
         </SidebarFooter>
       )}
+
+      <SidebarRail />
     </Sidebar>
   );
 }

@@ -51,7 +51,7 @@ const MainPage = () => {
         </section>
 
         <SectionWithCaption caption="Featured establishments">
-          <div className="w-full overflow-hidden border border-orange-900">
+          <div className="w-full overflow-hidden border border-border">
             <CarouselComponent images={CAROUSEL_IMAGES} />
           </div>
         </SectionWithCaption>
@@ -163,9 +163,7 @@ const MainPage = () => {
           title={
             <>
               Ready to find your{' '}
-              <span className="italic text-(--fourth-color)">
-                next favourite place?
-              </span>
+              <span className="italic text-primary">next favourite place?</span>
             </>
           }
           subtitle={`Join ${SITE.name} — browse the map, book your table, and discover the best establishments near you.`}

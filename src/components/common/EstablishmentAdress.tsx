@@ -25,7 +25,7 @@ type Props = {
 
 const AddressField = ({ label, value }: { label: string; value: string }) => (
   <p>
-    <span className="text-gray-500">{label}: </span>
+    <span className="text-muted-foreground">{label}: </span>
     {value}
   </p>
 );
@@ -49,7 +49,7 @@ const EstablishmentAddress = ({ address, locationDetails }: Props) => {
               <MapPin className="w-5 h-5 shrink-0 mt-1" />
               <div className="flex flex-col">
                 <p className="font-medium">Address</p>
-                <p className="text-gray-300">{address}</p>
+                <p className="text-muted-foreground">{address}</p>
               </div>
             </div>
           </DrawerTrigger>

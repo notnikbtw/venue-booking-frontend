@@ -125,7 +125,7 @@ const EstablishmentPage = () => {
             <div>
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-0 mb-4">
                 <div className="grid">
-                  <h1 className="text-2xl sm:text-3xl font-bold text-white-900">
+                  <h1 className="text-2xl sm:text-3xl font-bold">
                     {establishment.name}
                   </h1>
                   <div className="flex gap-1 p-1">
@@ -148,9 +148,7 @@ const EstablishmentPage = () => {
                   className=""
                 />
               </div>
-              <p className="text-white-700 leading-relaxed">
-                {establishment.description}
-              </p>
+              <p className="leading-relaxed">{establishment.description}</p>
             </div>
             <Separator />
             <div className="space-y-4">
@@ -160,9 +158,7 @@ const EstablishmentPage = () => {
               />
               <div className="flex items-center gap-3">
                 <Clock className="w-5 h-5 shrink-0 mt-1" />
-                <p className="font-medium text-white-900">
-                  {status.open ? 'Open' : 'Closed'}
-                </p>
+                <p className="font-medium">{status.open ? 'Open' : 'Closed'}</p>
               </div>
               <div className="flex items-center gap-1">
                 {rating > 0 ? (
@@ -170,13 +166,13 @@ const EstablishmentPage = () => {
                     {numToStars(Math.round(rating)).map((_, i) => (
                       <Star
                         key={i}
-                        className="w-5 h-5 text-yellow-300 fill-amber-300"
+                        className="w-5 h-5 text-primary fill-primary"
                       />
                     ))}
                     <span className="ml-1">{rating.toFixed(1)}</span>
                   </>
                 ) : (
-                  <p className="text-gray-500">No ratings yet</p>
+                  <p className="text-muted-foreground">No ratings yet</p>
                 )}
               </div>
             </div>

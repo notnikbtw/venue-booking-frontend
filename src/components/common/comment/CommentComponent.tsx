@@ -125,7 +125,7 @@ const CommentComponent = ({
                       {numToStars(comment.rating).map((_, i) => (
                         <Star
                           key={i}
-                          className="w-4 h-4 text-yellow-300 fill-amber-300"
+                          className="w-4 h-4 text-primary fill-primary"
                         />
                       ))}
                     </div>

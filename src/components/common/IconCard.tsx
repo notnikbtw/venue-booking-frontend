@@ -30,7 +30,7 @@ export const IconCard = ({
         className
       )}
     >
-      <Icon className="w-7 h-7 mb-4 text-(--fourth-color)" />
+      <Icon className="w-7 h-7 mb-4 text-primary" />
       <p className="font-semibold mb-1">{title}</p>
       <p className="text-sm text-muted-foreground leading-relaxed mb-4">
         {description}

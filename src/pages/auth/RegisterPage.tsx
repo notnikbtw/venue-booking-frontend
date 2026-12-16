@@ -78,10 +78,12 @@ const RegisterPage: React.FC<AuthorizationProps> = ({
         <Card className="p-6 w-full max-w-sm">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold">{header.title}</h2>
-            <p className="mt-2 text-gray-500">{header.text}</p>
+            <p className="mt-2 text-muted-foreground">{header.text}</p>
           </div>
           <form onSubmit={handleSubmit} className="w-full grid gap-4">
-            {loading && <p className="text-center text-gray-500">Loading...</p>}
+            {loading && (
+              <p className="text-center text-muted-foreground">Loading...</p>
+            )}
             <FormFieldGroup
               type="text"
               placeholder="Enter your username"
@@ -124,16 +126,11 @@ const RegisterPage: React.FC<AuthorizationProps> = ({
               rightIcon={showConfirm ? <EyeOff /> : <Eye />}
               onRightIconClick={() => setShowConfirm(prev => !prev)}
             />
-            <Button
-              type="submit"
-              variant="orange"
-              className="w-full mt-4"
-              disabled={loading}
-            >
+            <Button type="submit" className="w-full mt-4" disabled={loading}>
               {loading ? 'Creating account...' : 'Create account'}
             </Button>
           </form>
-          <p className="text-center text-sm mt-1 text-gray-500">
+          <p className="text-center text-sm mt-1 text-muted-foreground">
             {link.text}{' '}
             <Link to={link.href} className="link font-medium">
               {link.linkText}

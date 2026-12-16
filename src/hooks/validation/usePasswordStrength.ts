@@ -8,13 +8,13 @@ export function usePasswordStrength(password: string) {
   if (/[^A-Za-z0-9]/.test(password)) score++;
 
   if (score <= 1) {
-    return { score, label: 'Weak', color: 'bg-red-500' };
+    return { score, label: 'Weak', color: 'bg-destructive' };
   }
   if (score <= 2) {
-    return { score, label: 'Fair', color: 'bg-orange-400' };
+    return { score, label: 'Fair', color: 'bg-rp-rose' };
   }
   if (score <= 3) {
-    return { score, label: 'Good', color: 'bg-yellow-400' };
+    return { score, label: 'Good', color: 'bg-primary' };
   }
-  return { score, label: 'Strong', color: 'bg-green-500' };
+  return { score, label: 'Strong', color: 'bg-success' };
 }

@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/manrope';
 import { BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { LazyMotion } from 'motion/react';

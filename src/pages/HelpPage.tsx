@@ -51,8 +51,7 @@ const CONTACT_ROWS = [
   },
 ];
 
-const linkClass =
-  'font-medium text-(--fourth-color) underline-offset-4 hover:underline';
+const linkClass = 'font-medium text-primary underline-offset-4 hover:underline';
 
 const HelpPage = () => {
   return (
@@ -113,7 +112,7 @@ const HelpPage = () => {
             {CONTACT_ROWS.map(
               ({ icon: Icon, label, value, href, external }) => (
                 <div key={label} className="flex items-start gap-4 px-6 py-4">
-                  <Icon className="mt-0.5 size-5 shrink-0 text-(--fourth-color)" />
+                  <Icon className="mt-0.5 size-5 shrink-0 text-primary" />
                   <div className="min-w-0 text-sm">
                     <p className="text-muted-foreground">{label}</p>
                     {href ? (

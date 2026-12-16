@@ -47,7 +47,7 @@ const FormFieldGroup = (data: FormTypeProps) => {
         <FieldDescription>{data.description}</FieldDescription>
       )}
       {data.error && (
-        <FieldDescription className="text-red-500">
+        <FieldDescription className="text-destructive">
           {data.error}
         </FieldDescription>
       )}

@@ -58,7 +58,7 @@ const FavoriteButton = ({
     >
       <Heart
         className={`w-5 h-5 transition-colors ${
-          isFavorite ? 'fill-red-500 text-red-500' : 'text-gray-600'
+          isFavorite ? 'fill-rp-love text-rp-love' : 'text-muted-foreground'
         } ${isLoading ? 'opacity-50' : ''}`}
       />
     </button>
