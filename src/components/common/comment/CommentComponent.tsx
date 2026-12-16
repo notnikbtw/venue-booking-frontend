@@ -1,8 +1,6 @@
 import { useAppDispatch, useAppSelector } from '@api/hooks';
 import { Card } from '@components/ui/card';
 import { useCallback, useEffect, useRef } from 'react';
-import { getUserById } from '@/api/user/user.actions';
-import { Skeleton } from '@components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@components/ui/avatar';
 import { numToStars } from '@hooks/useNumToStars';
 import { EllipsisVertical, Star } from 'lucide-react';
@@ -45,7 +43,6 @@ const CommentComponent = ({
     error,
     meta,
   } = useAppSelector(state => state.comment);
-  const { selectedUser } = useAppSelector(state => state.users);
 
   const canDelete = (comment: CommentType): boolean => {
     if (!user) {
@@ -55,7 +52,7 @@ const CommentComponent = ({
     return (
       role === 'SUPER_ADMIN' ||
       establishment.ownerId === user.id ||
-      establishment.moderators.some(mod => mod.id === user.id) ||
+      !!establishment.moderators?.includes(user.id) ||
       comment.user?.id === user.id
     );
   };
@@ -63,14 +60,6 @@ const CommentComponent = ({
   useEffect(() => {
     dispatch(getCommentsByEstablishment({ establishmentId, page: 1, take: 5 }));
   }, [establishmentId, dispatch]);
-
-  useEffect(() => {
-    comments.forEach(comment => {
-      if (comment.user?.id && !selectedUser[comment.user.id]) {
-        dispatch(getUserById(comment.user.id));
-      }
-    });
-  }, [comments, selectedUser, dispatch]);
 
   const loadMore = useCallback(() => {
     if (!loading && meta?.hasNextPage) {
@@ -114,40 +103,38 @@ const CommentComponent = ({
       )}
 
       {comments.map(comment => {
-        const commentUser = selectedUser[comment.user?.id];
+        const commentUser = comment.user;
 
         return (
           <Card key={comment.id} className="p-6">
             <div className="flex gap-4">
               <Avatar className="w-10 h-10">
-                <AvatarImage src={commentUser?.avatarUrl ?? 'avatar'} />
-                <AvatarFallback>
-                  <Skeleton className="w-full h-full rounded-full" />
-                </AvatarFallback>
+                {commentUser?.avatarUrl && (
+                  <AvatarImage src={commentUser.avatarUrl} alt="" />
+                )}
+                <AvatarFallback>{commentUser?.name?.[0] ?? '?'}</AvatarFallback>
               </Avatar>
 
               <div className="flex-1 space-y-2">
                 <div className="flex justify-between">
-                  {commentUser ? (
-                    <div>
-                      <h3 className="font-semibold">{commentUser.name}</h3>
-                      <div className="flex items-center">
-                        {numToStars(comment.rating).map((_, i) => (
-                          <Star
-                            key={i}
-                            className="w-4 h-4 text-yellow-300 fill-amber-300"
-                          />
-                        ))}
-                      </div>
+                  <div>
+                    <h3 className="font-semibold">
+                      {commentUser?.name ?? 'Former guest'}
+                    </h3>
+                    <div className="flex items-center">
+                      {numToStars(comment.rating).map((_, i) => (
+                        <Star
+                          key={i}
+                          className="w-4 h-4 text-yellow-300 fill-amber-300"
+                        />
+                      ))}
                     </div>
-                  ) : (
-                    <Skeleton className="h-4 w-24" />
-                  )}
+                  </div>
 
                   <div className="flex items-center gap-1">
                     <span className="text-xs text-muted-foreground">
                       {comment.createdAt &&
-                        new Date(comment.createdAt).toLocaleDateString('uk-UA')}
+                        new Date(comment.createdAt).toLocaleDateString()}
                     </span>
 
                     {role !== 'GUEST' && canDelete(comment) && (

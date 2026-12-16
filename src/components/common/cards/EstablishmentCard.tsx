@@ -22,7 +22,7 @@ type EstablishmentCardProps = {
   establishment: EstablishmentType;
   role: Role;
   onLogin?: () => void;
-  handleAction?: () => void;
+  handleAction?: () => Promise<boolean>;
   bookingFormRef?: React.Ref<BookingOrderFormRef>;
   schedules?: ScheduleType[];
 };
@@ -106,7 +106,9 @@ const EstablishmentCard = ({
         <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-200">
           <div className="flex gap-1">
             <div className="flex items-center gap-0.5">
-              <span className="text-gray-600">{establishment.rating}</span>
+              <span className="text-gray-600">
+                {Number(establishment.rating).toFixed(1)}
+              </span>
               <Star size={16} className="fill-yellow-400 text-yellow-400" />
             </div>
             <div className="flex items-center gap-0.5">

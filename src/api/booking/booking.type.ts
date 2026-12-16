@@ -1,6 +1,7 @@
 export type CreateBookingPayload = {
   establishment: number;
-  bookingDate: Date;
+  /** Local date as YYYY-MM-DD. */
+  bookingDate: string;
   bookingTime: string;
   numberOfGuests: number;
 };

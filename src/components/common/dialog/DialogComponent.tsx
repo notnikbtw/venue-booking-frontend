@@ -9,11 +9,11 @@ import {
   DialogFooter,
   DialogClose,
 } from '@components/ui/dialog';
-import type React from 'react';
+import { useState, type ReactNode } from 'react';
 
 type Props = {
   triggerText: string;
-  children: React.ReactNode;
+  children: ReactNode;
   headerTitle: string;
   headerDescription?: string;
   cancelText: string;
@@ -23,7 +23,7 @@ type Props = {
   triggerClassName?: string;
   loading?: boolean;
   onOpenChange?: (open: boolean) => void;
-  onSubmit?: () => void;
+  onSubmit?: () => void | boolean | Promise<void | boolean>;
 };
 
 export const DialogComponent = ({
@@ -40,8 +40,29 @@ export const DialogComponent = ({
   triggerClassName,
   loading = false,
 }: Props) => {
+  const [innerOpen, setInnerOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const isControlled = open !== undefined;
+
+  const setOpen = (next: boolean) => {
+    if (!isControlled) setInnerOpen(next);
+    onOpenChange?.(next);
+  };
+
+  const handleSubmit = async () => {
+    setSubmitting(true);
+    try {
+      const result = await onSubmit?.();
+      if (result !== false) setOpen(false);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const busy = loading || submitting;
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={isControlled ? open : innerOpen} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
           variant="secondary"
@@ -68,14 +89,8 @@ export const DialogComponent = ({
           </DialogClose>
 
           {submitText && (
-            <Button
-              onClick={() => {
-                onSubmit?.();
-                onOpenChange?.(false);
-              }}
-              type="button"
-            >
-              {loading ? 'Loading...' : submitText}
+            <Button onClick={handleSubmit} type="button" disabled={busy}>
+              {busy ? 'Saving…' : submitText}
             </Button>
           )}
         </DialogFooter>

@@ -33,7 +33,7 @@ export const EditEstablishmentDialog = ({
     name: establishment.name,
     description: establishment.description,
     totalSeats: establishment.totalSeats,
-    typeId: establishment.type.id,
+    typeId: establishment.type?.id ?? establishmentTypes[0]?.id ?? 1,
     locationDetails: {
       city: establishment.locationDetails?.city,
       street: establishment.locationDetails?.street,
