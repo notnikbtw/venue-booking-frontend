@@ -12,7 +12,7 @@ The app is built with **React + TypeScript + Vite**, uses **Redux Toolkit** for 
 - **Bundler/dev server**: Vite
 - **Routing**: `react-router-dom`
 - **State management**: Redux Toolkit (`@reduxjs/toolkit`, `react-redux`)
-- **HTTP client**: Axios (configured in `src/api/axiosConfig.ts`)
+- **HTTP client**: Axios (configured in `src/api/axiosInstance.ts`)
 - **UI**:
   - Custom UI primitives in `src/components/ui`
   - Layout components in `src/components/layout`
@@ -38,7 +38,7 @@ The app is built with **React + TypeScript + Vite**, uses **Redux Toolkit** for 
   - `common` – reusable cards, dialogs, tables (`DataTable`), map helpers, error component, etc.
   - `ui` – low-level UI (buttons, inputs, table, spinner, pagination, etc.)
 - `src/api`
-  - `axiosConfig.ts` – Axios instance with base URL and interceptors
+  - `axiosInstance.ts` – Axios instance with base URL and interceptors
   - `store.ts` – Redux store
   - `slices` – feature slices: auth, user, establishments, bookings, comments, errors, etc.
 - `src/hooks`
@@ -76,9 +76,9 @@ cp .env.example .env
 
 `./.env.example` contains:
 
-- `VITE_API_URL` – Base URL of the backend API (e.g. `http://localhost:8080/api`)
-- `VITE_GOOGLE_MAPS_API` – Google Maps API key for map components
-- `VITE_SENTRY_DSN` – Sentry DSN for error monitoring (optional; leave empty to disable)
+- `VITE_API_URL` - Base URL of the backend API
+- `VITE_GOOGLE_MAPS_API` - Google Maps API key for the catalog map (optional; without a valid key the map area shows a notice)
+- `VITE_SENTRY_DSN` - Sentry DSN for error monitoring (optional; leave empty to disable)
 
 ---
 

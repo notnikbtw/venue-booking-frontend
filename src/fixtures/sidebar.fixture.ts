@@ -52,7 +52,7 @@ export const SIDEBAR: Record<Role, SidebarSection[]> = {
       ],
     },
     {
-      label: 'Establishmens',
+      label: 'Establishments',
       items: [
         {
           title: 'Management of establishments',
