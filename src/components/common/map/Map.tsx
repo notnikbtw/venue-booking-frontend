@@ -1,19 +1,35 @@
-import { Map, AdvancedMarker, InfoWindow } from '@vis.gl/react-google-maps';
+import {
+  Map,
+  AdvancedMarker,
+  APILoadingStatus,
+  InfoWindow,
+  useApiLoadingStatus,
+} from '@vis.gl/react-google-maps';
 import React, { useEffect, useState } from 'react';
 import { useMapContext } from '@components/common/map/MapProvider';
+import ErrorBoundary from '@components/common/ErrorBoundary';
 import { MapPin } from 'lucide-react';
+import venuePlaceholder from '@/assets/venue-placeholder.svg';
 
 type MapProps = {
   center?: { lat: number; lng: number };
   zoom?: number;
 };
 
-const MapComponent: React.FC<MapProps> = ({
+const MapUnavailable = () => (
+  <div className="flex h-full w-full items-center justify-center border px-4 text-center text-sm text-muted-foreground">
+    The map isn't available right now. You can still browse and book venues
+    below.
+  </div>
+);
+
+const VenuesMap: React.FC<MapProps> = ({
   center = { lat: 40.7128, lng: -74.006 },
   zoom = 12,
 }) => {
   const [userCenter, setUserCenter] = useState(center);
   const { establishments, selectedId, setSelectedId } = useMapContext();
+  const status = useApiLoadingStatus();
 
   useEffect(() => {
     if (!navigator.geolocation) return;
@@ -25,13 +41,18 @@ const MapComponent: React.FC<MapProps> = ({
   }, [center]);
 
   const mapped = establishments.filter(est => {
-    const lat = Number(est.lat);
-    const lng = Number(est.lng);
-
-    return !isNaN(lat) && !isNaN(lng);
+    if (est.lat == null || est.lng == null) return false;
+    return Number.isFinite(Number(est.lat)) && Number.isFinite(Number(est.lng));
   });
 
   const selected = mapped.find(e => e.id === selectedId);
+
+  if (
+    status === APILoadingStatus.FAILED ||
+    status === APILoadingStatus.AUTH_FAILURE
+  ) {
+    return <MapUnavailable />;
+  }
 
   return (
     <Map
@@ -71,7 +92,7 @@ const MapComponent: React.FC<MapProps> = ({
         >
           <div className="p-1 max-w-50">
             <img
-              src={selected.coverPhoto}
+              src={selected.coverPhoto || venuePlaceholder}
               alt={selected.name}
               className="w-full h-20 object-cover rounded-sm mb-2"
             />
@@ -84,5 +105,13 @@ const MapComponent: React.FC<MapProps> = ({
     </Map>
   );
 };
+
+// A broken or missing API key makes Google Maps throw inside the markers.
+// Contain that here so the rest of the page keeps working
+const MapComponent: React.FC<MapProps> = props => (
+  <ErrorBoundary fallback={<MapUnavailable />}>
+    <VenuesMap {...props} />
+  </ErrorBoundary>
+);
 
 export default MapComponent;
