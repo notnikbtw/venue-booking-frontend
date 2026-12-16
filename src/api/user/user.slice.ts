@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { UserType } from '@/types/user';
 import type { PaginationType } from '@/types/pagination';
-import { logout } from '@api/auth/auth.actions';
+import { login, logout, register } from '@api/auth/auth.actions';
 import {
   getCurrentUser,
   getUserById,
@@ -18,6 +18,7 @@ interface UserState {
   meta: PaginationType | null;
   loading: boolean;
   error: string | null;
+  currentUserFailed: boolean;
 }
 
 const initialState: UserState = {
@@ -27,6 +28,7 @@ const initialState: UserState = {
   meta: null,
   loading: false,
   error: null,
+  currentUserFailed: false,
 };
 
 const userSlice = createSlice({
@@ -44,6 +46,7 @@ const userSlice = createSlice({
     builder
       .addCase(getCurrentUser.pending, state => {
         state.loading = true;
+        state.currentUserFailed = false;
       })
       .addCase(getCurrentUser.fulfilled, (state, action) => {
         state.loading = false;
@@ -52,6 +55,7 @@ const userSlice = createSlice({
       .addCase(getCurrentUser.rejected, state => {
         state.loading = false;
         state.user = null;
+        state.currentUserFailed = true;
       })
 
       .addCase(getUserById.pending, state => {
@@ -137,6 +141,13 @@ const userSlice = createSlice({
       .addCase(deleteUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || 'Something went wrong';
+      })
+
+      .addCase(login.fulfilled, state => {
+        state.currentUserFailed = false;
+      })
+      .addCase(register.fulfilled, state => {
+        state.currentUserFailed = false;
       })
 
       .addCase(logout.fulfilled, state => {

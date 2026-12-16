@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
-import { Spinner } from '@components/ui/spinner';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
 import { Navigate, Outlet } from 'react-router-dom';
 import { getCurrentUser } from '@/api/user/user.actions';
+import PageLoading from '@components/common/PageLoading';
 import type { Role } from '@/types/common';
 
 type ProtectedRouteProps = {
@@ -15,17 +15,21 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   allowedRoles = [],
 }) => {
   const dispatch = useAppDispatch();
-  const { user, loading } = useAppSelector(state => state.users);
+  const { user, loading, currentUserFailed } = useAppSelector(
+    state => state.users
+  );
   const { accessToken } = useAppSelector(state => state.auth);
 
+  const isCheckingUser = Boolean(accessToken) && !user && !currentUserFailed;
+
   useEffect(() => {
-    if (accessToken && !user && !loading) {
+    if (isCheckingUser && !loading) {
       dispatch(getCurrentUser());
     }
-  }, [accessToken, user, loading, dispatch]);
+  }, [isCheckingUser, loading, dispatch]);
 
-  if (loading) {
-    return <Spinner />;
+  if (isCheckingUser) {
+    return <PageLoading />;
   }
 
   if (!user || !accessToken) {

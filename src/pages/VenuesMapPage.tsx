@@ -24,6 +24,7 @@ import { getSchedulesByEstablishment } from '@/api/schedule/schedule.actions';
 import { useMapContext } from '@components/common/map/MapProvider';
 import { useUserLocation } from '@hooks/useUserLocation';
 import { Switch } from '@components/ui/switch';
+import PageTitle from '@components/common/PageTitle';
 
 const VenuesMapContent = () => {
   const dispatch = useAppDispatch();
@@ -53,6 +54,9 @@ const VenuesMapContent = () => {
   const [showingFavorites, setShowingFavorites] = useState(false);
   const { setEstablishments } = useMapContext();
   const displayedEstablishments = showingFavorites ? favorites : establishments;
+  const resultCount = showingFavorites
+    ? favorites.length
+    : (meta?.itemCount ?? establishments.length);
 
   useEffect(() => {
     setEstablishments(displayedEstablishments);
@@ -104,7 +108,7 @@ const VenuesMapContent = () => {
               <Search className="w-4 h-4" />
             </InputGroupAddon>
             <InputGroupAddon align="inline-end">
-              {displayedEstablishments.length} results
+              {resultCount} {resultCount === 1 ? 'result' : 'results'}
             </InputGroupAddon>
           </InputGroup>
           <Button
@@ -119,7 +123,10 @@ const VenuesMapContent = () => {
               fill={showingFavorites ? '#f66151' : 'none'}
             />
           </Button>
-          <Switch checked={nearby} onCheckedChange={setNearby} />
+          <label className="flex items-center gap-2 text-sm whitespace-nowrap">
+            <Switch checked={nearby} onCheckedChange={setNearby} />
+            Near me
+          </label>
         </div>
         {showingFavorites && (
           <p className="text-sm text-gray-500 mb-3">
@@ -131,16 +138,14 @@ const VenuesMapContent = () => {
             <div className="col-span-full flex justify-center items-center py-12">
               <Spinner />
             </div>
-          ) : establishments.length === 0 ? (
-            <div className="col-span-full text-center py-12">
-              <p className="text-gray-500">No establishments found</p>
-            </div>
           ) : displayedEstablishments.length === 0 ? (
-            <div>
+            <div className="col-span-full text-center py-12">
               <p className="text-gray-500">
                 {showingFavorites
-                  ? 'You have no favorite establishments yet'
-                  : 'No establishments found'}
+                  ? 'You have no favorite venues yet. Tap the heart on a venue to save it.'
+                  : search
+                    ? 'No venues match your search.'
+                    : 'No venues found.'}
               </p>
             </div>
           ) : (
@@ -181,6 +186,7 @@ const VenuesMapContent = () => {
 
 const VenuesMapPage = () => (
   <LayoutPage>
+    <PageTitle title="Find a venue" />
     <MapProvider>
       <div className="flex flex-col h-full gap-block">
         <div className="w-full h-64 md:h-80 lg:h-96">
