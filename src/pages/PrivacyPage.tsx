@@ -13,6 +13,7 @@ import {
   PRIVACY_LAST_UPDATED,
   PRIVACY_SECTIONS,
 } from '@fixtures/privacy.fixture';
+import PageTitle from '@components/common/PageTitle';
 
 const lastUpdated = new Date(PRIVACY_LAST_UPDATED).toLocaleDateString('en-GB', {
   day: 'numeric',
@@ -24,6 +25,7 @@ const lastUpdated = new Date(PRIVACY_LAST_UPDATED).toLocaleDateString('en-GB', {
 const PrivacyPage = () => {
   return (
     <LayoutPage>
+      <PageTitle title="Privacy policy" />
       <div className="flex flex-col gap-section">
         <m.header
           initial="hidden"

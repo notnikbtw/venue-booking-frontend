@@ -30,6 +30,7 @@ import { validatePassword } from '@hooks/validation/authorization';
 import { validateUsername } from '@hooks/validation/authorization';
 import { addError } from '@/api/error/error.slice';
 import { Spinner } from '@components/ui/spinner';
+import PageTitle from '@components/common/PageTitle';
 
 const SettingsPage = () => {
   const dispatch = useAppDispatch();
@@ -103,6 +104,7 @@ const SettingsPage = () => {
 
   return (
     <LayoutPage>
+      <PageTitle title="Settings" />
       <div className="max-w-4xl mx-auto w-full">
         <div className="mb-block">
           <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
@@ -173,7 +175,7 @@ const SettingsPage = () => {
             </CardComponent>
             <CardComponent
               title="Display Name"
-              subTitle="Change how your name."
+              subTitle="Change how your name appears to others."
             >
               <FormFieldGroup
                 value={name}

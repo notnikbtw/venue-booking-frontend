@@ -22,6 +22,7 @@ import {
 import { defaultViewport, fadeInUp } from '@/lib/motion';
 import { SITE, supportMailto } from '@/config/site';
 import { FAQ } from '@fixtures/help.fixture';
+import PageTitle from '@components/common/PageTitle';
 
 const JUMP_LINKS = [
   { href: '#faq', label: 'FAQ', icon: HelpCircle },
@@ -56,6 +57,7 @@ const linkClass =
 const HelpPage = () => {
   return (
     <LayoutPage>
+      <PageTitle title="Help & contact" />
       <div className="flex flex-col gap-section">
         <section className="grid gap-block lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
           <div>

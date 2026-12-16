@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@components/ui/button';
 import { Home, ArrowLeft } from 'lucide-react';
 import LayoutPage from '@/layoutPage';
+import PageTitle from '@components/common/PageTitle';
 
 const NotFoundPage = () => {
   const navigate = useNavigate();
@@ -22,6 +23,7 @@ const NotFoundPage = () => {
 
   return (
     <LayoutPage>
+      <PageTitle title="Page not found" />
       <div className="min-h-[70vh] flex items-center justify-center">
         <div className="max-w-2xl w-full text-center">
           <div className="relative mb-8">
