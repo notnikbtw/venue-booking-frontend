@@ -8,6 +8,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { useMapContext } from '@components/common/map/MapProvider';
 import ErrorBoundary from '@components/common/ErrorBoundary';
+import { hasMapsKey, useMapsAuthFailed } from '@components/common/map/mapsAuth';
 import { MapPin } from 'lucide-react';
 import venuePlaceholder from '@/assets/venue-placeholder.svg';
 
@@ -30,6 +31,7 @@ const VenuesMap: React.FC<MapProps> = ({
   const [userCenter, setUserCenter] = useState(center);
   const { establishments, selectedId, setSelectedId } = useMapContext();
   const status = useApiLoadingStatus();
+  const authFailed = useMapsAuthFailed();
 
   useEffect(() => {
     if (!navigator.geolocation) return;
@@ -48,6 +50,7 @@ const VenuesMap: React.FC<MapProps> = ({
   const selected = mapped.find(e => e.id === selectedId);
 
   if (
+    authFailed ||
     status === APILoadingStatus.FAILED ||
     status === APILoadingStatus.AUTH_FAILURE
   ) {
@@ -75,8 +78,8 @@ const VenuesMap: React.FC<MapProps> = ({
             }}
             onClick={() => setSelectedId(est.id === selectedId ? null : est.id)}
           >
-            <div className="bg-white border-2 border-rose-500 rounded-full p-1 shadow-md cursor-pointer hover:scale-110 transition-transform">
-              <MapPin className="w-4 h-4 text-rose-500" />
+            <div className="bg-background border-2 border-rp-love rounded-full p-1 shadow-md cursor-pointer hover:scale-110 transition-transform">
+              <MapPin className="w-4 h-4 text-rp-love" />
             </div>
           </AdvancedMarker>
         );
@@ -108,10 +111,13 @@ const VenuesMap: React.FC<MapProps> = ({
 
 // A broken or missing API key makes Google Maps throw inside the markers.
 // Contain that here so the rest of the page keeps working
-const MapComponent: React.FC<MapProps> = props => (
-  <ErrorBoundary fallback={<MapUnavailable />}>
-    <VenuesMap {...props} />
-  </ErrorBoundary>
-);
+const MapComponent: React.FC<MapProps> = props =>
+  hasMapsKey ? (
+    <ErrorBoundary fallback={<MapUnavailable />}>
+      <VenuesMap {...props} />
+    </ErrorBoundary>
+  ) : (
+    <MapUnavailable />
+  );
 
 export default MapComponent;

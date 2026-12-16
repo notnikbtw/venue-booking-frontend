@@ -1,6 +1,7 @@
 import { APIProvider } from '@vis.gl/react-google-maps';
 import React, { createContext, useContext, useState } from 'react';
 import type { EstablishmentType } from '@/types/establishment';
+import { hasMapsKey } from '@components/common/map/mapsAuth';
 
 type MapContextType = {
   establishments: EstablishmentType[];
@@ -29,7 +30,11 @@ const MapProvider = ({ children }: { children: React.ReactNode }) => {
     <MapContext.Provider
       value={{ establishments, setEstablishments, selectedId, setSelectedId }}
     >
-      <APIProvider apiKey={API_KEY}>{children}</APIProvider>
+      {hasMapsKey ? (
+        <APIProvider apiKey={API_KEY}>{children}</APIProvider>
+      ) : (
+        children
+      )}
     </MapContext.Provider>
   );
 };
