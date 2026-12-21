@@ -27,8 +27,7 @@ import BookingCard from '@components/common/cards/BookingCard';
 import CardComponent from '@components/common/cards/CardComponent';
 import FormFieldGroup from '@components/common/forms/FormFieldGroup';
 import PasswordStrength from '@components/common/PasswordStrength';
-import { validatePassword } from '@hooks/validation/authorization';
-import { validateUsername } from '@hooks/validation/authorization';
+import { nameSchema, passwordSchema } from '@/schemas/fields.schema';
 import { addError } from '@/api/error/error.slice';
 import { Spinner } from '@components/ui/spinner';
 import PageTitle from '@components/common/PageTitle';
@@ -66,7 +65,7 @@ const SettingsPage = () => {
   };
 
   const handleNameSave = () => {
-    if (!validateUsername(name)) {
+    if (!nameSchema.safeParse(name).success) {
       dispatch(
         addError({
           title: 'Validation error',
@@ -80,7 +79,10 @@ const SettingsPage = () => {
   };
 
   const handlePasswordSave = () => {
-    if (!validatePassword(newPassword) || newPassword !== confirmPassword) {
+    if (
+      !passwordSchema.safeParse(newPassword).success ||
+      newPassword !== confirmPassword
+    ) {
       dispatch(
         addError({
           title: 'Validation error',
@@ -218,6 +220,9 @@ const SettingsPage = () => {
                   onChange={setNewPassword}
                   leftIcon={<KeyRound />}
                   rightIcon={showPassword ? <EyeOff /> : <Eye />}
+                  rightIconLabel={
+                    showPassword ? 'Hide password' : 'Show password'
+                  }
                   onRightIconClick={() => setShowPassword(prev => !prev)}
                 />
                 <FormFieldGroup
@@ -227,6 +232,9 @@ const SettingsPage = () => {
                   onChange={setConfirmPassword}
                   leftIcon={<KeyRound />}
                   rightIcon={showConfirm ? <EyeOff /> : <Eye />}
+                  rightIconLabel={
+                    showConfirm ? 'Hide password' : 'Show password'
+                  }
                   onRightIconClick={() => setShowConfirm(prev => !prev)}
                 />
               </div>

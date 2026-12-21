@@ -166,6 +166,16 @@
     @apply border-border outline-ring/50;
   }
 
+  /* Browsers paint autofilled fields light; keep them on the dark field color. */
+  input:autofill,
+  input:-webkit-autofill {
+    -webkit-text-fill-color: var(--foreground);
+    caret-color: var(--foreground);
+    box-shadow: 0 0 0 100vmax
+      color-mix(in oklab, var(--input) 30%, var(--background)) inset;
+    transition: background-color 600000s 0s;
+  }
+
   html,
   body {
     height: 100%;
