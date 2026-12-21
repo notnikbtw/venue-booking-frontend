@@ -24,6 +24,7 @@ import {
   SECONDARY_NAV,
 } from '@fixtures/navigation.fixture';
 import { findActivePath } from '@/lib/navigation';
+import { useReturnState } from '@hooks/useSignInRedirect';
 import type { Role } from '@/types/common';
 import type { NavItem } from '@/types/navigation';
 
@@ -81,6 +82,7 @@ export function AppSidebar({ role }: AppSidebarProps) {
   const { isMobile, setOpenMobile } = useSidebar();
   const { pathname, search } = useLocation();
   const isGuest = role === 'GUEST';
+  const returnState = useReturnState();
 
   if (isGuest && !isMobile) return null;
 
@@ -122,7 +124,7 @@ export function AppSidebar({ role }: AppSidebarProps) {
       {isGuest && (
         <SidebarFooter className="gap-2 p-4">
           <Button asChild onClick={() => setOpenMobile(false)}>
-            <Link to="/register">
+            <Link to="/register" state={returnState}>
               <UserPlus />
               Create account
             </Link>
@@ -132,7 +134,7 @@ export function AppSidebar({ role }: AppSidebarProps) {
             variant="secondary"
             onClick={() => setOpenMobile(false)}
           >
-            <Link to="/login">
+            <Link to="/login" state={returnState}>
               <LogIn />
               Sign in
             </Link>

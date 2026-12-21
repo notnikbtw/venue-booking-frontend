@@ -7,6 +7,7 @@ import UserDropdownMenu from '@components/common/UserDropdownMenu';
 import { GUEST_NAV } from '@fixtures/navigation.fixture';
 import { findActivePath } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
+import { useReturnState } from '@hooks/useSignInRedirect';
 import type { Role } from '@/types/common';
 
 type HeaderProps = {
@@ -20,6 +21,7 @@ const Header = ({ username, role, avatar, email }: HeaderProps) => {
   const { pathname, search } = useLocation();
   const isGuest = role === 'GUEST';
   const activePath = findActivePath(GUEST_NAV, pathname, search);
+  const returnState = useReturnState();
 
   return (
     <header className="sticky top-0 z-10 flex min-h-16 items-center justify-between gap-4 border-b bg-background px-gutter">
@@ -61,10 +63,14 @@ const Header = ({ username, role, avatar, email }: HeaderProps) => {
         {isGuest ? (
           <div className="hidden items-center gap-2 md:flex">
             <Button variant="ghost" size="sm" asChild>
-              <Link to="/login">Sign in</Link>
+              <Link to="/login" state={returnState}>
+                Sign in
+              </Link>
             </Button>
             <Button size="sm" asChild>
-              <Link to="/register">Create account</Link>
+              <Link to="/register" state={returnState}>
+                Create account
+              </Link>
             </Button>
           </div>
         ) : (

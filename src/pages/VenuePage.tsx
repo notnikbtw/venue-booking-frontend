@@ -1,6 +1,7 @@
 import LayoutPage from '@/layoutPage';
 import { useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useSignInRedirect } from '@hooks/useSignInRedirect';
 import { Button } from '@components/ui/button';
 import { Spinner } from '@components/ui/spinner';
 import { getEstablishmentById } from '@/api/establishment/establishment.actions';
@@ -28,6 +29,7 @@ import PageTitle from '@components/common/PageTitle';
 const EstablishmentPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const redirectToSignIn = useSignInRedirect();
   const dispatch = useAppDispatch();
   const { bookingFormRef, submitBookingForm } = useBookingFormSubmit();
 
@@ -50,9 +52,7 @@ const EstablishmentPage = () => {
     }
   }, [id, dispatch]);
 
-  const handleLogin = () => {
-    navigate('/login');
-  };
+  const handleLogin = () => redirectToSignIn();
 
   useEffect(() => {
     if (selectedEstablishment) {

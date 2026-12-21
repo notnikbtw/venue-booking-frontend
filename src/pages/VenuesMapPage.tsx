@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import LayoutPage from '@/layoutPage';
 import MapComponent from '@components/common/map/Map';
 import MapProvider from '@components/common/map/MapProvider';
@@ -25,10 +25,11 @@ import { useMapContext } from '@components/common/map/MapProvider';
 import { useUserLocation } from '@hooks/useUserLocation';
 import { Switch } from '@components/ui/switch';
 import PageTitle from '@components/common/PageTitle';
+import { useSignInRedirect } from '@hooks/useSignInRedirect';
 
 const VenuesMapContent = () => {
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  const redirectToSignIn = useSignInRedirect();
   const location = useUserLocation();
   const { bookingFormRef, submitBookingForm } = useBookingFormSubmit();
   const [nearby, setNearby] = useState(false);
@@ -78,18 +79,18 @@ const VenuesMapContent = () => {
   useEffect(() => {
     if (!showingFavorites) return;
     if (!accessToken) {
-      navigate('/login');
+      redirectToSignIn();
       return;
     }
     if (!favoritesRequested.current) {
       favoritesRequested.current = true;
       dispatch(getAllFavorites());
     }
-  }, [showingFavorites, accessToken, navigate, dispatch]);
+  }, [showingFavorites, accessToken, redirectToSignIn, dispatch]);
 
   const toggleFavorites = () => {
     if (!user || user.role === 'GUEST') {
-      navigate('/login');
+      redirectToSignIn('/explore?favorites=1');
       return;
     }
 
@@ -103,9 +104,7 @@ const VenuesMapContent = () => {
     );
   };
 
-  const handleLogin = () => {
-    navigate('/login');
-  };
+  const handleLogin = () => redirectToSignIn();
 
   useEffect(() => {
     establishments.forEach(est => {
