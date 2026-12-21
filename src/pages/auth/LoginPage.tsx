@@ -1,118 +1,87 @@
-import React from 'react';
-import LayoutPage from '@/layoutPage';
-import FormFieldGroup from '@components/common/forms/FormFieldGroup';
-import { Button } from '@components/ui/button';
-import { useState } from 'react';
-import type { AuthorizationProps } from '@/types/authorization';
-import { AUTHORIZATION } from '@fixtures/authorization.fixture';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { FormProvider } from 'react-hook-form';
+import { Eye, EyeOff } from 'lucide-react';
+import { useAppDispatch, useAppSelector } from '@api/hooks';
 import { login } from '@api/auth/auth.actions';
-import type { AppDispatch, RootState } from '@api/store';
-import { useDispatch, useSelector } from 'react-redux';
-import { validateLoginForm } from '@hooks/validation/authorization';
-import { Card } from '@components/ui/card';
-import { addError } from '@/api/error/error.slice';
-import { convertError } from '@hooks/logger/errorConverter';
-import { Eye, EyeOff, KeyRound, MailIcon } from 'lucide-react';
-import PageTitle from '@components/common/PageTitle';
+import { getErrorMessage } from '@api/getErrorMessage';
+import { Button } from '@components/ui/button';
+import AuthLayout from '@components/auth/AuthLayout';
+import FormAlert from '@components/auth/FormAlert';
+import ControlledField from '@components/common/forms/ControlledField';
+import { useLoginForm, type LoginFormData } from '@hooks/useLoginForm';
+import { getReturnPath } from '@hooks/useSignInRedirect';
 
-const LoginPage: React.FC<AuthorizationProps> = ({
-  header = AUTHORIZATION.login.header,
-  link = AUTHORIZATION.login.link,
-}) => {
-  const dispatch = useDispatch<AppDispatch>();
+const LoginPage = () => {
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { loading } = useAppSelector(state => state.auth);
   const [showPassword, setShowPassword] = useState(false);
+  const form = useLoginForm();
+  const { handleSubmit, setError, clearErrors, watch, formState } = form;
 
-  const { loading } = useSelector((state: RootState) => state.auth);
+  useEffect(() => {
+    const subscription = watch(() => clearErrors('root.server'));
+    return () => subscription.unsubscribe();
+  }, [watch, clearErrors]);
 
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  });
-
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-
-    const validationErrors = validateLoginForm(formData);
-
-    if (Object.keys(validationErrors).length > 0) {
-      Object.entries(validationErrors).forEach(([error, message]) => {
-        dispatch(
-          addError({
-            title: `Validation Error: ${error}`,
-            message,
-            type: 'error',
-          })
-        );
-      });
-      return;
-    }
-
+  const onSubmit = async (data: LoginFormData) => {
     try {
-      await dispatch(
-        login({
-          email: formData.email,
-          password: formData.password,
-        })
-      ).unwrap();
-      navigate('/explore');
+      await dispatch(login(data)).unwrap();
+      navigate(getReturnPath(location.state), { replace: true });
     } catch (error) {
-      dispatch(addError(convertError(error, 'Login failed')));
+      setError('root.server', {
+        message: getErrorMessage(error, 'Could not sign in.'),
+      });
     }
-  };
-
-  const handleChange = (field: string, value: string) => {
-    setFormData({ ...formData, [field]: value });
   };
 
   return (
-    <LayoutPage>
-      <PageTitle title="Sign in" />
-      <div className="flex flex-1 items-center justify-center">
-        <Card className="p-6 w-full max-w-sm">
-          <div className="text-center mb-6">
-            <h2 className="text-2xl font-bold">{header.title}</h2>
-            <p className="mt-2 text-muted-foreground">{header.text}</p>
-          </div>
-          <form onSubmit={handleSubmit} className="w-full grid gap-4">
-            {loading && (
-              <p className="text-center text-muted-foreground">Loading...</p>
-            )}
-            <FormFieldGroup
-              type="email"
-              placeholder="Enter your email"
-              value={formData.email}
-              onChange={value => handleChange('email', value)}
-              leftIcon={<MailIcon />}
-            />
-            <FormFieldGroup
-              type={showPassword ? 'text' : 'password'}
-              placeholder="Enter your password"
-              value={formData.password}
-              onChange={value => handleChange('password', value)}
-              leftIcon={<KeyRound />}
-              rightIcon={showPassword ? <EyeOff /> : <Eye />}
-              onRightIconClick={() => setShowPassword(prev => !prev)}
-              description="At least 8 characters, including a number, an uppercase letter, and a special character."
-            />
-            <Button
-              type="submit"
-              className="w-full mt-2 py-2"
-              disabled={loading}
-            >
-              {loading ? 'Submitting...' : 'Submit'}
-            </Button>
-          </form>
-          <p className="text-center text-sm mt-1 text-muted-foreground">
-            {link.text}{' '}
-            <Link to={link.href} className="link font-medium">
-              {link.linkText}
-            </Link>
-          </p>
-        </Card>
-      </div>
-    </LayoutPage>
+    <AuthLayout
+      title="Sign in"
+      intro="Book tables and keep track of your reservations."
+      switchText="New here?"
+      switchLink={{ to: '/register', label: 'Create account' }}
+    >
+      <FormProvider {...form}>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          aria-busy={loading}
+          className="grid gap-5"
+        >
+          <ControlledField<LoginFormData>
+            name="email"
+            label="Email"
+            type="email"
+            autoComplete="username"
+            placeholder="name@example.com"
+            required
+          />
+          <ControlledField<LoginFormData>
+            name="password"
+            label="Password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="current-password"
+            required
+            warnCapsLock
+            rightIcon={showPassword ? <EyeOff /> : <Eye />}
+            rightIconLabel={showPassword ? 'Hide password' : 'Show password'}
+            onRightIconClick={() => setShowPassword(prev => !prev)}
+          />
+          <FormAlert message={formState.errors.root?.server?.message} />
+          <Button
+            type="submit"
+            size="lg"
+            className="h-11 w-full"
+            disabled={loading}
+          >
+            {loading ? 'Signing in…' : 'Sign in'}
+          </Button>
+        </form>
+      </FormProvider>
+    </AuthLayout>
   );
 };
 

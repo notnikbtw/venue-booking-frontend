@@ -1,144 +1,174 @@
-import React from 'react';
-import LayoutPage from '@/layoutPage';
-import FormFieldGroup from '@components/common/forms/FormFieldGroup';
-import { Button } from '@/components/ui/button';
-import { MailIcon, KeyRound, User, Phone, Eye, EyeOff } from 'lucide-react';
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import type { AuthorizationProps } from '@/types/authorization';
-import { AUTHORIZATION } from '@fixtures/authorization.fixture';
-import { register } from '@api/auth/auth.actions';
-import type { AppDispatch, RootState } from '@api/store';
-import { useDispatch, useSelector } from 'react-redux';
-import { validateRegistrationForm } from '@hooks/validation/authorization';
-import { Card } from '@components/ui/card';
-import { addError } from '@/api/error/error.slice';
-import { convertError } from '@hooks/logger/errorConverter';
-import PasswordStrength from '@components/common/PasswordStrength';
-import PageTitle from '@components/common/PageTitle';
+import { useEffect, useId, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { FormProvider } from 'react-hook-form';
+import { Eye, EyeOff } from 'lucide-react';
+import { useAppDispatch, useAppSelector } from '@api/hooks';
+import { ACCOUNT_EXISTS_MESSAGE, register } from '@api/auth/auth.actions';
+import { getErrorMessage } from '@api/getErrorMessage';
+import { Button } from '@components/ui/button';
+import AuthLayout from '@components/auth/AuthLayout';
+import FormAlert from '@components/auth/FormAlert';
+import PasswordChecklist from '@components/auth/PasswordChecklist';
+import ControlledField from '@components/common/forms/ControlledField';
+import {
+  PASSWORD_RULES,
+  PASSWORD_RULES_ATTRIBUTE,
+} from '@/schemas/fields.schema';
+import { useRegisterForm, type RegisterFormData } from '@hooks/useRegisterForm';
+import { getReturnPath } from '@hooks/useSignInRedirect';
 
-const RegisterPage: React.FC<AuthorizationProps> = ({
-  header = AUTHORIZATION.registration.header,
-  link = AUTHORIZATION.registration.link,
-}) => {
-  const dispatch = useDispatch<AppDispatch>();
+const RegisterPage = () => {
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { loading } = useSelector((state: RootState) => state.auth);
+  const location = useLocation();
+  const checklistId = useId();
+  const { loading } = useAppSelector(state => state.auth);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const form = useRegisterForm();
+  const {
+    handleSubmit,
+    setError,
+    clearErrors,
+    watch,
+    trigger,
+    getValues,
+    formState: { errors },
+  } = form;
+  const password = watch('password');
+  const rulesUnmet = PASSWORD_RULES.some(rule => !rule.test(password));
 
-  const [formData, setFormData] = useState({
-    username: '',
-    phone: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-  });
+  useEffect(() => {
+    const subscription = watch(() => clearErrors('root.server'));
+    return () => subscription.unsubscribe();
+  }, [watch, clearErrors]);
 
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-
-    const validationErrors = validateRegistrationForm(formData);
-    if (Object.keys(validationErrors).length > 0) {
-      Object.entries(validationErrors).forEach(([error, message]) => {
-        dispatch(
-          addError({
-            title: `Validation Error: ${error}`,
-            message,
-            type: 'error',
-          })
-        );
-      });
-      return;
-    }
-
+  const onSubmit = async (data: RegisterFormData) => {
     try {
       await dispatch(
         register({
-          name: formData.username,
-          phoneNumber: formData.phone,
-          email: formData.email,
-          password: formData.password,
+          name: data.username,
+          phoneNumber: data.phone,
+          email: data.email,
+          password: data.password,
         })
       ).unwrap();
-      navigate('/explore');
-    } catch (error: any) {
-      dispatch(addError(convertError(error)));
+      navigate(getReturnPath(location.state), { replace: true });
+    } catch (error) {
+      setError('root.server', {
+        message: getErrorMessage(error, 'Could not create the account.'),
+      });
     }
   };
 
-  const handleChange = (field: string, value: string) => {
-    setFormData({ ...formData, [field]: value });
-  };
+  const visibilityToggle = (visible: boolean, toggle: () => void) =>
+    ({
+      type: visible ? 'text' : 'password',
+      rightIcon: visible ? <EyeOff /> : <Eye />,
+      rightIconLabel: visible ? 'Hide password' : 'Show password',
+      onRightIconClick: toggle,
+    }) as const;
+
+  const serverError = errors.root?.server?.message;
 
   return (
-    <LayoutPage>
-      <PageTitle title="Create account" />
-      <div className="flex flex-1 items-center justify-center">
-        <Card className="p-6 w-full max-w-sm">
-          <div className="text-center mb-6">
-            <h2 className="text-2xl font-bold">{header.title}</h2>
-            <p className="mt-2 text-muted-foreground">{header.text}</p>
+    <AuthLayout
+      title="Create account"
+      intro="Save favorite venues and book a table in a few taps."
+      switchText="Already have an account?"
+      switchLink={{ to: '/login', label: 'Sign in' }}
+    >
+      <FormProvider {...form}>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          aria-busy={loading}
+          className="grid gap-5"
+        >
+          <ControlledField<RegisterFormData>
+            name="username"
+            label="Name"
+            autoComplete="name"
+            autoCapitalize="words"
+            required
+          />
+          <ControlledField<RegisterFormData>
+            name="email"
+            label="Email"
+            type="email"
+            autoComplete="email"
+            placeholder="name@example.com"
+            required
+          />
+          <ControlledField<RegisterFormData>
+            name="phone"
+            label="Phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="+1 202 555 0143"
+            description="Include your country code. Venues use it to reach you about a booking."
+            required
+          />
+          <div className="grid gap-3">
+            <ControlledField<RegisterFormData>
+              name="password"
+              label="Password"
+              autoComplete="new-password"
+              passwordRules={PASSWORD_RULES_ATTRIBUTE}
+              required
+              warnCapsLock
+              describedBy={checklistId}
+              hideErrorText={Boolean(password) && rulesUnmet}
+              {...visibilityToggle(showPassword, () =>
+                setShowPassword(prev => !prev)
+              )}
+              onValueChange={() => {
+                if (getValues('confirmPassword'))
+                  void trigger('confirmPassword');
+              }}
+            />
+            <PasswordChecklist
+              id={checklistId}
+              password={password}
+              showUnmet={Boolean(errors.password)}
+            />
           </div>
-          <form onSubmit={handleSubmit} className="w-full grid gap-4">
-            {loading && (
-              <p className="text-center text-muted-foreground">Loading...</p>
+          <ControlledField<RegisterFormData>
+            name="confirmPassword"
+            label="Repeat password"
+            autoComplete="new-password"
+            passwordRules={PASSWORD_RULES_ATTRIBUTE}
+            required
+            warnCapsLock
+            {...visibilityToggle(showConfirm, () =>
+              setShowConfirm(prev => !prev)
             )}
-            <FormFieldGroup
-              type="text"
-              placeholder="Enter your username"
-              value={formData.username}
-              onChange={value => handleChange('username', value)}
-              leftIcon={<User />}
-            />
-            <FormFieldGroup
-              type="text"
-              placeholder="+12025550143"
-              value={formData.phone}
-              onChange={value => handleChange('phone', value)}
-              leftIcon={<Phone />}
-            />
-            <FormFieldGroup
-              type="email"
-              placeholder="Enter your email"
-              value={formData.email}
-              onChange={value => handleChange('email', value)}
-              leftIcon={<MailIcon />}
-            />
-            <FormFieldGroup
-              type={showPassword ? 'text' : 'password'}
-              placeholder="Enter your password"
-              value={formData.password}
-              onChange={value => handleChange('password', value)}
-              leftIcon={<KeyRound />}
-              rightIcon={showPassword ? <EyeOff /> : <Eye />}
-              onRightIconClick={() => setShowPassword(prev => !prev)}
-              description="At least 8 characters, including a number, an uppercase letter, and a special character."
-            />
-
-            <PasswordStrength password={formData.password} />
-            <FormFieldGroup
-              type={showConfirm ? 'text' : 'password'}
-              placeholder="Repeat password"
-              value={formData.confirmPassword}
-              onChange={value => handleChange('confirmPassword', value)}
-              leftIcon={<KeyRound />}
-              rightIcon={showConfirm ? <EyeOff /> : <Eye />}
-              onRightIconClick={() => setShowConfirm(prev => !prev)}
-            />
-            <Button type="submit" className="w-full mt-4" disabled={loading}>
-              {loading ? 'Creating account...' : 'Create account'}
-            </Button>
-          </form>
-          <p className="text-center text-sm mt-1 text-muted-foreground">
-            {link.text}{' '}
-            <Link to={link.href} className="link font-medium">
-              {link.linkText}
-            </Link>
-          </p>
-        </Card>
-      </div>
-    </LayoutPage>
+          />
+          <FormAlert
+            message={serverError}
+            action={
+              serverError === ACCOUNT_EXISTS_MESSAGE && (
+                <Link
+                  to="/login"
+                  state={location.state}
+                  className="font-semibold underline underline-offset-4 hover:text-primary"
+                >
+                  Sign in instead
+                </Link>
+              )
+            }
+          />
+          <Button
+            type="submit"
+            size="lg"
+            className="h-11 w-full"
+            disabled={loading}
+          >
+            {loading ? 'Creating account…' : 'Create account'}
+          </Button>
+        </form>
+      </FormProvider>
+    </AuthLayout>
   );
 };
 
