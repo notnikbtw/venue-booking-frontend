@@ -6,6 +6,7 @@ import type { RootState } from '@api/store';
 import { userService } from '@/api/user/user.service';
 import type {
   GetAllUsersParams,
+  UpdateCurrentUserPayload,
   UpdateUserByIdPayload,
   DeleteUserPayload,
 } from '@/api/user/user.type';
@@ -51,7 +52,7 @@ export const getAllUsers = createAsyncThunk<
 
 export const updateCurrentUser = createAsyncThunk<
   UserType,
-  FormData | Partial<UserType>,
+  UpdateCurrentUserPayload,
   { rejectValue: string }
 >('users/updateMe', async (data, { rejectWithValue }) => {
   try {

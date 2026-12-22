@@ -62,3 +62,22 @@ export const phoneSchema = z
         'Start with + and your country code, like +1 202 555 0143.'
       )
   );
+
+export const confirmPasswordSchema = z.string().min(1, 'Repeat your password.');
+
+type PasswordPair = { password: string; confirmPassword: string };
+
+export const passwordsMatch: [
+  (data: PasswordPair) => boolean,
+  z.core.$ZodCustomParams,
+] = [
+  data => data.password === data.confirmPassword,
+  {
+    message: "Passwords don't match.",
+    path: ['confirmPassword'],
+    when: ({ value }) => {
+      const data = value as Partial<PasswordPair>;
+      return Boolean(data.password) && Boolean(data.confirmPassword);
+    },
+  },
+];

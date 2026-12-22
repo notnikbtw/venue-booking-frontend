@@ -29,6 +29,7 @@ import ReviewForm from '@components/venue/ReviewForm';
 import { useSignInRedirect } from '@hooks/useSignInRedirect';
 import type { EstablishmentType } from '@/types/establishment';
 import type { UserType } from '@/types/user';
+import { mediaUrl } from '@/lib/media';
 import { summarizeReviews } from '@/lib/venue';
 
 const PAGE_SIZE = 5;
@@ -167,7 +168,7 @@ const VenueReviews = ({ venue, user, signedIn }: VenueReviewsProps) => {
               <li key={comment.id} className="flex gap-4 py-5 first:pt-0">
                 <Avatar className="size-10">
                   {author?.avatarUrl && (
-                    <AvatarImage src={author.avatarUrl} alt="" />
+                    <AvatarImage src={mediaUrl(author.avatarUrl)} alt="" />
                   )}
                   <AvatarFallback>{author?.name?.[0] ?? '?'}</AvatarFallback>
                 </Avatar>

@@ -13,18 +13,12 @@ import {
   removeEstablishmentModerator,
 } from '@/api/moderator/moderator.actions';
 import { addFavorite, removeFavorite } from '@/api/favorites/favorites.actions';
-import {
-  deleteUser,
-  updateCurrentUser,
-  updateUserById,
-} from '@/api/user/user.actions';
+import { deleteUser, updateUserById } from '@/api/user/user.actions';
 
 /** The listener only needs the action types an async thunk dispatches. */
 type AnyThunk = { fulfilled: { type: string }; rejected: { type: string } };
 
-type Toast = string | ((arg: unknown) => string);
-
-const SUCCESS_TOASTS: [AnyThunk, Toast][] = [
+const SUCCESS_TOASTS: [AnyThunk, string][] = [
   [register, 'Account created'],
   [login, 'Welcome back'],
   [logout, 'Signed out'],
@@ -39,15 +33,6 @@ const SUCCESS_TOASTS: [AnyThunk, Toast][] = [
   [removeFavorite, 'Removed from saved'],
   [updateUserById, 'User updated'],
   [deleteUser, 'User deleted'],
-  [
-    updateCurrentUser,
-    arg =>
-      arg instanceof FormData
-        ? 'Avatar updated'
-        : arg && typeof arg === 'object' && 'password' in arg
-          ? 'Password changed'
-          : 'Profile updated',
-  ],
 ];
 
 const ERROR_TOASTS: [AnyThunk, string][] = [
@@ -60,10 +45,8 @@ export const notificationsMiddleware = createListenerMiddleware();
 for (const [thunk, toast] of SUCCESS_TOASTS) {
   notificationsMiddleware.startListening({
     type: thunk.fulfilled.type,
-    effect: (action, api) => {
-      const { arg } = (action as { meta?: { arg?: unknown } }).meta ?? {};
-      const title = typeof toast === 'function' ? toast(arg) : toast;
-      api.dispatch(addError({ title, message: '', type: 'success' }));
+    effect: (_action, api) => {
+      api.dispatch(addError({ title: toast, message: '', type: 'success' }));
     },
   });
 }

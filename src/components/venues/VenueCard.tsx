@@ -7,6 +7,7 @@ import FavoriteButton from '@components/common/FavoriteButton';
 import { Skeleton } from '@components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { getVenueRating } from '@/lib/venue';
+import { mediaUrl } from '@/lib/media';
 import venuePlaceholder from '@/assets/venue-placeholder.svg';
 
 type VenueCardProps = {
@@ -76,7 +77,7 @@ const VenueCard = ({
       <div className="relative aspect-[3/2] overflow-hidden bg-muted">
         {!imageLoaded && <Skeleton className="absolute inset-0" />}
         <img
-          src={venue.coverPhoto || venuePlaceholder}
+          src={mediaUrl(venue.coverPhoto) ?? venuePlaceholder}
           alt=""
           loading="lazy"
           className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"

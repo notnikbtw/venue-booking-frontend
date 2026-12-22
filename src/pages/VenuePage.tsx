@@ -27,6 +27,7 @@ import { getEstablishmentById } from '@/api/establishment/establishment.actions'
 import { getSchedulesByEstablishment } from '@/api/schedule/schedule.actions';
 import { getOpeningStatus, type OpeningStatus } from '@hooks/useSchedule';
 import { useSignInRedirect } from '@hooks/useSignInRedirect';
+import { mediaUrl } from '@/lib/media';
 import { summarizeReviews } from '@/lib/venue';
 import { cn } from '@/lib/utils';
 import type { EstablishmentType } from '@/types/establishment';
@@ -362,7 +363,7 @@ const VenuePage = () => {
                     >
                       {feature.image && (
                         <img
-                          src={feature.image}
+                          src={mediaUrl(feature.image)}
                           alt=""
                           className="size-6 object-contain"
                         />

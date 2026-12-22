@@ -14,6 +14,7 @@ import { hasMapsKey, useMapsAuthFailed } from '@components/common/map/mapsAuth';
 import { MapPin, Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getVenueRating } from '@/lib/venue';
+import { mediaUrl } from '@/lib/media';
 import venuePlaceholder from '@/assets/venue-placeholder.svg';
 
 type Coordinates = { lat: number; lng: number };
@@ -155,7 +156,7 @@ const VenuesMap: React.FC<MapProps> = ({
         >
           <div className="w-48 text-neutral-700">
             <img
-              src={selected.coverPhoto || venuePlaceholder}
+              src={mediaUrl(selected.coverPhoto) ?? venuePlaceholder}
               alt=""
               className="mb-2 h-24 w-full object-cover"
             />

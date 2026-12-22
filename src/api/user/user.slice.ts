@@ -93,9 +93,8 @@ const userSlice = createSlice({
         state.loading = false;
         state.user = action.payload;
       })
-      .addCase(updateCurrentUser.rejected, (state, action) => {
+      .addCase(updateCurrentUser.rejected, state => {
         state.loading = false;
-        state.error = action.payload as string;
       })
 
       .addCase(updateUserById.pending, state => {

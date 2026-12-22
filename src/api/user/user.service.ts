@@ -3,6 +3,7 @@ import type { UserType } from '@/types/user';
 import type { PageType } from '@/types/pagination';
 import type {
   GetAllUsersParams,
+  UpdateCurrentUserPayload,
   UpdateUserByIdPayload,
   DeleteUserPayload,
 } from '@/api/user/user.type';
@@ -24,7 +25,7 @@ export const userService = {
   getAllUsers: (params: GetAllUsersParams = {}) =>
     axiosInstance.get<PageType<UserType>>(`${API_URL}${SLICE_URL}`, { params }),
 
-  updateCurrentUser: (data: FormData | Partial<UserType>) =>
+  updateCurrentUser: (data: UpdateCurrentUserPayload) =>
     axiosInstance.patch<UserType>(`${API_URL}${SLICE_URL}/me`, data),
 
   updateUserById: ({ id, data }: UpdateUserByIdPayload) =>

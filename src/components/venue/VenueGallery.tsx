@@ -16,6 +16,7 @@ import {
 } from '@components/ui/dialog';
 import { Button } from '@components/ui/button';
 import { cn } from '@/lib/utils';
+import { mediaUrl } from '@/lib/media';
 import venuePlaceholder from '@/assets/venue-placeholder.svg';
 
 type VenueGalleryProps = {
@@ -114,7 +115,9 @@ const PhotoCarousel = ({
 const VenueGallery = ({ name, coverPhoto, photos }: VenueGalleryProps) => {
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const images = [
-    ...new Set([coverPhoto, ...(photos ?? [])].filter(Boolean) as string[]),
+    ...new Set(
+      [coverPhoto, ...(photos ?? [])].map(mediaUrl).filter(Boolean) as string[]
+    ),
   ];
   if (images.length === 0) images.push(venuePlaceholder);
 

@@ -1,8 +1,10 @@
 import { z } from 'zod';
 import {
+  confirmPasswordSchema,
   emailSchema,
   nameSchema,
   passwordSchema,
+  passwordsMatch,
   phoneSchema,
 } from '@/schemas/fields.schema';
 
@@ -17,13 +19,6 @@ export const registerSchema = z
     email: emailSchema,
     phone: phoneSchema,
     password: passwordSchema,
-    confirmPassword: z.string().min(1, 'Repeat your password.'),
+    confirmPassword: confirmPasswordSchema,
   })
-  .refine(data => data.password === data.confirmPassword, {
-    message: "Passwords don't match.",
-    path: ['confirmPassword'],
-    when: ({ value }) => {
-      const data = value as { password?: unknown; confirmPassword?: unknown };
-      return Boolean(data.password) && Boolean(data.confirmPassword);
-    },
-  });
+  .refine(...passwordsMatch);

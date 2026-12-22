@@ -14,3 +14,6 @@ export type UpdateUserByIdPayload = {
 export type DeleteUserPayload = {
   id: number;
 };
+
+export type UpdateCurrentUserPayload =
+  FormData | { name?: string; password?: string };

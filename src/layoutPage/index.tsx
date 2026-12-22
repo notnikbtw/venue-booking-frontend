@@ -5,6 +5,7 @@ import React, { useEffect } from 'react';
 import AppSidebar from '@components/layout/Sidebar';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
 import { getCurrentUser } from '@/api/user/user.actions';
+import { mediaUrl } from '@/lib/media';
 import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import ErrorComponent from '@components/common/ErrorComponent';
@@ -40,7 +41,7 @@ const LayoutPage = ({ children }: { children: React.ReactNode }) => {
           <Header
             username={user?.name || 'Guest'}
             role={user?.role || 'GUEST'}
-            avatar={user?.avatarUrl ?? undefined}
+            avatar={mediaUrl(user?.avatarUrl)}
             email={user?.email ?? ''}
           />
           <main className="flex min-w-0 flex-1 flex-col w-full max-w-7xl mx-auto px-gutter py-page">
