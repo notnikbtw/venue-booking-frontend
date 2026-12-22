@@ -2,12 +2,7 @@ import { createListenerMiddleware } from '@reduxjs/toolkit';
 import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import { login, logout, register } from '@api/auth/auth.actions';
-import { createBooking } from '@/api/booking/booking.actions';
-import {
-  createComment,
-  deleteComment,
-  updateComment,
-} from '@/api/comment/comment.actions';
+import { deleteComment, updateComment } from '@/api/comment/comment.actions';
 import {
   createEstablishment,
   deleteEstablishment,
@@ -33,17 +28,15 @@ const SUCCESS_TOASTS: [AnyThunk, Toast][] = [
   [register, 'Account created'],
   [login, 'Welcome back'],
   [logout, 'Signed out'],
-  [createBooking, 'Booking created'],
-  [createComment, 'Comment posted'],
-  [updateComment, 'Comment updated'],
-  [deleteComment, 'Comment deleted'],
+  [updateComment, 'Review updated'],
+  [deleteComment, 'Review deleted'],
   [createEstablishment, 'Venue created'],
   [updateEstablishment, 'Venue updated'],
   [deleteEstablishment, 'Venue deleted'],
   [addEstablishmentModerator, 'Moderator added'],
   [removeEstablishmentModerator, 'Moderator removed'],
-  [addFavorite, 'Added to favorites'],
-  [removeFavorite, 'Removed from favorites'],
+  [addFavorite, 'Venue saved'],
+  [removeFavorite, 'Removed from saved'],
   [updateUserById, 'User updated'],
   [deleteUser, 'User deleted'],
   [

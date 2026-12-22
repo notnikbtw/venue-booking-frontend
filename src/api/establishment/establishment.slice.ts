@@ -2,6 +2,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { EstablishmentType } from '@/types/establishment';
 import type { PageType, PaginationType } from '@/types/pagination';
 import { addFavorite, removeFavorite } from '@/api/favorites/favorites.actions';
+import { createComment, deleteComment } from '@/api/comment/comment.actions';
 import {
   createEstablishment,
   getNearbyEstablishments,
@@ -45,6 +46,18 @@ const establishmentSlice = createSlice({
   },
   extraReducers: builder => {
     builder
+      .addCase(createComment.fulfilled, (state, action) => {
+        const venue = state.selectedEstablishment;
+        if (venue && venue.id === action.meta.arg.establishmentId)
+          venue.comments = [action.payload, ...(venue.comments ?? [])];
+      })
+      .addCase(deleteComment.fulfilled, (state, action) => {
+        const venue = state.selectedEstablishment;
+        if (venue)
+          venue.comments = venue.comments?.filter(
+            comment => comment.id !== action.payload
+          );
+      })
       .addCase(createEstablishment.pending, state => {
         state.loading = true;
         state.error = null;

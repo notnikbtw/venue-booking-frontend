@@ -12,6 +12,7 @@ type FavoriteButtonProps = {
   className?: string;
   isFavorite?: boolean;
   onRequireSignIn?: () => void;
+  showLabel?: boolean;
 };
 
 const FavoriteButton = ({
@@ -20,6 +21,7 @@ const FavoriteButton = ({
   className,
   isFavorite: initialIsFavorite = false,
   onRequireSignIn,
+  showLabel = false,
 }: FavoriteButtonProps) => {
   const dispatch = useAppDispatch();
   const [isFavorite, setIsFavorite] = useState(initialIsFavorite);
@@ -60,7 +62,11 @@ const FavoriteButton = ({
       onClick={toggleFavorite}
       className={role === 'GUEST' && !onRequireSignIn ? 'hidden' : className}
       aria-label={
-        role === 'GUEST' ? 'Sign in to save this venue' : 'Save venue'
+        showLabel
+          ? undefined
+          : role === 'GUEST'
+            ? 'Sign in to save this venue'
+            : 'Save venue'
       }
       aria-pressed={role === 'GUEST' ? undefined : isFavorite}
       disabled={isLoading}
@@ -71,6 +77,7 @@ const FavoriteButton = ({
           isFavorite ? 'fill-rp-love text-rp-love' : 'text-muted-foreground'
         } ${isLoading ? 'opacity-50' : ''}`}
       />
+      {showLabel && 'Save'}
     </button>
   );
 };

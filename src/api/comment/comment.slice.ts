@@ -44,7 +44,8 @@ const commentSlice = createSlice({
         createComment.fulfilled,
         (state, action: PayloadAction<CommentType>) => {
           state.loading = false;
-          state.comment.push(action.payload);
+          state.comment.unshift(action.payload);
+          if (state.meta) state.meta.itemCount += 1;
         }
       )
       .addCase(createComment.rejected, (state, action) => {
@@ -109,6 +110,7 @@ const commentSlice = createSlice({
       .addCase(deleteComment.fulfilled, (state, action) => {
         state.loading = false;
         state.comment = state.comment.filter(com => com.id !== action.payload);
+        if (state.meta) state.meta.itemCount -= 1;
       })
       .addCase(deleteComment.rejected, (state, action) => {
         state.loading = false;

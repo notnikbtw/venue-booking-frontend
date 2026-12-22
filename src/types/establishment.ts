@@ -1,4 +1,3 @@
-import type { LucideIcon } from 'lucide-react';
 import type { UserType } from '@/types/user';
 
 export type EstablishmentType = {
@@ -37,8 +36,8 @@ export type LocationDetails = {
 
 type Features = {
   id: number;
-  icon: LucideIcon;
-  title: string;
+  name: string;
+  image: string | null;
 };
 
 export type VenueType = {
@@ -53,10 +52,6 @@ export type CommentType = {
   createdAt: string;
   establishmentId: number;
   user: UserType;
-};
-
-export type BookingOrderFormRef = {
-  submit: () => Promise<boolean>;
 };
 
 export type CreateEstablishmentType = {
