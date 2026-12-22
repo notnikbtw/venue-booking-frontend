@@ -1,3 +1,4 @@
+import type React from 'react';
 import {
   Pagination,
   PaginationContent,
@@ -14,6 +15,7 @@ type PaginationProps = {
   hasNextPage: boolean;
   pageCount: number;
   handlePageChange: (page: number) => void;
+  getPageHref?: (page: number) => string;
 };
 
 const PaginationComponent = ({
@@ -22,7 +24,17 @@ const PaginationComponent = ({
   hasNextPage,
   hasPreviousPage,
   pageCount,
+  getPageHref,
 }: PaginationProps) => {
+  const linkProps = (target: number) => ({
+    href: getPageHref?.(target),
+    onClick: (event: React.MouseEvent<HTMLAnchorElement>) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      handlePageChange(target);
+    },
+  });
+
   const visibleItem = 5;
 
   const getVisiblePages = (page: number, pageCount: number) => {
@@ -50,7 +62,8 @@ const PaginationComponent = ({
         <PaginationContent>
           <PaginationItem>
             <PaginationPrevious
-              onClick={() => hasPreviousPage && handlePageChange(page - 1)}
+              {...(hasPreviousPage ? linkProps(page - 1) : {})}
+              aria-disabled={!hasPreviousPage || undefined}
               className={
                 !hasPreviousPage
                   ? 'pointer-events-none opacity-50'
@@ -62,7 +75,7 @@ const PaginationComponent = ({
           {visiblePages.map(pageCount => (
             <PaginationItem key={pageCount}>
               <PaginationLink
-                onClick={() => handlePageChange(pageCount)}
+                {...linkProps(pageCount)}
                 isActive={pageCount === page}
                 className="cursor-pointer"
               >
@@ -74,7 +87,8 @@ const PaginationComponent = ({
 
           <PaginationItem>
             <PaginationNext
-              onClick={() => handlePageChange(page + 1)}
+              {...(hasNextPage ? linkProps(page + 1) : {})}
+              aria-disabled={!hasNextPage || undefined}
               className={
                 !hasNextPage
                   ? 'pointer-events-none opacity-50'

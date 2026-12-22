@@ -70,12 +70,14 @@ const establishmentSlice = createSlice({
         state.establishments = action.payload;
       })
       .addCase(getNearbyEstablishments.rejected, (state, action) => {
+        if (action.meta.aborted) return;
         state.loading = false;
         state.error = action.payload as string;
       })
 
       .addCase(getAllEstablishments.pending, state => {
         state.loading = true;
+        state.error = null;
       })
       .addCase(
         getAllEstablishments.fulfilled,
@@ -86,6 +88,7 @@ const establishmentSlice = createSlice({
         }
       )
       .addCase(getAllEstablishments.rejected, (state, action) => {
+        if (action.meta.aborted) return;
         state.loading = false;
         state.error = action.payload as string;
       })

@@ -7,6 +7,7 @@ export type EstablishmentType = {
   description: string;
   totalSeats: number;
   rating: number;
+  avgRating?: number;
   coverPhoto: string | null;
   createdAt: string;
   photos: string[] | null;

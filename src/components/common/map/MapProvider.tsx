@@ -8,6 +8,8 @@ type MapContextType = {
   setEstablishments: (e: EstablishmentType[]) => void;
   selectedId: number | null;
   setSelectedId: (id: number | null) => void;
+  hoveredId: number | null;
+  setHoveredId: (id: number | null) => void;
 };
 
 const MapContext = createContext<MapContextType | null>(null);
@@ -25,10 +27,18 @@ export const useMapContext = () => {
 const MapProvider = ({ children }: { children: React.ReactNode }) => {
   const [establishments, setEstablishments] = useState<EstablishmentType[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
 
   return (
     <MapContext.Provider
-      value={{ establishments, setEstablishments, selectedId, setSelectedId }}
+      value={{
+        establishments,
+        setEstablishments,
+        selectedId,
+        setSelectedId,
+        hoveredId,
+        setHoveredId,
+      }}
     >
       {hasMapsKey ? (
         <APIProvider apiKey={API_KEY}>{children}</APIProvider>
