@@ -74,10 +74,6 @@ type AppSidebarProps = {
   role: Role;
 };
 
-/**
- * Signed in: a sidebar on every screen size (collapses to icons on desktop).
- * Guests: only the mobile menu; on desktop their links are in the header.
- */
 export function AppSidebar({ role }: AppSidebarProps) {
   const { isMobile, setOpenMobile } = useSidebar();
   const { pathname, search } = useLocation();

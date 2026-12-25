@@ -61,12 +61,7 @@ const HelpPage = () => {
         <section className="grid gap-block lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
           <div>
             <m.div initial="hidden" animate="visible" variants={fadeInUp}>
-              <SectionHeader
-                as="h1"
-                label="Help center"
-                title="How can we"
-                highlight="help you?"
-              />
+              <SectionHeader as="h1" title="Help & contact" />
             </m.div>
             <m.p
               initial="hidden"
@@ -76,8 +71,7 @@ const HelpPage = () => {
               className="text-muted-foreground leading-relaxed mt-4 mb-block max-w-xl text-base md:text-lg"
             >
               Answers to common questions about booking, your account and
-              listing a venue. Can't find what you need? Our team is one email
-              away.
+              listing a venue.
             </m.p>
             <m.nav
               initial="hidden"
@@ -149,11 +143,7 @@ const HelpPage = () => {
             variants={fadeInUp}
             className="lg:sticky lg:top-24 lg:self-start"
           >
-            <SectionHeader
-              label="Questions"
-              title="Frequently asked"
-              highlight="questions"
-            />
+            <SectionHeader title="Frequently asked questions" />
             <p className="text-muted-foreground leading-relaxed mt-4 text-sm">
               Didn't find your answer?{' '}
               <a href={supportMailto('Question')} className={linkClass}>
@@ -205,11 +195,7 @@ const HelpPage = () => {
           variants={fadeInUp}
         >
           <div className="mb-block">
-            <SectionHeader
-              label="Get involved"
-              title="Work with us, or"
-              highlight="tell us what to fix"
-            />
+            <SectionHeader title="Work with us, or tell us what to fix" />
           </div>
           <div className="grid gap-stack md:grid-cols-2">
             <IconCard

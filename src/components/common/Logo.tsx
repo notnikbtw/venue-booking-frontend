@@ -35,7 +35,7 @@ const Logo = ({ className, nameClassName }: LogoProps) => (
       className
     )}
   >
-    <LogoMark />
+    <LogoMark className="p-1" />
     <span
       className={cn('text-lg font-extrabold tracking-tight', nameClassName)}
     >

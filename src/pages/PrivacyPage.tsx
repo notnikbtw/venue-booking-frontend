@@ -33,12 +33,7 @@ const PrivacyPage = () => {
           variants={fadeInUp}
           className="flex flex-col"
         >
-          <SectionHeader
-            as="h1"
-            label="Privacy policy"
-            title="Your data,"
-            highlight="in plain language"
-          />
+          <SectionHeader as="h1" title="Privacy policy" />
           <p className="text-muted-foreground leading-relaxed mt-4 text-base md:text-lg">
             {PRIVACY_INTRO}
           </p>
