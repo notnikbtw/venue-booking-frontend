@@ -14,7 +14,7 @@ export type EstablishmentType = {
   address: string;
   locationDetails?: LocationDetails | null;
   workingHours?: string;
-  features: Features[];
+  features: FeatureType[];
   commentsCount: number;
   comments: CommentType[];
   ownerId: number;
@@ -34,7 +34,7 @@ export type LocationDetails = {
   lng?: number;
 };
 
-type Features = {
+export type FeatureType = {
   id: number;
   name: string;
   image: string | null;

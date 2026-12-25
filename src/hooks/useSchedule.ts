@@ -139,3 +139,14 @@ export const getOpeningStatus = (
   }
   return { state: 'closed' };
 };
+
+const shortDay = (day: string) => day[0] + day.slice(1, 3).toLowerCase();
+
+export const openingStatusText = (status: OpeningStatus) => {
+  if (status.state === 'open') return `Open until ${status.until}`;
+  if (status.state === 'opens')
+    return status.today
+      ? `Opens at ${status.at}`
+      : `Opens ${shortDay(status.day)} at ${status.at}`;
+  return 'Closed';
+};

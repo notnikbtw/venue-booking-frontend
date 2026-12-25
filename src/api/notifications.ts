@@ -6,7 +6,6 @@ import { deleteComment, updateComment } from '@/api/comment/comment.actions';
 import {
   createEstablishment,
   deleteEstablishment,
-  updateEstablishment,
 } from '@/api/establishment/establishment.actions';
 import {
   addEstablishmentModerator,
@@ -25,7 +24,6 @@ const SUCCESS_TOASTS: [AnyThunk, string][] = [
   [updateComment, 'Review updated'],
   [deleteComment, 'Review deleted'],
   [createEstablishment, 'Venue created'],
-  [updateEstablishment, 'Venue updated'],
   [deleteEstablishment, 'Venue deleted'],
   [addEstablishmentModerator, 'Moderator added'],
   [removeEstablishmentModerator, 'Moderator removed'],

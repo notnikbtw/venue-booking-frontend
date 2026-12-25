@@ -158,14 +158,9 @@ const establishmentSlice = createSlice({
         state.error = action.payload as string;
       })
 
-      .addCase(deleteEstablishment.pending, state => {
-        state.error = null;
-        state.loading = true;
-      })
       .addCase(
         deleteEstablishment.fulfilled,
         (state, action: PayloadAction<number>) => {
-          state.loading = false;
           state.establishments = state.establishments.filter(
             establishment => establishment.id !== action.payload
           );
@@ -175,40 +170,15 @@ const establishmentSlice = createSlice({
           }
         }
       )
-      .addCase(deleteEstablishment.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload as string;
-      })
-
-      .addCase(addFeatureToEstablishment.pending, state => {
-        state.loading = true;
-        state.error = null;
-      })
       .addCase(addFeatureToEstablishment.fulfilled, (state, action) => {
-        state.loading = false;
-        if (state.selectedEstablishment?.id === action.payload.id) {
-          state.selectedEstablishment.features.push(action.payload.feature);
-        }
-
-        const index = state.establishments.findIndex(
-          est => est.id === action.payload.id
-        );
-        if (index !== -1) {
-          state.loading = false;
-          state.establishments[index].features.push(action.payload.feature);
-        }
-      })
-      .addCase(addFeatureToEstablishment.rejected, (state, action) => {
-        state.error = action.payload as string;
+        const { id, features } = action.payload;
+        if (state.selectedEstablishment?.id === id)
+          state.selectedEstablishment.features = features;
+        const venue = state.establishments.find(est => est.id === id);
+        if (venue) venue.features = features;
       })
 
-      .addCase(removeFeatureFromEstablishment.pending, state => {
-        state.loading = true;
-        state.error = null;
-      })
       .addCase(removeFeatureFromEstablishment.fulfilled, (state, action) => {
-        state.loading = false;
-
         if (state.selectedEstablishment?.id === action.payload.id) {
           state.selectedEstablishment.features =
             state.selectedEstablishment.features.filter(
@@ -224,9 +194,6 @@ const establishmentSlice = createSlice({
             index
           ].features.filter(feature => feature.id !== action.payload.featureId);
         }
-      })
-      .addCase(removeFeatureFromEstablishment.rejected, (state, action) => {
-        state.error = action.payload as string;
       })
 
       .addCase(addFavorite.fulfilled, (state, action) => {

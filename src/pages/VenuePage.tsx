@@ -25,7 +25,7 @@ import {
 import { useAppDispatch, useAppSelector } from '@api/hooks';
 import { getEstablishmentById } from '@/api/establishment/establishment.actions';
 import { getSchedulesByEstablishment } from '@/api/schedule/schedule.actions';
-import { getOpeningStatus, type OpeningStatus } from '@hooks/useSchedule';
+import { getOpeningStatus, openingStatusText } from '@hooks/useSchedule';
 import { useSignInRedirect } from '@hooks/useSignInRedirect';
 import { mediaUrl } from '@/lib/media';
 import { summarizeReviews } from '@/lib/venue';
@@ -33,17 +33,6 @@ import { cn } from '@/lib/utils';
 import type { EstablishmentType } from '@/types/establishment';
 
 const STICKY_TOP = 'lg:sticky lg:top-[calc(4rem+var(--space-stack))]';
-
-const dayName = (day: string) => day[0] + day.slice(1, 3).toLowerCase();
-
-const openingText = (status: OpeningStatus) => {
-  if (status.state === 'open') return `Open until ${status.until}`;
-  if (status.state === 'opens')
-    return status.today
-      ? `Opens at ${status.at}`
-      : `Opens ${dayName(status.day)} at ${status.at}`;
-  return 'Closed';
-};
 
 const directionsUrl = (venue: EstablishmentType) => {
   const destination =
@@ -310,7 +299,7 @@ const VenuePage = () => {
                       : 'bg-muted-foreground/60'
                   )}
                 />
-                {openingText(status)}
+                {openingStatusText(status)}
               </span>
             )}
           </div>
@@ -420,7 +409,7 @@ const VenuePage = () => {
         <div className="min-w-0 text-sm">
           <p className="truncate font-semibold">{venue.name}</p>
           {status && (
-            <p className="text-muted-foreground">{openingText(status)}</p>
+            <p className="text-muted-foreground">{openingStatusText(status)}</p>
           )}
         </div>
         <Drawer>

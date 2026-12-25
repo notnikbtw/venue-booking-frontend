@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Check, Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useAppDispatch } from '@api/hooks';
 import { updateCurrentUser } from '@/api/user/user.actions';
 import { getErrorMessage } from '@api/getErrorMessage';
@@ -10,6 +10,8 @@ import { Button } from '@components/ui/button';
 import FormAlert from '@components/auth/FormAlert';
 import PasswordChecklist from '@components/auth/PasswordChecklist';
 import ControlledField from '@components/common/forms/ControlledField';
+import FormSection from '@components/common/forms/FormSection';
+import SavedNote from '@components/common/forms/SavedNote';
 import {
   PASSWORD_RULES,
   PASSWORD_RULES_ATTRIBUTE,
@@ -25,37 +27,6 @@ import {
 } from '@/schemas/settings.schema';
 import { mediaUrl } from '@/lib/media';
 import type { UserType } from '@/types/user';
-
-const SettingRow = ({
-  title,
-  description,
-  children,
-}: {
-  title: string;
-  description?: string;
-  children: React.ReactNode;
-}) => (
-  <section className="grid gap-4 py-8 first:pt-0 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
-    <div className="flex flex-col gap-1">
-      <h2 className="font-semibold">{title}</h2>
-      {description && (
-        <p className="text-sm text-muted-foreground">{description}</p>
-      )}
-    </div>
-    <div className="flex min-w-0 flex-col gap-4">{children}</div>
-  </section>
-);
-
-const SavedNote = ({ text }: { text: string | null }) => (
-  <p role="status" className="flex items-center gap-1.5 text-sm text-success">
-    {text && (
-      <>
-        <Check className="size-4" aria-hidden="true" />
-        {text}
-      </>
-    )}
-  </p>
-);
 
 const PhotoSetting = ({ user }: { user: UserType }) => {
   const dispatch = useAppDispatch();
@@ -104,7 +75,7 @@ const PhotoSetting = ({ user }: { user: UserType }) => {
   };
 
   return (
-    <SettingRow
+    <FormSection
       title="Photo"
       description="Shown next to your reviews and in the menu."
     >
@@ -160,7 +131,7 @@ const PhotoSetting = ({ user }: { user: UserType }) => {
       </div>
       <FormAlert message={error} />
       <SavedNote text={saved} />
-    </SettingRow>
+    </FormSection>
   );
 };
 
@@ -199,7 +170,7 @@ const NameSetting = ({ user }: { user: UserType }) => {
   };
 
   return (
-    <SettingRow
+    <FormSection
       title="Name"
       description="Shown with your reviews and bookings."
     >
@@ -225,12 +196,12 @@ const NameSetting = ({ user }: { user: UserType }) => {
           </div>
         </form>
       </FormProvider>
-    </SettingRow>
+    </FormSection>
   );
 };
 
 const ContactSetting = ({ user }: { user: UserType }) => (
-  <SettingRow
+  <FormSection
     title="Contact details"
     description="Venues use these to reach you about a booking."
   >
@@ -243,7 +214,7 @@ const ContactSetting = ({ user }: { user: UserType }) => (
     <p className="text-xs text-muted-foreground">
       Email and phone can't be changed here yet.
     </p>
-  </SettingRow>
+  </FormSection>
 );
 
 const PasswordSetting = ({ user }: { user: UserType }) => {
@@ -302,7 +273,7 @@ const PasswordSetting = ({ user }: { user: UserType }) => {
     }) as const;
 
   return (
-    <SettingRow
+    <FormSection
       title="Password"
       description="You'll use it the next time you sign in."
     >
@@ -363,7 +334,7 @@ const PasswordSetting = ({ user }: { user: UserType }) => {
           </div>
         </form>
       </FormProvider>
-    </SettingRow>
+    </FormSection>
   );
 };
 

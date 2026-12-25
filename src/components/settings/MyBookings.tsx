@@ -9,45 +9,11 @@ import FormAlert from '@components/auth/FormAlert';
 import { mediaUrl } from '@/lib/media';
 import { cn } from '@/lib/utils';
 import type { BookingType } from '@/types/booking';
+import { guestCount, shortDateFormat, splitBookings } from '@/lib/booking';
+import BookingStatusTag from '@components/bookings/BookingStatusTag';
 import venuePlaceholder from '@/assets/venue-placeholder.svg';
 
 const PAST_PAGE = 5;
-
-const STATUS: Record<
-  BookingType['status'],
-  { label: string; className: string }
-> = {
-  PENDING: { label: 'Requested', className: 'border-primary/50 text-primary' },
-  CONFIRMED: {
-    label: 'Confirmed',
-    className: 'border-success/50 text-success',
-  },
-  CANCELLED: {
-    label: 'Cancelled',
-    className: 'border-border text-muted-foreground',
-  },
-};
-
-const bookingStart = (booking: BookingType) =>
-  new Date(
-    `${String(booking.bookingDate).slice(0, 10)}T${booking.bookingTime.slice(0, 5)}`
-  );
-
-const splitBookings = (bookings: BookingType[], now: Date) => {
-  const withStart = bookings.map(booking => ({
-    booking,
-    start: bookingStart(booking),
-  }));
-  const upcoming = withStart
-    .filter(
-      ({ booking, start }) => booking.status !== 'CANCELLED' && start >= now
-    )
-    .sort((a, b) => a.start.getTime() - b.start.getTime());
-  const past = withStart
-    .filter(item => !upcoming.includes(item))
-    .sort((a, b) => b.start.getTime() - a.start.getTime());
-  return { upcoming, past };
-};
 
 const BookingRow = ({
   booking,
@@ -59,8 +25,6 @@ const BookingRow = ({
   past?: boolean;
 }) => {
   const venue = booking.establishment;
-  const status = STATUS[booking.status];
-  const guests = booking.numberOfGuests;
   const venueHref = venue ? `/establishment/${venue.id}` : undefined;
 
   return (
@@ -91,24 +55,12 @@ const BookingRow = ({
         )}
         <p className="text-sm text-muted-foreground">
           <time dateTime={start.toISOString()}>
-            {format(
-              start,
-              start.getFullYear() === new Date().getFullYear()
-                ? 'EEE d MMM, HH:mm'
-                : 'EEE d MMM yyyy, HH:mm'
-            )}
+            {format(start, `${shortDateFormat(start)}, HH:mm`)}
           </time>
-          , {guests} {guests === 1 ? 'guest' : 'guests'}
+          , {guestCount(booking.numberOfGuests)}
         </p>
       </div>
-      <span
-        className={cn(
-          'shrink-0 border px-2 py-0.5 text-xs font-medium',
-          status.className
-        )}
-      >
-        {status.label}
-      </span>
+      <BookingStatusTag status={booking.status} />
     </li>
   );
 };
@@ -179,7 +131,7 @@ const MyBookings = () => {
     );
   }
 
-  const { upcoming, past } = splitBookings(mine, new Date());
+  const { upcoming, past } = splitBookings(mine);
 
   return (
     <div className="flex flex-col gap-10">

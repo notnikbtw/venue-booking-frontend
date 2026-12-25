@@ -9,8 +9,8 @@ const split = (path: string) => {
 
 /**
  * The item that matches the current location best: same pathname, and all of
- * its query params present. More params win, so /explore?favorites=1 beats
- * /explore when favorites are shown.
+ * its query params present, or a parent of the current pathname. More params
+ * win, so /explore?favorites=1 beats /explore when favorites are shown.
  */
 export const findActivePath = (
   items: NavItem[],
@@ -22,14 +22,19 @@ export const findActivePath = (
 
   for (const item of items) {
     const target = split(item.path);
-    if (target.pathname !== current.pathname) continue;
+    const exact = target.pathname === current.pathname;
+    const nested =
+      target.pathname !== '/' &&
+      current.pathname.startsWith(`${target.pathname}/`);
+    if (!exact && !nested) continue;
 
     const entries = [...target.params.entries()];
     if (!entries.every(([key, value]) => current.params.get(key) === value)) {
       continue;
     }
-    if (!best || entries.length > best.score) {
-      best = { path: item.path, score: entries.length };
+    const score = entries.length + (exact ? 1 : 0);
+    if (!best || score > best.score) {
+      best = { path: item.path, score };
     }
   }
 
