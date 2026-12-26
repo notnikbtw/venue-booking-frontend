@@ -49,6 +49,7 @@ const FavoriteButton = ({
       } else {
         await dispatch(addFavorite(establishmentId)).unwrap();
       }
+      setIsFavorite(!isFavorite);
     } catch (error) {
       dispatch(addError(convertError(error)));
     } finally {
