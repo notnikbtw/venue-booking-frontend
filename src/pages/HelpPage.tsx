@@ -1,12 +1,5 @@
 import { m } from 'motion/react';
-import {
-  Bug,
-  Building2,
-  Clock,
-  HelpCircle,
-  Mail,
-  MessageSquareHeart,
-} from 'lucide-react';
+import { Bug, Building2, Clock, Mail, MessageSquareHeart } from 'lucide-react';
 import LayoutPage from '@/layoutPage';
 import { SectionHeader } from '@components/common/SectionHeader';
 import { IconCard } from '@components/common/IconCard';
@@ -25,9 +18,9 @@ import { FAQ } from '@fixtures/help.fixture';
 import PageTitle from '@components/common/PageTitle';
 
 const JUMP_LINKS = [
-  { href: '#faq', label: 'FAQ', icon: HelpCircle },
-  { href: '#owners', label: 'Venue owners', icon: Building2 },
-  { href: '#feedback', label: 'Feedback', icon: MessageSquareHeart },
+  { href: '#faq', label: 'Questions' },
+  { href: '#owners', label: 'Venue owners' },
+  { href: '#feedback', label: 'Feedback' },
 ];
 
 const CONTACT_ROWS = [
@@ -79,15 +72,12 @@ const HelpPage = () => {
               custom={2}
               variants={fadeInUp}
               aria-label="On this page"
-              className="flex flex-wrap gap-3"
+              className="flex flex-wrap gap-x-6 gap-y-2"
             >
-              {JUMP_LINKS.map(({ href, label, icon: Icon }) => (
-                <Button key={href} variant="secondary" asChild>
-                  <a href={href}>
-                    <Icon />
-                    {label}
-                  </a>
-                </Button>
+              {JUMP_LINKS.map(({ href, label }) => (
+                <a key={href} href={href} className={linkClass}>
+                  {label}
+                </a>
               ))}
             </m.nav>
           </div>
@@ -199,7 +189,7 @@ const HelpPage = () => {
             <IconCard
               icon={Building2}
               title="For venue owners"
-              description={`Want to list your venue on ${SITE.name}? Tell us its name and address, and we'll set up an owner account so you can manage it from the owner dashboard.`}
+              description={`Want to list your venue on ${SITE.name}? Tell us its name and address, and we'll set up an owner account so you can manage it from My venues.`}
               className="scroll-mt-20"
               id="owners"
             >

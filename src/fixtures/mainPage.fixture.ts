@@ -70,7 +70,7 @@ export const AUDIENCE = [
   },
   {
     title: 'Diners',
-    desc: 'Book tables, save favourites and write reviews.',
+    desc: 'Book tables, save favorites and write reviews.',
   },
   {
     title: 'Owners',

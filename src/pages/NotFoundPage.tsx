@@ -1,71 +1,35 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Button } from '@components/ui/button';
-import { Home, ArrowLeft } from 'lucide-react';
 import LayoutPage from '@/layoutPage';
 import PageTitle from '@components/common/PageTitle';
 
 const NotFoundPage = () => {
-  const navigate = useNavigate();
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth - 0.5) * 20,
-        y: (e.clientY / window.innerHeight - 0.5) * 20,
-      });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   return (
     <LayoutPage>
       <PageTitle title="Page not found" />
-      <div className="min-h-[70vh] flex items-center justify-center">
-        <div className="max-w-2xl w-full text-center">
-          <div className="relative mb-8">
-            <h1
-              className="text-[12rem] md:text-[16rem] font-bold text-rp-muted leading-none select-none transition-transform duration-200 ease-out"
-              style={{
-                transform: `translate(${mousePosition.x}px, ${mousePosition.y}px)`,
-              }}
-            >
-              404
-            </h1>
-          </div>
-          <div className="space-y-4 mb-12">
-            <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
-              Page Not Found
-            </h2>
-            <p className="text-muted-foreground max-w-md mx-auto">
-              The page you're looking for seems to have wandered off into the
-              digital void.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-            <Button
-              onClick={() => navigate('/')}
-              size="lg"
-              className="gap-2 min-w-[160px]"
-            >
-              <Home className="w-4 h-4" />
-              Go Home
-            </Button>
-            <Button
-              onClick={() => navigate(-1)}
-              variant="outline"
-              size="lg"
-              className="gap-2 min-w-[160px]"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Go Back
-            </Button>
-          </div>
-        </div>
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-stack text-center">
+        <p
+          aria-hidden="true"
+          className="text-[clamp(6rem,20vw,12rem)] font-bold leading-none tracking-tight text-rp-muted select-none"
+        >
+          404
+        </p>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
+          Page not found
+        </h1>
+        <p className="max-w-md text-muted-foreground">
+          The link may be broken, or the page may have moved. Try finding the
+          venue you were after instead.
+        </p>
+        <Button size="lg" asChild>
+          <Link to="/explore">Find a venue</Link>
+        </Button>
+        <Link
+          to="/"
+          className="text-sm font-medium underline-offset-4 hover:text-primary hover:underline"
+        >
+          Go to the home page
+        </Link>
       </div>
     </LayoutPage>
   );

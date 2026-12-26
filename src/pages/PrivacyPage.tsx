@@ -1,6 +1,5 @@
 import { m } from 'motion/react';
-import { Link } from 'react-router-dom';
-import { LifeBuoy, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import LayoutPage from '@/layoutPage';
 import { SectionHeader } from '@components/common/SectionHeader';
 import { IconCard } from '@components/common/IconCard';
@@ -26,7 +25,7 @@ const PrivacyPage = () => {
   return (
     <LayoutPage>
       <PageTitle title="Privacy policy" />
-      <div className="flex flex-col gap-section">
+      <div className="flex w-full max-w-3xl flex-col gap-section">
         <m.header
           initial="hidden"
           animate="visible"
@@ -47,12 +46,9 @@ const PrivacyPage = () => {
 
         <div className="flex flex-col">
           <article className="flex flex-col gap-section">
-            {PRIVACY_SECTIONS.map(({ id, title, paragraphs, items }, index) => (
+            {PRIVACY_SECTIONS.map(({ id, title, paragraphs, items }) => (
               <section key={id} id={id} className="scroll-mt-24">
                 <h2 className="text-xl md:text-2xl font-bold mb-stack">
-                  <span className="mr-3 tabular-nums text-primary">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                   {title}
                 </h2>
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -83,20 +79,12 @@ const PrivacyPage = () => {
               title="Questions about your data?"
               description={`Email us and we'll answer within ${SITE.supportResponseTime}. This is also how to ask for a copy of your data or for your account to be deleted.`}
             >
-              <div className="flex flex-wrap gap-3">
-                <Button asChild>
-                  <a href={supportMailto('Privacy request')}>
-                    <Mail />
-                    {SITE.supportEmail}
-                  </a>
-                </Button>
-                <Button variant="secondary" asChild>
-                  <Link to="/help">
-                    <LifeBuoy />
-                    Help & Contact
-                  </Link>
-                </Button>
-              </div>
+              <Button asChild className="self-start">
+                <a href={supportMailto('Privacy request')}>
+                  <Mail />
+                  {SITE.supportEmail}
+                </a>
+              </Button>
             </IconCard>
           </article>
         </div>

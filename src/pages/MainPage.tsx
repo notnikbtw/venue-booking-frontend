@@ -123,7 +123,7 @@ const MainPage = () => {
         <Separator />
 
         <CTASection
-          title="Ready to find your next favourite place?"
+          title="Ready to find your next favorite place?"
           subtitle="Browse the map, book a table and keep track of the places you love."
           withGradient={false}
         >
