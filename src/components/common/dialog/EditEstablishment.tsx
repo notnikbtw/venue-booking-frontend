@@ -54,7 +54,10 @@ export const EditEstablishmentDialog = ({
       zipCode: data.locationDetails.zipCode,
     });
 
-  const handleChange = (field: keyof typeof data, value: any) => {
+  const handleChange = <K extends keyof typeof data>(
+    field: K,
+    value: (typeof data)[K]
+  ) => {
     setData(prev => ({ ...prev, [field]: value }));
   };
 
@@ -99,7 +102,7 @@ export const EditEstablishmentDialog = ({
           <FormFieldGroup
             label="Total Seats"
             value={data.totalSeats.toString()}
-            onChange={value => handleChange('totalSeats', value)}
+            onChange={value => handleChange('totalSeats', Number(value) || 0)}
             placeholder="Enter the total number of seats"
           />
         </div>

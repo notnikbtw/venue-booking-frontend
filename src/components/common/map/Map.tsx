@@ -9,7 +9,7 @@ import {
 } from '@vis.gl/react-google-maps';
 import React, { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { useMapContext } from '@components/common/map/MapProvider';
+import { useMapContext } from '@components/common/map/mapContext';
 import ErrorBoundary from '@components/common/ErrorBoundary';
 import { hasMapsKey, useMapsAuthFailed } from '@components/common/map/mapsAuth';
 import { MapPin, Star } from 'lucide-react';

@@ -1,28 +1,10 @@
 import { APIProvider } from '@vis.gl/react-google-maps';
-import React, { createContext, useContext, useState } from 'react';
+import React, { useState } from 'react';
 import type { EstablishmentType } from '@/types/establishment';
 import { hasMapsKey } from '@components/common/map/mapsAuth';
-
-type MapContextType = {
-  establishments: EstablishmentType[];
-  setEstablishments: (e: EstablishmentType[]) => void;
-  selectedId: number | null;
-  setSelectedId: (id: number | null) => void;
-  hoveredId: number | null;
-  setHoveredId: (id: number | null) => void;
-};
-
-const MapContext = createContext<MapContextType | null>(null);
+import { MapContext } from '@components/common/map/mapContext';
 
 const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API;
-
-export const useMapContext = () => {
-  const ctx = useContext(MapContext);
-  if (!ctx) {
-    throw new Error('useMapContext must be used within MapProvider');
-  }
-  return ctx;
-};
 
 const MapProvider = ({ children }: { children: React.ReactNode }) => {
   const [establishments, setEstablishments] = useState<EstablishmentType[]>([]);
