@@ -1,7 +1,6 @@
 import LayoutPage from '@/layoutPage';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  deleteEstablishment,
   updateEstablishment,
   createEstablishment,
 } from '@/api/establishment/establishment.actions';
@@ -19,7 +18,10 @@ import {
   InputGroupInput,
 } from '@components/ui/input-group';
 import { Search } from 'lucide-react';
-import { DropdownMenuSeparator } from '@components/ui/dropdown-menu';
+import {
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from '@components/ui/dropdown-menu';
 import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import { getBookingsByEstablishment } from '@/api/booking/booking.actions';
@@ -33,7 +35,7 @@ import type {
 } from '@/types/establishment';
 import { useEstablishments } from '@hooks/useEstablishments';
 import CreateEstablishmentDialog from '@/components/common/dialog/CreateEstablishment';
-import AppDialogComponent from '@components/common/alert/ConfirmDialog';
+import DeleteVenueDialog from '@components/owner/DeleteVenueDialog';
 import { getAllEstablishmentTypes } from '@/api/establishmentType/establishmentType.actions';
 import ModeratorManagement from '@components/common/dialog/ModeratorsManager';
 import {
@@ -54,6 +56,8 @@ const AdminEstablishmentsPage = () => {
     handlePageChange,
     handleSearchChange,
   } = useEstablishments();
+
+  const [deleting, setDeleting] = useState<EstablishmentType | null>(null);
 
   const { bookings, loading: bookingsLoading } = useAppSelector(
     state => state.booking
@@ -110,10 +114,6 @@ const AdminEstablishmentsPage = () => {
     dispatch(getEstablishmentModerators(establishmentId));
   };
 
-  const handleDelete = (id: number) => {
-    dispatch(deleteEstablishment(id));
-  };
-
   const userRowActions = (establishment: EstablishmentType) => (
     <>
       <EditEstablishmentDialog
@@ -151,13 +151,12 @@ const AdminEstablishmentsPage = () => {
         }
       />
       <DropdownMenuSeparator />
-      <AppDialogComponent
-        title="Delete Establishment"
-        triggerText="Delete Establishment"
-        description={`Are you sure you want to delete ${establishment.name}? This action cannot be undone.`}
-        actionText="Delete"
-        onAction={() => handleDelete(establishment.id)}
-      />
+      <DropdownMenuItem
+        variant="destructive"
+        onSelect={() => setDeleting(establishment)}
+      >
+        Delete Establishment
+      </DropdownMenuItem>
     </>
   );
 
@@ -200,7 +199,11 @@ const AdminEstablishmentsPage = () => {
               </div>
               <CreateEstablishmentDialog
                 establishmentTypes={establishmentType}
-                onCreated={data => dispatch(createEstablishment(data))}
+                onCreated={async data =>
+                  createEstablishment.fulfilled.match(
+                    await dispatch(createEstablishment(data))
+                  )
+                }
               />
             </div>
             <DataTable
@@ -220,6 +223,11 @@ const AdminEstablishmentsPage = () => {
           </CardContent>
         </Card>
       </div>
+      <DeleteVenueDialog
+        venue={deleting}
+        onOpenChange={open => !open && setDeleting(null)}
+        onDeleted={() => setDeleting(null)}
+      />
     </LayoutPage>
   );
 };

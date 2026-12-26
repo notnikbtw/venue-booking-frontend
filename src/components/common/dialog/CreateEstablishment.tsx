@@ -17,7 +17,7 @@ import DialogComponent from '@components/common/dialog/DialogComponent';
 type Props = {
   triggerText?: string;
   establishmentTypes: VenueType[];
-  onCreated: (data: CreateEstablishmentType) => void;
+  onCreated: (data: CreateEstablishmentType) => Promise<boolean>;
 };
 
 const CreateEstablishmentDialog = ({
@@ -34,7 +34,7 @@ const CreateEstablishmentDialog = ({
   const [coverPhoto, setCoverPhoto] = useState<File | null>(null);
   const [photos, setPhotos] = useState<File[]>([]);
 
-  const handleSubmit = () => {
+  const handleSubmit = () =>
     onCreated({
       name: formData.name,
       description: formData.description,
@@ -47,7 +47,6 @@ const CreateEstablishmentDialog = ({
       building: formData.locationDetails.building,
       zipCode: formData.locationDetails.zipCode,
     });
-  };
 
   const handleLocationChange = (field: string, value: string) => {
     setFormData(prev => ({
@@ -63,6 +62,7 @@ const CreateEstablishmentDialog = ({
       headerDescription="Fill out the details"
       triggerText="Create Establishment"
       onSubmit={handleSubmit}
+      submitText="Create"
       cancelText="Cancel"
       onOpenChange={open => {
         if (!open) {
