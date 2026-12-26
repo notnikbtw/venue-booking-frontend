@@ -1,4 +1,3 @@
-import type { LucideIcon } from 'lucide-react';
 import type { UserType } from '@/types/user';
 
 export type EstablishmentType = {
@@ -7,6 +6,7 @@ export type EstablishmentType = {
   description: string;
   totalSeats: number;
   rating: number;
+  avgRating?: number;
   coverPhoto: string | null;
   createdAt: string;
   photos: string[] | null;
@@ -14,7 +14,7 @@ export type EstablishmentType = {
   address: string;
   locationDetails?: LocationDetails | null;
   workingHours?: string;
-  features: Features[];
+  features: FeatureType[];
   commentsCount: number;
   comments: CommentType[];
   ownerId: number;
@@ -34,10 +34,10 @@ export type LocationDetails = {
   lng?: number;
 };
 
-type Features = {
+export type FeatureType = {
   id: number;
-  icon: LucideIcon;
-  title: string;
+  name: string;
+  image: string | null;
 };
 
 export type VenueType = {
@@ -52,10 +52,6 @@ export type CommentType = {
   createdAt: string;
   establishmentId: number;
   user: UserType;
-};
-
-export type BookingOrderFormRef = {
-  submit: () => Promise<boolean>;
 };
 
 export type CreateEstablishmentType = {
@@ -76,8 +72,6 @@ export type UpdateEstablishmentType = {
   description: string;
   totalSeats: number;
   typeId: number;
-  coverPhoto: File | null;
-  photos: File[];
   city?: string;
   street?: string;
   building?: string;

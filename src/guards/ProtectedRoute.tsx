@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { getCurrentUser } from '@/api/user/user.actions';
 import PageLoading from '@components/common/PageLoading';
 import type { Role } from '@/types/common';
@@ -15,6 +15,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   allowedRoles = [],
 }) => {
   const dispatch = useAppDispatch();
+  const location = useLocation();
   const { user, loading, currentUserFailed } = useAppSelector(
     state => state.users
   );
@@ -33,7 +34,13 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   }
 
   if (!user || !accessToken) {
-    return <Navigate to={redirectTo} replace />;
+    return (
+      <Navigate
+        to="/login"
+        state={{ from: `${location.pathname}${location.search}` }}
+        replace
+      />
+    );
   }
 
   if (allowedRoles.length && !allowedRoles.includes(user.role)) {

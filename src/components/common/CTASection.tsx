@@ -35,8 +35,8 @@ export const CTASection = ({
         whileInView="visible"
         viewport={defaultViewport}
         variants={fadeInUp}
-        className="font-bold leading-tight mb-5"
-        style={{ fontSize: 'clamp(2rem, 5vw, 3.8rem)' }}
+        className="mx-auto mb-5 max-w-[22ch] font-bold leading-tight tracking-tight text-balance"
+        style={{ fontSize: 'clamp(2rem, 4.5vw, 3.25rem)' }}
       >
         {title}
       </m.h2>

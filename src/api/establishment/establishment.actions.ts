@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { isAxiosError } from 'axios';
 import { getErrorMessage } from '@api/getErrorMessage';
 import type { EstablishmentType } from '@/types/establishment';
 import { establishmentService } from '@/api/establishment/establishment.service';
@@ -69,6 +70,7 @@ export const getEstablishmentByOwner = createAsyncThunk<
     const response = await establishmentService.getEstablishmentByOwner();
     return response.data;
   } catch (error) {
+    if (isAxiosError(error) && error.response?.status === 404) return [];
     return rejectWithValue(getErrorMessage(error));
   }
 });
@@ -103,7 +105,8 @@ export const addFeatureToEstablishment = createAsyncThunk(
     try {
       const response =
         await establishmentService.addFeatureToEstablishment(payload);
-      return { id: payload.id, feature: response.data };
+      const venue = response.data as EstablishmentType;
+      return { id: payload.id, features: venue.features ?? [] };
     } catch (error) {
       return rejectWithValue(getErrorMessage(error));
     }

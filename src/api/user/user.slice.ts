@@ -93,9 +93,8 @@ const userSlice = createSlice({
         state.loading = false;
         state.user = action.payload;
       })
-      .addCase(updateCurrentUser.rejected, (state, action) => {
+      .addCase(updateCurrentUser.rejected, state => {
         state.loading = false;
-        state.error = action.payload as string;
       })
 
       .addCase(updateUserById.pending, state => {
@@ -123,13 +122,7 @@ const userSlice = createSlice({
         state.error = action.payload as string;
       })
 
-      .addCase(deleteUser.pending, state => {
-        state.loading = true;
-        state.error = null;
-      })
       .addCase(deleteUser.fulfilled, (state, action) => {
-        state.loading = false;
-
         const deletedId = action.meta.arg.id;
         state.users = state.users.filter(user => user.id !== deletedId);
         delete state.selectedUser[deletedId];
@@ -138,11 +131,6 @@ const userSlice = createSlice({
           state.user = null;
         }
       })
-      .addCase(deleteUser.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || 'Something went wrong';
-      })
-
       .addCase(login.fulfilled, state => {
         state.currentUserFailed = false;
       })

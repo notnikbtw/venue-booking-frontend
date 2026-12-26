@@ -8,14 +8,14 @@ export const ROLE_CONFIG: Record<
   USER: null,
   MODERATOR: {
     label: 'Mod',
-    className: 'bg-sky-100 text-sky-700 border border-sky-200',
+    className: 'bg-rp-foam/15 text-rp-foam border border-rp-foam/40',
   },
   SUPER_ADMIN: {
     label: 'Admin',
-    className: 'bg-rose-100 text-rose-700 border border-rose-200',
+    className: 'bg-rp-love/15 text-rp-love border border-rp-love/40',
   },
   OWNER: {
     label: 'Owner',
-    className: 'bg-violet-100 text-violet-700 border border-violet-200',
+    className: 'bg-rp-iris/15 text-rp-iris border border-rp-iris/40',
   },
 };

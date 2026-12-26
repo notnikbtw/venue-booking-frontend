@@ -1,25 +1,24 @@
-import { SectionLabel } from '@components/common/SectionLabel';
+import { cn } from '@/lib/utils';
 
 type SectionHeaderProps = {
-  label: string;
   title: string;
-  highlight: string;
   as?: 'h1' | 'h2';
+  className?: string;
 };
 
 export const SectionHeader = ({
-  label,
   title,
-  highlight,
   as: Heading = 'h2',
+  className,
 }: SectionHeaderProps) => {
   return (
-    <>
-      <SectionLabel text={label} />
-      <Heading className="text-3xl md:text-4xl font-bold leading-tight">
-        {title}{' '}
-        <span className="italic text-(--fourth-color)">{highlight}</span>
-      </Heading>
-    </>
+    <Heading
+      className={cn(
+        'text-3xl md:text-4xl font-bold leading-tight tracking-tight',
+        className
+      )}
+    >
+      {title}
+    </Heading>
   );
 };

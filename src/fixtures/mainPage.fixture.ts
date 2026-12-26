@@ -1,14 +1,3 @@
-import {
-  CalendarCheck,
-  Bell,
-  Heart,
-  Star,
-  BarChart2,
-  Map,
-  ShieldCheck,
-  UserCheck,
-  Building2,
-} from 'lucide-react';
 import type { ResponsiveImage } from '@/types/image';
 import venue1Sm from '@/assets/carousel/venue-1-sm.webp';
 import venue1Md from '@/assets/carousel/venue-1-md.webp';
@@ -25,12 +14,6 @@ import venue4Lg from '@/assets/carousel/venue-4-lg.webp';
 import venue5Sm from '@/assets/carousel/venue-5-sm.webp';
 import venue5Md from '@/assets/carousel/venue-5-md.webp';
 import venue5Lg from '@/assets/carousel/venue-5-lg.webp';
-
-export const HERO_STATS = [
-  { num: '500+', label: 'Establishments' },
-  { num: '12k', label: 'Bookings made' },
-  { num: '4.8★', label: 'Average rating' },
-] as const;
 
 export const CAROUSEL_IMAGES: ResponsiveImage[] = [
   {
@@ -65,77 +48,36 @@ export const CAROUSEL_IMAGES: ResponsiveImage[] = [
   },
 ];
 
-export const FEATURES = [
-  {
-    icon: Map,
-    title: 'Interactive Map',
-    desc: 'Explore venues near you with live Google Maps. Filter by type, rating, and real-time availability.',
-  },
-  {
-    icon: CalendarCheck,
-    title: 'Instant Booking',
-    desc: 'Reserve a table in seconds — choose date, time, and party size. Confirmation arrives immediately.',
-  },
-  {
-    icon: Bell,
-    title: 'Smart Notifications',
-    desc: 'Automated reminders keep guests and staff in sync. No more no-shows or missed reservations.',
-  },
-  {
-    icon: Heart,
-    title: 'Wishlist',
-    desc: 'Save establishments you love or want to try. Your personal discovery list, always one tap away.',
-  },
-  {
-    icon: Star,
-    title: 'Reviews',
-    desc: 'Genuine guest reviews help establishments grow and help future visitors choose wisely.',
-  },
-  {
-    icon: BarChart2,
-    title: 'Owner Analytics',
-    desc: 'Occupancy rates, peak hours, repeat visitors — all in one clean dashboard for establishment owners.',
-  },
-];
-
-export const ROLES = [
-  {
-    icon: UserCheck,
-    label: 'Guest',
-    badge: 'Open to all',
-    desc: 'Browse the full catalogue and explore the map — no account required.',
-  },
-  {
-    icon: CalendarCheck,
-    label: 'User',
-    badge: 'Registered',
-    desc: 'Book tables, manage reservations, build your wishlist, and leave reviews.',
-  },
-  {
-    icon: Building2,
-    label: 'Owner',
-    badge: 'Establishment',
-    desc: 'Create and manage your venue profile, view analytics, and respond to reviews.',
-  },
-  {
-    icon: ShieldCheck,
-    label: 'Moderator',
-    badge: 'Admin',
-    desc: 'Review and approve content. Maintain quality and safety standards platform-wide.',
-  },
-];
-
 export const BOOKING_STEPS = [
   {
     title: 'Find your spot',
-    desc: 'Open the interactive map and search by location, cuisine type, or name. Filter by rating, distance, and availability.',
+    desc: 'Search by name, filter by type and rating, or open the map to see what is near you.',
   },
   {
     title: 'Reserve a table',
-    desc: 'Pick date, time, and party size, then confirm — the whole flow takes under a minute. No phone calls needed.',
+    desc: 'Pick a day, a time and how many people are coming. The venue gets your request straight away.',
   },
   {
-    title: 'Show up & enjoy',
-    desc: "You'll get a reminder before your booking. After the visit, share your experience with a review.",
+    title: 'Show up and enjoy',
+    desc: 'Your bookings wait for you under My bookings. After the visit, tell others how it went with a review.',
+  },
+];
+
+export const AUDIENCE = [
+  {
+    title: 'Guests',
+    desc: 'Browse venues and the map without an account.',
+  },
+  {
+    title: 'Diners',
+    desc: 'Book tables, save favorites and write reviews.',
+  },
+  {
+    title: 'Owners',
+    desc: 'Manage your venue, opening hours and bookings.',
+  },
+  {
+    title: 'Moderators',
+    desc: 'Keep reviews fair on the venues you help run.',
   },
 ];

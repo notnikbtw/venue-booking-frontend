@@ -1,12 +1,5 @@
 import { m } from 'motion/react';
-import {
-  Bug,
-  Building2,
-  Clock,
-  HelpCircle,
-  Mail,
-  MessageSquareHeart,
-} from 'lucide-react';
+import { Bug, Building2, Clock, Mail, MessageSquareHeart } from 'lucide-react';
 import LayoutPage from '@/layoutPage';
 import { SectionHeader } from '@components/common/SectionHeader';
 import { IconCard } from '@components/common/IconCard';
@@ -25,9 +18,9 @@ import { FAQ } from '@fixtures/help.fixture';
 import PageTitle from '@components/common/PageTitle';
 
 const JUMP_LINKS = [
-  { href: '#faq', label: 'FAQ', icon: HelpCircle },
-  { href: '#owners', label: 'Venue owners', icon: Building2 },
-  { href: '#feedback', label: 'Feedback', icon: MessageSquareHeart },
+  { href: '#faq', label: 'Questions' },
+  { href: '#owners', label: 'Venue owners' },
+  { href: '#feedback', label: 'Feedback' },
 ];
 
 const CONTACT_ROWS = [
@@ -51,8 +44,7 @@ const CONTACT_ROWS = [
   },
 ];
 
-const linkClass =
-  'font-medium text-(--fourth-color) underline-offset-4 hover:underline';
+const linkClass = 'font-medium text-primary underline-offset-4 hover:underline';
 
 const HelpPage = () => {
   return (
@@ -62,12 +54,7 @@ const HelpPage = () => {
         <section className="grid gap-block lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
           <div>
             <m.div initial="hidden" animate="visible" variants={fadeInUp}>
-              <SectionHeader
-                as="h1"
-                label="Help center"
-                title="How can we"
-                highlight="help you?"
-              />
+              <SectionHeader as="h1" title="Help & contact" />
             </m.div>
             <m.p
               initial="hidden"
@@ -77,8 +64,7 @@ const HelpPage = () => {
               className="text-muted-foreground leading-relaxed mt-4 mb-block max-w-xl text-base md:text-lg"
             >
               Answers to common questions about booking, your account and
-              listing a venue. Can't find what you need? Our team is one email
-              away.
+              listing a venue.
             </m.p>
             <m.nav
               initial="hidden"
@@ -86,15 +72,12 @@ const HelpPage = () => {
               custom={2}
               variants={fadeInUp}
               aria-label="On this page"
-              className="flex flex-wrap gap-3"
+              className="flex flex-wrap gap-x-6 gap-y-2"
             >
-              {JUMP_LINKS.map(({ href, label, icon: Icon }) => (
-                <Button key={href} variant="secondary" asChild>
-                  <a href={href}>
-                    <Icon />
-                    {label}
-                  </a>
-                </Button>
+              {JUMP_LINKS.map(({ href, label }) => (
+                <a key={href} href={href} className={linkClass}>
+                  {label}
+                </a>
               ))}
             </m.nav>
           </div>
@@ -107,13 +90,11 @@ const HelpPage = () => {
             aria-label="Contact details"
             className="border bg-card divide-y"
           >
-            <p className="px-6 py-4 text-xs tracking-[0.2em] uppercase text-muted-foreground">
-              Contact us
-            </p>
+            <p className="px-6 py-4 font-medium">Contact us</p>
             {CONTACT_ROWS.map(
               ({ icon: Icon, label, value, href, external }) => (
                 <div key={label} className="flex items-start gap-4 px-6 py-4">
-                  <Icon className="mt-0.5 size-5 shrink-0 text-(--fourth-color)" />
+                  <Icon className="mt-0.5 size-5 shrink-0 text-primary" />
                   <div className="min-w-0 text-sm">
                     <p className="text-muted-foreground">{label}</p>
                     {href ? (
@@ -150,11 +131,7 @@ const HelpPage = () => {
             variants={fadeInUp}
             className="lg:sticky lg:top-24 lg:self-start"
           >
-            <SectionHeader
-              label="Questions"
-              title="Frequently asked"
-              highlight="questions"
-            />
+            <SectionHeader title="Frequently asked questions" />
             <p className="text-muted-foreground leading-relaxed mt-4 text-sm">
               Didn't find your answer?{' '}
               <a href={supportMailto('Question')} className={linkClass}>
@@ -206,17 +183,13 @@ const HelpPage = () => {
           variants={fadeInUp}
         >
           <div className="mb-block">
-            <SectionHeader
-              label="Get involved"
-              title="Work with us, or"
-              highlight="tell us what to fix"
-            />
+            <SectionHeader title="Work with us, or tell us what to fix" />
           </div>
           <div className="grid gap-stack md:grid-cols-2">
             <IconCard
               icon={Building2}
               title="For venue owners"
-              description={`Want to list your venue on ${SITE.name}? Tell us its name and address, and we'll set up an owner account so you can manage it from the owner dashboard.`}
+              description={`Want to list your venue on ${SITE.name}? Tell us its name and address, and we'll set up an owner account so you can manage it from My venues.`}
               className="scroll-mt-20"
               id="owners"
             >

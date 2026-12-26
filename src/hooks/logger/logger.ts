@@ -6,7 +6,7 @@ type LoggerUser = {
   username?: string;
 };
 
-type LogContext = Record<string, any>;
+type LogContext = Record<string, unknown>;
 
 export const logError = (
   message: string,

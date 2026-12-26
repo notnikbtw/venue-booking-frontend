@@ -10,13 +10,11 @@ export type StepItem = {
 type NumberedStepListProps = {
   steps: StepItem[];
   className?: string;
-  borderColor?: string;
   animate?: boolean;
 };
 
 export const NumberedStepList = ({
   steps,
-  borderColor = 'rgba(201,168,76,0.12)',
   animate = true,
 }: NumberedStepListProps) => {
   return (
@@ -25,15 +23,14 @@ export const NumberedStepList = ({
         const stepEl = (
           <div
             key={step.title}
-            className="flex gap-6 py-7 border-b last:border-0 group"
-            style={{ borderColor }}
+            className="flex gap-6 py-7 border-b last:border-0"
           >
-            <span className="text-5xl font-bold leading-none select-none transition-colors duration-200 group-hover:opacity-100 text-(--fourth-color)">
+            <span className="text-5xl font-bold leading-none select-none text-primary">
               0{i + 1}
             </span>
             <div>
               <h3 className="font-semibold mb-1">{step.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed">
                 {step.desc}
               </p>
             </div>

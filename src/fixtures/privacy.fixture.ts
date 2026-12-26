@@ -48,7 +48,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
       {
         term: 'Google Maps',
         description:
-          'Loads the interactive map on the Explore page, and only there. Google receives the usual request details from your browser, such as your IP address.',
+          'Loads the interactive map on the Find a venue page, and only there. Google receives the usual request details from your browser, such as your IP address.',
       },
       {
         term: 'DiceBear',

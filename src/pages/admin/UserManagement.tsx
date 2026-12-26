@@ -8,7 +8,7 @@ import {
 } from '@components/ui/card';
 import { Button } from '@components/ui/button';
 import { Search } from 'lucide-react';
-import { useEffect, useState, useMemo } from 'react';
+import { useCallback, useEffect, useState, useMemo } from 'react';
 import {
   InputGroup,
   InputGroupAddon,
@@ -16,60 +16,62 @@ import {
 } from '@components/ui/input-group';
 import DataTable from '@components/common/DataTable';
 import userColumns from '@components/tableColumns/UserColumns';
-import { getAllUsers, deleteUser } from '@/api/user/user.actions';
+import { getAllUsers } from '@/api/user/user.actions';
 import { useAppSelector, useAppDispatch } from '@api/hooks';
 import type { UserType } from '@/types/user';
 import { ROLES } from '@/constants/roles';
 import { useDebounce } from 'use-debounce';
-import AppDialogComponent from '@components/common/alert/ConfirmDialog';
+import DeleteUserDialog from '@components/admin/DeleteUserDialog';
+import { DropdownMenuItem } from '@components/ui/dropdown-menu';
 import PageTitle from '@components/common/PageTitle';
 
 const AdminUsersPage = () => {
   const dispatch = useAppDispatch();
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
   const [selectedRole, setSelectedRole] = useState('all');
-  const [debouncedSearch] = useDebounce(search, 400);
+  const [deleting, setDeleting] = useState<UserType | null>(null);
+  const [debouncedSearch] = useDebounce(search.trim(), 400);
 
-  const { users, loading, meta } = useAppSelector(state => state.users);
+  const {
+    user: me,
+    users,
+    loading,
+    meta,
+  } = useAppSelector(state => state.users);
 
   const roleFilters = [
     'all',
     ...Object.values(ROLES).filter(role => role !== ROLES.GUEST),
   ];
-  const filteredUsers = useMemo(() => {
-    const normalizedSearch = debouncedSearch.trim().toLowerCase();
+  const filteredUsers = useMemo(
+    () =>
+      selectedRole === 'all'
+        ? users
+        : users.filter(user => user.role === selectedRole),
+    [users, selectedRole]
+  );
 
-    return users.filter(user => {
-      const matchesSearch =
-        normalizedSearch === '' ||
-        user.name.toLowerCase().includes(normalizedSearch) ||
-        user.email.toLowerCase().includes(normalizedSearch) ||
-        user.phoneNumber.toLowerCase().includes(normalizedSearch);
-      const matchesRole = selectedRole === 'all' || user.role === selectedRole;
-      return matchesSearch && matchesRole;
-    });
-  }, [users, debouncedSearch, selectedRole]);
+  const loadUsers = useCallback(
+    () =>
+      dispatch(
+        getAllUsers({ page, take: 20, search: debouncedSearch || undefined })
+      ),
+    [dispatch, page, debouncedSearch]
+  );
 
   useEffect(() => {
-    if (users.length === 0) {
-      dispatch(getAllUsers({ page: meta?.page, take: meta?.take }));
-    }
-  }, [dispatch]);
-
-  const handleDelete = (id: number) => {
-    dispatch(deleteUser({ id }));
-  };
+    loadUsers();
+  }, [loadUsers]);
 
   const userRowActions = (user: UserType) => (
-    <>
-      <AppDialogComponent
-        title="Delete User"
-        triggerText="Delete User"
-        description={`Are you sure you want to delete ${user.name}? This action cannot be undone.`}
-        actionText="Delete"
-        onAction={() => handleDelete(user.id)}
-      />
-    </>
+    <DropdownMenuItem
+      variant="destructive"
+      disabled={user.id === me?.id}
+      onSelect={() => setDeleting(user)}
+    >
+      {user.id === me?.id ? "You can't delete yourself" : 'Delete User'}
+    </DropdownMenuItem>
   );
 
   return (
@@ -102,11 +104,17 @@ const AdminUsersPage = () => {
                   <InputGroupInput
                     placeholder="Search by email, name, or phone number..."
                     value={search}
-                    onChange={e => setSearch(e.target.value)}
+                    onChange={e => {
+                      setSearch(e.target.value);
+                      setPage(1);
+                    }}
                     className="pl-10"
                   />
                   <InputGroupAddon align="inline-end">
-                    {filteredUsers.length} results
+                    {selectedRole === 'all'
+                      ? (meta?.itemCount ?? users.length)
+                      : filteredUsers.length}{' '}
+                    results
                   </InputGroupAddon>
                 </InputGroup>
               </div>
@@ -129,10 +137,25 @@ const AdminUsersPage = () => {
               emptyMessage="No users found"
               columns={userColumns}
               rowActions={userRowActions}
+              pagination={{
+                page: meta?.page ?? 1,
+                hasNextPage: meta?.hasNextPage ?? false,
+                hasPreviousPage: meta?.hasPreviousPage ?? false,
+                pageCount: meta?.pageCount ?? 0,
+                onPageChange: setPage,
+              }}
             />
           </CardContent>
         </Card>
       </div>
+      <DeleteUserDialog
+        user={deleting}
+        onOpenChange={open => !open && setDeleting(null)}
+        onDeleted={() => {
+          setDeleting(null);
+          loadUsers();
+        }}
+      />
     </LayoutPage>
   );
 };

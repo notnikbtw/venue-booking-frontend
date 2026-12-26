@@ -1,54 +1,31 @@
-import React from 'react';
-import { FOOTER } from '@fixtures/footer.fixture';
-import type { FooterProps } from '@/types/footer';
 import { Link } from 'react-router-dom';
-import { Button } from '@components/ui/button';
-import WebsiteLogo from '@components/common/WebsiteLogo';
+import Logo from '@components/common/Logo';
+import { FOOTER_NAV } from '@fixtures/navigation.fixture';
+import { SITE } from '@/config/site';
 
-const Footer: React.FC<FooterProps> = ({
-  image = FOOTER.image,
-  imageTitle = FOOTER.imageTitle,
-  imageLink = FOOTER.imageLink,
-  quickLinks = FOOTER.quickLinks,
-  role,
-}) => {
-  const ctaLabel = role === 'GUEST' ? 'Register' : 'Settings';
-  const ctaPath = role === 'GUEST' ? '/register' : '/settings';
-
-  return (
-    <footer className="border-t">
-      <div className="flex flex-col sm:flex-row justify-between items-center gap-4 py-4 px-gutter">
-        <WebsiteLogo
-          image={image}
-          imageTitle={imageTitle}
-          imageLink={imageLink}
-        />
-
-        <ul className="flex flex-wrap justify-center gap-4 sm:gap-6">
-          {quickLinks.map((link, index) => (
-            <li key={index}>
+const Footer = () => (
+  <footer className="border-t">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-gutter py-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+      <Logo />
+      <nav aria-label="Footer">
+        <ul className="flex flex-col gap-3 md:flex-row md:gap-6">
+          {FOOTER_NAV.map(link => (
+            <li key={link.path}>
               <Link
                 to={link.path}
-                className="link text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="transition-colors hover:text-foreground"
               >
                 {link.title}
               </Link>
             </li>
           ))}
         </ul>
-
-        <Button
-          title={ctaLabel}
-          aria-label={ctaLabel}
-          variant="secondary"
-          size="lg"
-          asChild
-        >
-          <Link to={ctaPath}>{ctaLabel}</Link>
-        </Button>
-      </div>
-    </footer>
-  );
-};
+      </nav>
+      <p>
+        © {new Date().getFullYear()} {SITE.name}
+      </p>
+    </div>
+  </footer>
+);
 
 export default Footer;

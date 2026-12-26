@@ -1,6 +1,7 @@
 import axios from 'axios';
 import axiosInstance from '@/api/axiosInstance';
-import type { CreateSchedulePayload } from '@/api/schedule/schedule.type';
+import type { CreateSchedulesPayload } from '@/api/schedule/schedule.type';
+import type { ScheduleType } from '@/types/schedule';
 
 const API_URL = import.meta.env.VITE_API_URL;
 const SLICE_URL = '/schedule';
@@ -10,12 +11,15 @@ if (!API_URL) {
 }
 
 export const scheduleService = {
-  createSchedule: (data: CreateSchedulePayload) =>
-    axiosInstance.post(`${API_URL}${SLICE_URL}`, data),
+  createSchedules: (data: CreateSchedulesPayload) =>
+    axiosInstance.post<ScheduleType[]>(`${API_URL}${SLICE_URL}`, data),
 
   getSchedulesByEstablishment: (establishmentId: number) =>
-    axios.get(`${API_URL}${SLICE_URL}/${establishmentId}`),
+    axios.get<ScheduleType[]>(`${API_URL}${SLICE_URL}/${establishmentId}`),
 
-  deleteSchedules: (id: number) =>
+  updateSchedule: (id: number, data: { openTime: string; closeTime: string }) =>
+    axiosInstance.patch<ScheduleType>(`${API_URL}${SLICE_URL}/${id}`, data),
+
+  deleteSchedule: (id: number) =>
     axiosInstance.delete(`${API_URL}${SLICE_URL}/${id}`),
 };

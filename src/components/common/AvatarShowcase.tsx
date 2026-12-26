@@ -33,14 +33,14 @@ export const AvatarShowcase = ({
         <m.img
           key={i}
           src={src}
-          alt={`avatar-${i}`}
+          alt=""
           className={cn(
             'w-14 h-14 rounded-full border-2 transition-transform duration-200 hover:scale-110',
             imageClassName
           )}
           style={{
-            borderColor: 'rgba(201,168,76,0.25)',
-            background: 'var(--primary-background-light)',
+            borderColor: 'var(--border)',
+            background: 'var(--card)',
           }}
           initial={{ opacity: 0, scale: 0.7 }}
           whileInView={{ opacity: 1, scale: 1 }}

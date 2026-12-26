@@ -4,6 +4,7 @@ export type GetAllUsersParams = {
   page?: number;
   take?: number;
   order?: 'ASC' | 'DESC';
+  search?: string;
 };
 
 export type UpdateUserByIdPayload = {
@@ -14,3 +15,6 @@ export type UpdateUserByIdPayload = {
 export type DeleteUserPayload = {
   id: number;
 };
+
+export type UpdateCurrentUserPayload =
+  FormData | { name?: string; password?: string };

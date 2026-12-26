@@ -5,6 +5,10 @@ import type { RootState } from '@api/store';
 import { authService } from '@api/auth/auth.service';
 import type { RegisterPayload, LoginPayload } from '@api/auth/auth.type';
 
+export const WRONG_CREDENTIALS_MESSAGE = 'Email or password is incorrect.';
+export const ACCOUNT_EXISTS_MESSAGE =
+  'An account with this email or phone number already exists.';
+
 export const register = createAsyncThunk(
   'auth/register',
   async (data: RegisterPayload, { rejectWithValue }) => {
@@ -12,6 +16,9 @@ export const register = createAsyncThunk(
       const response = await authService.register(data);
       return response.data;
     } catch (error) {
+      if (isAxiosError(error) && error.response?.status === 409) {
+        return rejectWithValue(ACCOUNT_EXISTS_MESSAGE);
+      }
       return rejectWithValue(getErrorMessage(error));
     }
   }
@@ -24,6 +31,9 @@ export const login = createAsyncThunk(
       const response = await authService.login(data);
       return response.data;
     } catch (error) {
+      if (isAxiosError(error) && error.response?.status === 401) {
+        return rejectWithValue(WRONG_CREDENTIALS_MESSAGE);
+      }
       return rejectWithValue(getErrorMessage(error));
     }
   }

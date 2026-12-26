@@ -20,6 +20,8 @@ const AdminEstablishmentsPage = lazy(
   () => import('@pages/admin/EstablishmentsManagement')
 );
 const OwnerDashboard = lazy(() => import('@pages/owner/OwnerDashboard'));
+const NewVenuePage = lazy(() => import('@pages/owner/NewVenuePage'));
+const OwnerVenuePage = lazy(() => import('@pages/owner/OwnerVenuePage'));
 const NotFoundPage = lazy(() => import('@pages/NotFoundPage'));
 
 const AppRoutes = () => (
@@ -49,6 +51,8 @@ const AppRoutes = () => (
         element={<ProtectedRoute allowedRoles={[ROLES.OWNER]} />}
       >
         <Route index element={<OwnerDashboard />} />
+        <Route path="venues/new" element={<NewVenuePage />} />
+        <Route path="venues/:id" element={<OwnerVenuePage />} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

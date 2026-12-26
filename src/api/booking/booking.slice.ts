@@ -1,4 +1,5 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, isAnyOf, type PayloadAction } from '@reduxjs/toolkit';
+import { login, logout } from '@api/auth/auth.actions';
 import type { BookingType } from '@/types/booking';
 import {
   createBooking,
@@ -13,7 +14,8 @@ interface BookingState {
   bookings: BookingType[];
   loading: boolean;
   error: string | null;
-  fetched: boolean;
+  mine: BookingType[];
+  mineStatus: 'idle' | 'loading' | 'ready' | 'failed';
 }
 
 const initialState: BookingState = {
@@ -21,7 +23,8 @@ const initialState: BookingState = {
   bookings: [],
   loading: false,
   error: null,
-  fetched: false,
+  mine: [],
+  mineStatus: 'idle',
 };
 
 const bookingSlice = createSlice({
@@ -60,18 +63,14 @@ const bookingSlice = createSlice({
       })
 
       .addCase(getCurrentUserBookings.pending, state => {
-        state.loading = true;
-        state.error = null;
+        state.mineStatus = 'loading';
       })
       .addCase(getCurrentUserBookings.fulfilled, (state, action) => {
-        state.loading = false;
-        state.bookings = action.payload;
-        state.fetched = true;
+        state.mine = action.payload;
+        state.mineStatus = 'ready';
       })
-      .addCase(getCurrentUserBookings.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || 'Unknown error';
-        state.fetched = true;
+      .addCase(getCurrentUserBookings.rejected, state => {
+        state.mineStatus = 'failed';
       })
 
       .addCase(getBookingsByEstablishment.pending, state => {
@@ -101,6 +100,10 @@ const bookingSlice = createSlice({
       .addCase(getBookingById.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || 'Failed to fetch booking';
+      })
+      .addMatcher(isAnyOf(login.fulfilled, logout.fulfilled), state => {
+        state.mine = [];
+        state.mineStatus = 'idle';
       });
   },
 });

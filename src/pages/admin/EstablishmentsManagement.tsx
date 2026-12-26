@@ -1,7 +1,6 @@
 import LayoutPage from '@/layoutPage';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  deleteEstablishment,
   updateEstablishment,
   createEstablishment,
 } from '@/api/establishment/establishment.actions';
@@ -19,12 +18,13 @@ import {
   InputGroupInput,
 } from '@components/ui/input-group';
 import { Search } from 'lucide-react';
-import { DropdownMenuSeparator } from '@components/ui/dropdown-menu';
+import {
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from '@components/ui/dropdown-menu';
 import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
-import { getBookingsByEstablishment } from '@/api/booking/booking.actions';
 import EditEstablishmentDialog from '@/components/common/dialog/EditEstablishment';
-import EstablishmentBookingsDialog from '@/components/common/dialog/EstablishmentBookings';
 import EstablishmentColumns from '@components/tableColumns/establishmentColumns';
 import DataTable from '@components/common/DataTable';
 import type {
@@ -33,14 +33,11 @@ import type {
 } from '@/types/establishment';
 import { useEstablishments } from '@hooks/useEstablishments';
 import CreateEstablishmentDialog from '@/components/common/dialog/CreateEstablishment';
-import AppDialogComponent from '@components/common/alert/ConfirmDialog';
+import DeleteVenueDialog from '@components/owner/DeleteVenueDialog';
 import { getAllEstablishmentTypes } from '@/api/establishmentType/establishmentType.actions';
-import ModeratorManagement from '@components/common/dialog/ModeratorsManager';
-import {
-  getEstablishmentModerators,
-  addEstablishmentModerator,
-  removeEstablishmentModerator,
-} from '@/api/moderator/moderator.actions';
+import VenuePanelDialog from '@components/admin/VenuePanelDialog';
+import VenueBookings from '@components/owner/VenueBookings';
+import VenueModerators from '@components/owner/VenueModerators';
 import PageTitle from '@components/common/PageTitle';
 
 const AdminEstablishmentsPage = () => {
@@ -55,23 +52,22 @@ const AdminEstablishmentsPage = () => {
     handleSearchChange,
   } = useEstablishments();
 
-  const { bookings, loading: bookingsLoading } = useAppSelector(
-    state => state.booking
-  );
+  const [deleting, setDeleting] = useState<EstablishmentType | null>(null);
+  const [panel, setPanel] = useState<{
+    kind: 'edit' | 'bookings' | 'moderators';
+    venue: EstablishmentType;
+  } | null>(null);
+  const closePanel = (open: boolean) => !open && setPanel(null);
 
   const { establishmentType } = useAppSelector(
     state => state.establishmentType
-  );
-
-  const { moderators, moderatorsLoading } = useAppSelector(
-    state => state.moderotors
   );
 
   useEffect(() => {
     if (!establishmentType.length) {
       dispatch(getAllEstablishmentTypes());
     }
-  });
+  }, [dispatch, establishmentType.length]);
 
   useEffect(() => {
     if (error) {
@@ -79,11 +75,11 @@ const AdminEstablishmentsPage = () => {
     }
   }, [error, dispatch]);
 
-  const handleUpdateEstablishment = (
+  const handleUpdateEstablishment = async (
     establishmentId: number,
     updateData: UpdateEstablishmentType
   ) => {
-    dispatch(
+    const result = await dispatch(
       updateEstablishment({
         id: establishmentId,
         data: {
@@ -95,69 +91,41 @@ const AdminEstablishmentsPage = () => {
           street: updateData?.street,
           building: updateData?.building,
           zipCode: updateData?.zipCode,
-          coverPhoto: updateData.coverPhoto,
-          photos: updateData.photos,
         },
       })
     );
-  };
-
-  const handleViewBookings = (establishmentId: number) => {
-    dispatch(getBookingsByEstablishment(establishmentId));
-  };
-
-  const handleViewModerators = (establishmentId: number) => {
-    dispatch(getEstablishmentModerators(establishmentId));
-  };
-
-  const handleDelete = (id: number) => {
-    dispatch(deleteEstablishment(id));
+    const saved = updateEstablishment.fulfilled.match(result);
+    if (saved)
+      dispatch(
+        addError({ title: 'Changes saved', message: '', type: 'success' })
+      );
+    return saved;
   };
 
   const userRowActions = (establishment: EstablishmentType) => (
     <>
-      <EditEstablishmentDialog
-        establishment={establishment}
-        establishmentTypes={establishmentType}
-        onUpdate={handleUpdateEstablishment}
-      />
-      <EstablishmentBookingsDialog
-        establishmentId={establishment.id}
-        establishmentName={establishment.name}
-        bookings={bookings}
-        loading={bookingsLoading}
-        onOpen={() => handleViewBookings(establishment.id)}
-      />
-      <ModeratorManagement
-        establishment={establishment}
-        moderators={moderators}
-        loading={moderatorsLoading}
-        onOpen={() => handleViewModerators(establishment.id)}
-        onAddModerator={userId =>
-          dispatch(
-            addEstablishmentModerator({
-              establishmentId: establishment.id,
-              userId,
-            })
-          )
-        }
-        onRemoveModerator={userId =>
-          dispatch(
-            removeEstablishmentModerator({
-              establishmentId: establishment.id,
-              userId,
-            })
-          )
-        }
-      />
+      <DropdownMenuItem
+        onSelect={() => setPanel({ kind: 'edit', venue: establishment })}
+      >
+        Edit Establishment
+      </DropdownMenuItem>
+      <DropdownMenuItem
+        onSelect={() => setPanel({ kind: 'bookings', venue: establishment })}
+      >
+        View Bookings
+      </DropdownMenuItem>
+      <DropdownMenuItem
+        onSelect={() => setPanel({ kind: 'moderators', venue: establishment })}
+      >
+        View moderators
+      </DropdownMenuItem>
       <DropdownMenuSeparator />
-      <AppDialogComponent
-        title="Delete Establishment"
-        triggerText="Delete Establishment"
-        description={`Are you sure you want to delete ${establishment.name}? This action cannot be undone.`}
-        actionText="Delete"
-        onAction={() => handleDelete(establishment.id)}
-      />
+      <DropdownMenuItem
+        variant="destructive"
+        onSelect={() => setDeleting(establishment)}
+      >
+        Delete Establishment
+      </DropdownMenuItem>
     </>
   );
 
@@ -194,13 +162,17 @@ const AdminEstablishmentsPage = () => {
                     className="pl-10"
                   />
                   <InputGroupAddon align="inline-end">
-                    {establishments.length}
+                    {meta?.itemCount ?? establishments.length}
                   </InputGroupAddon>
                 </InputGroup>
               </div>
               <CreateEstablishmentDialog
                 establishmentTypes={establishmentType}
-                onCreated={data => dispatch(createEstablishment(data))}
+                onCreated={async data =>
+                  createEstablishment.fulfilled.match(
+                    await dispatch(createEstablishment(data))
+                  )
+                }
               />
             </div>
             <DataTable
@@ -220,6 +192,38 @@ const AdminEstablishmentsPage = () => {
           </CardContent>
         </Card>
       </div>
+      {panel?.kind === 'edit' && (
+        <EditEstablishmentDialog
+          key={panel.venue.id}
+          establishment={panel.venue}
+          establishmentTypes={establishmentType}
+          onUpdate={handleUpdateEstablishment}
+          onOpenChange={closePanel}
+        />
+      )}
+      <VenuePanelDialog
+        open={panel?.kind === 'bookings'}
+        onOpenChange={closePanel}
+        title={`Bookings for ${panel?.venue.name ?? ''}`}
+      >
+        {panel?.kind === 'bookings' && (
+          <VenueBookings venueId={panel.venue.id} />
+        )}
+      </VenuePanelDialog>
+      <VenuePanelDialog
+        open={panel?.kind === 'moderators'}
+        onOpenChange={closePanel}
+        title={`Moderators of ${panel?.venue.name ?? ''}`}
+      >
+        {panel?.kind === 'moderators' && (
+          <VenueModerators venueId={panel.venue.id} admin />
+        )}
+      </VenuePanelDialog>
+      <DeleteVenueDialog
+        venue={deleting}
+        onOpenChange={open => !open && setDeleting(null)}
+        onDeleted={() => setDeleting(null)}
+      />
     </LayoutPage>
   );
 };

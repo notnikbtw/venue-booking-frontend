@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import type { UserType } from '@/types/user';
 import { Badge } from '@components/ui/badge';
 import { Mail, Phone, Calendar } from 'lucide-react';
@@ -40,7 +41,7 @@ const userColumns: DataTableColumn<UserType>[] = [
     render: user => (
       <div className="flex items-center gap-2 text-sm">
         <Calendar className="h-3 w-3 text-muted-foreground" />
-        {user.createdAt}
+        {format(new Date(user.createdAt), 'd MMM yyyy')}
       </div>
     ),
   },
