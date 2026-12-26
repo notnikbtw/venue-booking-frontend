@@ -3,20 +3,29 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Colors: Rosé Pine (https://rosepinetheme.com), main variant.
- * Only the dark theme exists for now. A light theme (Rosé Pine Dawn) will add
- * its own block with the same token names, so components never change.
- *
- * Contrast on --background: foreground 13.4:1, muted-foreground 5.5:1,
- * primary 10.8:1, destructive 6.1:1. --rp-muted (3.4:1) is for borders and
- * placeholders only, never for text.
- */
-:root,
+:root {
+  color-scheme: light;
+
+  --rp-base: #faf4ed;
+  --rp-surface: #fffaf3;
+  --rp-overlay: #f2e9e1;
+  --rp-muted: #9893a5;
+  --rp-subtle: #6a6584;
+  --rp-text: #575279;
+  --rp-love: #a3445f;
+  --rp-gold: #9a5b05;
+  --rp-rose: #d7827e;
+  --rp-pine: #286983;
+  --rp-foam: #2f7480;
+  --rp-iris: #7d64a0;
+  --rp-highlight-low: #f4ede8;
+  --rp-highlight-med: #dfdad9;
+  --rp-highlight-high: #cecacd;
+}
+
 .dark {
   color-scheme: dark;
 
-  /* Rosé Pine palette */
   --rp-base: #191724;
   --rp-surface: #1f1d2e;
   --rp-overlay: #26233a;
@@ -32,8 +41,9 @@
   --rp-highlight-low: #21202e;
   --rp-highlight-med: #403d52;
   --rp-highlight-high: #524f67;
+}
 
-  /* What the components use */
+:root {
   --background: var(--rp-base);
   --foreground: var(--rp-text);
   --card: var(--rp-surface);

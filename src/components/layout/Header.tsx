@@ -4,6 +4,7 @@ import { Button } from '@components/ui/button';
 import Logo from '@components/common/Logo';
 import RoleBadge from '@components/common/RoleBadge';
 import UserDropdownMenu from '@components/common/UserDropdownMenu';
+import ThemeToggle from '@components/common/ThemeToggle';
 import { GUEST_NAV } from '@fixtures/navigation.fixture';
 import { findActivePath } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
@@ -60,6 +61,7 @@ const Header = ({ username, role, avatar, email }: HeaderProps) => {
       </div>
 
       <div className="flex items-center gap-3">
+        <ThemeToggle />
         {isGuest ? (
           <div className="hidden items-center gap-2 md:flex">
             <Button variant="ghost" size="sm" asChild>

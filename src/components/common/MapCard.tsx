@@ -4,7 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import { fadeInUp } from '@/lib/motion';
 import { defaultViewport } from '@/lib/motion';
 import { cn } from '@/lib/utils';
-import mapPreview from '@/assets/map-preview.svg';
+import mapPreviewDark from '@/assets/map-preview.svg';
+import mapPreviewLight from '@/assets/map-preview-light.svg';
+import { useTheme } from 'next-themes';
 
 type MapCardProps = {
   mapLabel?: string;
@@ -17,6 +19,7 @@ export const MapCard = ({
   caption,
   className,
 }: MapCardProps) => {
+  const { resolvedTheme: theme } = useTheme();
   return (
     <m.div
       initial="hidden"
@@ -31,7 +34,7 @@ export const MapCard = ({
         className="group relative block w-full overflow-hidden aspect-3/2 focus-visible:outline-2 focus-visible:outline-ring"
       >
         <img
-          src={mapPreview}
+          src={theme === 'dark' ? mapPreviewDark : mapPreviewLight}
           alt="Map with venue pins"
           className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
         />

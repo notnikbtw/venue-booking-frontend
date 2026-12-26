@@ -2,6 +2,7 @@ import {
   Map,
   AdvancedMarker,
   APILoadingStatus,
+  ColorScheme,
   InfoWindow,
   useApiLoadingStatus,
   useMap,
@@ -15,6 +16,7 @@ import { MapPin, Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getVenueRating } from '@/lib/venue';
 import { mediaUrl } from '@/lib/media';
+import { useTheme } from 'next-themes';
 import venuePlaceholder from '@/assets/venue-placeholder.svg';
 
 type Coordinates = { lat: number; lng: number };
@@ -68,6 +70,7 @@ const VenuesMap: React.FC<MapProps> = ({
   const { establishments, selectedId, setSelectedId, hoveredId, setHoveredId } =
     useMapContext();
   const status = useApiLoadingStatus();
+  const { resolvedTheme: theme } = useTheme();
   const authFailed = useMapsAuthFailed();
 
   const mapped = useMemo(
@@ -107,6 +110,8 @@ const VenuesMap: React.FC<MapProps> = ({
       defaultZoom={zoom}
       gestureHandling="greedy"
       mapId="venues-map"
+      key={theme}
+      colorScheme={theme === 'dark' ? ColorScheme.DARK : ColorScheme.LIGHT}
       onClick={() => setSelectedId(null)}
     >
       <FitToVenues points={points} />

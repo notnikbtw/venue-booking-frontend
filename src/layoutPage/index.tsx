@@ -10,6 +10,7 @@ import { addError } from '@/api/error/error.slice';
 import { convertError } from '@hooks/logger/errorConverter';
 import ErrorComponent from '@components/common/ErrorComponent';
 import { Toaster } from 'sonner';
+import { useTheme } from 'next-themes';
 
 /** The sidebar saves its expanded/collapsed state in this cookie. */
 const isSidebarOpenByDefault = () =>
@@ -19,6 +20,7 @@ const LayoutPage = ({ children }: { children: React.ReactNode }) => {
   const dispatch = useAppDispatch();
   const { user, error } = useAppSelector(state => state.users);
   const { accessToken } = useAppSelector(state => state.auth);
+  const { resolvedTheme: theme } = useTheme();
 
   useEffect(() => {
     if (!accessToken) return;
@@ -48,7 +50,7 @@ const LayoutPage = ({ children }: { children: React.ReactNode }) => {
             <ErrorComponent />
             <Toaster
               position="top-right"
-              theme="dark"
+              theme={theme === 'dark' ? 'dark' : 'light'}
               style={
                 {
                   '--normal-bg': 'var(--popover)',

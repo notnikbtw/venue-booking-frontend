@@ -86,7 +86,7 @@ const OpeningHoursEditor = () => {
                               aria-invalid={Boolean(rowErrors?.[key])}
                               aria-describedby={message ? errorId : undefined}
                               className={cn(
-                                'w-36 [color-scheme:dark]',
+                                'w-36',
                                 rowErrors?.[key] && 'border-destructive'
                               )}
                             />
