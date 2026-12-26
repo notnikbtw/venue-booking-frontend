@@ -72,8 +72,6 @@ export type UpdateEstablishmentType = {
   description: string;
   totalSeats: number;
   typeId: number;
-  coverPhoto: File | null;
-  photos: File[];
   city?: string;
   street?: string;
   building?: string;

@@ -21,7 +21,13 @@ import FormAlert from '@components/auth/FormAlert';
 import { mediaUrl } from '@/lib/media';
 import type { UserType } from '@/types/user';
 
-const VenueModerators = ({ venueId }: { venueId: number }) => {
+const VenueModerators = ({
+  venueId,
+  admin = false,
+}: {
+  venueId: number;
+  admin?: boolean;
+}) => {
   const dispatch = useAppDispatch();
   const [moderators, setModerators] = useState<UserType[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -54,8 +60,8 @@ const VenueModerators = ({ venueId }: { venueId: number }) => {
   return (
     <div className="flex flex-col gap-6">
       <p className="max-w-prose text-sm text-muted-foreground">
-        Moderators can delete reviews of this venue. To add one, ask an admin
-        with the person's account email.
+        Moderators can delete reviews of this venue.{' '}
+        {!admin && "To add one, ask an admin with the person's account email."}
       </p>
 
       {failed && !moderators ? (

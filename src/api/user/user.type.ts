@@ -4,6 +4,7 @@ export type GetAllUsersParams = {
   page?: number;
   take?: number;
   order?: 'ASC' | 'DESC';
+  search?: string;
 };
 
 export type UpdateUserByIdPayload = {

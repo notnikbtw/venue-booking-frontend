@@ -5,7 +5,6 @@ import type {
 } from '@/types/establishment';
 import { useState } from 'react';
 import DialogComponent from '@/components/common/dialog/DialogComponent';
-import { Input } from '@components/ui/input';
 import { Label } from '@components/ui/label';
 import { Separator } from '@components/ui/separator';
 import EstablishmentLocationForm from '@components/common/forms/EstablishmentLocationForm';
@@ -20,14 +19,16 @@ import {
 
 type Props = {
   establishment: EstablishmentType;
-  onUpdate: (id: number, data: UpdateEstablishmentType) => void;
+  onUpdate: (id: number, data: UpdateEstablishmentType) => Promise<boolean>;
   establishmentTypes: VenueType[];
+  onOpenChange: (open: boolean) => void;
 };
 
 export const EditEstablishmentDialog = ({
   establishment,
   onUpdate,
   establishmentTypes,
+  onOpenChange,
 }: Props) => {
   const [data, setData] = useState({
     name: establishment.name,
@@ -41,10 +42,7 @@ export const EditEstablishmentDialog = ({
       zipCode: establishment.locationDetails?.zipCode,
     },
   });
-  const [coverPhoto, setCoverPhoto] = useState<File | null>(null);
-  const [photos, setPhotos] = useState<File[]>([]);
-
-  const handleSubmit = async () => {
+  const handleSubmit = () =>
     onUpdate(establishment.id, {
       name: data.name,
       description: data.description,
@@ -54,10 +52,7 @@ export const EditEstablishmentDialog = ({
       street: data.locationDetails.street,
       building: data.locationDetails.building,
       zipCode: data.locationDetails.zipCode,
-      coverPhoto,
-      photos,
     });
-  };
 
   const handleChange = (field: keyof typeof data, value: any) => {
     setData(prev => ({ ...prev, [field]: value }));
@@ -75,7 +70,8 @@ export const EditEstablishmentDialog = ({
 
   return (
     <DialogComponent
-      triggerText="Edit Establishment"
+      open
+      onOpenChange={onOpenChange}
       headerTitle={`Edit ${establishment.name}`}
       headerDescription="Edit the details"
       submitText="Save"
@@ -137,63 +133,9 @@ export const EditEstablishmentDialog = ({
             </SelectContent>
           </Select>
         </div>
-
-        <div className="space-y-2">
-          <Label>Cover photo</Label>
-          <Input
-            type="file"
-            accept="image/*"
-            onChange={e => {
-              const file = e.target.files?.[0] || null;
-              setCoverPhoto(file);
-            }}
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label>Additional photos</Label>
-          <Input
-            type="file"
-            multiple
-            accept="image/*"
-            onChange={e => {
-              const incoming = Array.from(e.target.files ?? []);
-              setPhotos(prev => {
-                const existingKeys = new Set(
-                  prev.map(file => `${file.name}-${file.size}`)
-                );
-                const fresh = incoming.filter(
-                  f => !existingKeys.has(`${f.name}-${f.size}`)
-                );
-                return [...prev, ...fresh];
-              });
-              e.target.value = '';
-            }}
-          />
-          {photos.length > 0 && (
-            <ul>
-              {photos.map((photo, index) => (
-                <li
-                  key={`${photo.size}-${photo.name}`}
-                  className="flex items-center justify-between gap-2"
-                >
-                  <span className="truncate text-muted-foreground">
-                    {photo.name}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setPhotos(prev => prev.filter((_, idx) => idx !== index))
-                    }
-                    className="text-destructive hover:text-destructive/80 shrink-0"
-                  >
-                    Remove
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <p className="text-sm text-muted-foreground">
+          Changing photos of an existing venue isn't available yet.
+        </p>
       </form>
     </DialogComponent>
   );

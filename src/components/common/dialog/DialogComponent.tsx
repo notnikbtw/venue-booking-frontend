@@ -12,7 +12,7 @@ import {
 import { useState, type ReactNode } from 'react';
 
 type Props = {
-  triggerText: string;
+  triggerText?: string;
   children: ReactNode;
   headerTitle: string;
   headerDescription?: string;
@@ -63,14 +63,16 @@ export const DialogComponent = ({
 
   return (
     <Dialog open={isControlled ? open : innerOpen} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button
-          variant="secondary"
-          className={triggerClassName ?? 'w-full text-center'}
-        >
-          {triggerText}
-        </Button>
-      </DialogTrigger>
+      {triggerText && (
+        <DialogTrigger asChild>
+          <Button
+            variant="secondary"
+            className={triggerClassName ?? 'w-full text-center'}
+          >
+            {triggerText}
+          </Button>
+        </DialogTrigger>
+      )}
 
       <DialogContent className={contentClassName ?? 'sm:max-w-sm'}>
         <DialogHeader>
