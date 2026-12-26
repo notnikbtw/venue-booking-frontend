@@ -100,9 +100,7 @@ const HelpPage = () => {
             aria-label="Contact details"
             className="border bg-card divide-y"
           >
-            <p className="px-6 py-4 text-xs tracking-[0.2em] uppercase text-muted-foreground">
-              Contact us
-            </p>
+            <p className="px-6 py-4 font-medium">Contact us</p>
             {CONTACT_ROWS.map(
               ({ icon: Icon, label, value, href, external }) => (
                 <div key={label} className="flex items-start gap-4 px-6 py-4">
